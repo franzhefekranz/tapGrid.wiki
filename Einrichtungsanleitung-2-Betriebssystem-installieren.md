@@ -1,9 +1,9 @@
 ## 2. Betriebssystem installieren
 
-Das Terminal braucht **Raspberry Pi OS (64-bit) mit Desktop**. Die Lite-Version reicht nicht, weil die Terminal-Oberfläche einen Desktop braucht.
+Welche Version von Raspberry Pi OS (64-bit) nötig ist, hängt vom Display ab. Nur ein Terminal mit **Touch-Display** braucht die Version **mit Desktop**, weil die Terminal-Oberfläche darauf läuft. Für ein Terminal mit LCD 1602 und für einen Server ohne Touch-Display (ganz ohne eigenes Terminal oder nur mit LCD) genügt **Raspberry Pi OS Lite (64-bit)** (2.2). Einen Desktop zum Verwalten gibt es dort bei Bedarf per Remotedesktop (4.8); der Pi selbst startet ohne Oberfläche.
 
 1. Auf dem PC den **Raspberry Pi Imager** von raspberrypi.com installieren und starten.
-2. **Gerät**: Raspberry Pi 4 (bzw. 5). **Betriebssystem**: Raspberry Pi OS (64-bit). **Speicher**: die SD-Karte bzw. die SSD im USB-Adapter.
+2. **Gerät**: Raspberry Pi 4 (bzw. 5). **Betriebssystem**: Raspberry Pi OS (64-bit) bzw. Raspberry Pi OS Lite (64-bit), siehe oben. **Speicher**: die SD-Karte bzw. die SSD im USB-Adapter.
 3. Bei der Frage nach Anpassungen **Einstellungen bearbeiten** wählen und eintragen:
    - Hostname: `tapgrid` (dann ist die Weboberfläche später unter `https://tapgrid.local` erreichbar)
    - Benutzername `pi` und ein sicheres Passwort. Ein anderer Name geht auch, dann in allen Pfaden dieser Anleitung `pi` ersetzen.
@@ -34,6 +34,6 @@ Neuere Pi 4 starten ohne SD-Karte automatisch von USB. Startet er nicht: einmal 
 findmnt /            # erwartet: /dev/sda2 (SSD), nicht /dev/mmcblk0p2 (SD-Karte)
 ```
 
-### 2.2 Client mit LCD: Lite genügt
+### 2.2 Lite für LCD-Terminals und Server ohne Touch-Display
 
-Für ein Terminal mit LCD 1602 im Imager **Raspberry Pi OS Lite (64-bit)** wählen (unter „Raspberry Pi OS (other)“). Es braucht keinen Desktop, startet schneller und läuft auch auf einem Pi Zero 2 W. Hostnamen je Terminal eindeutig vergeben, z. B. `terminal-werkstatt`.
+Für ein Terminal mit LCD 1602 und für einen Server ohne Touch-Display im Imager **Raspberry Pi OS Lite (64-bit)** wählen (unter „Raspberry Pi OS (other)“). Es braucht keinen Desktop, startet schneller, braucht weniger Speicher und läuft als Client auch auf einem Pi Zero 2 W. Hostnamen je Terminal eindeutig vergeben, z. B. `terminal-werkstatt`; der Server heißt weiter `tapgrid`.

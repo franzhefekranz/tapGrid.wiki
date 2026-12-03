@@ -1,9 +1,9 @@
 ## 2. Installing the operating system
 
-The terminal needs **Raspberry Pi OS (64-bit) with desktop**. The Lite version is not enough, because the terminal interface needs a desktop.
+Which version of Raspberry Pi OS (64-bit) you need depends on the display. Only a terminal with a **touch display** needs the version **with desktop**, because the terminal interface runs on it. For a terminal with LCD 1602 and for a server without a touch display (no terminal of its own, or only an LCD), **Raspberry Pi OS Lite (64-bit)** is enough (2.2). A desktop for administration is available there on demand via remote desktop (4.8); the Pi itself starts without a graphical interface.
 
 1. Install and start the **Raspberry Pi Imager** from raspberrypi.com on the PC.
-2. **Device**: Raspberry Pi 4 (or 5). **Operating system**: Raspberry Pi OS (64-bit). **Storage**: the SD card or the SSD in the USB adapter.
+2. **Device**: Raspberry Pi 4 (or 5). **Operating system**: Raspberry Pi OS (64-bit) or Raspberry Pi OS Lite (64-bit), see above. **Storage**: the SD card or the SSD in the USB adapter.
 3. When asked about customisation, choose **Edit settings** and enter:
    - Hostname: `tapgrid` (the web interface will then be reachable at `https://tapgrid.local`)
    - Username `pi` and a secure password. Another name works too; then replace `pi` in all paths in this guide.
@@ -34,6 +34,6 @@ Newer Pi 4 boards boot from USB automatically without an SD card. If it does not
 findmnt /            # expected: /dev/sda2 (SSD), not /dev/mmcblk0p2 (SD card)
 ```
 
-### 2.2 Client with LCD: Lite is enough
+### 2.2 Lite for LCD terminals and servers without touch display
 
-For a terminal with LCD 1602, choose **Raspberry Pi OS Lite (64-bit)** in the Imager (under “Raspberry Pi OS (other)”). It needs no desktop, starts faster and also runs on a Pi Zero 2 W. Give every terminal a unique hostname, e.g. `terminal-workshop`.
+For a terminal with LCD 1602 and for a server without a touch display, choose **Raspberry Pi OS Lite (64-bit)** in the Imager (under “Raspberry Pi OS (other)”). It needs no desktop, starts faster, uses less memory and, as a client, also runs on a Pi Zero 2 W. Give each terminal a unique hostname, e.g. `terminal-werkstatt`; the server stays `tapgrid`.

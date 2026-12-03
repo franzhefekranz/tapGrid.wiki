@@ -9,4 +9,4 @@ The server part needs no Pi hardware and runs just the same in a Linux VM, e.g. 
 5. **Firewall** (if active, e.g. `ufw`): open ports 80, 443 (HTTPS) and 123/UDP (time for the terminals).
 6. **Backup**: in addition to 8.1, export the VM regularly or create snapshots (VirtualBox: **Machine → Take Snapshot**). The VM must run permanently while people clock; set the host's power saving mode and automatic restarts for updates accordingly.
 
-Advantage of the VM: backup and hardware failure are covered by the existing IT. Disadvantage: if the host fails, the terminals buffer only in RAM.
+Advantage of the VM: backup and hardware failure are covered by the existing IT. Disadvantage: if the host computer fails, the terminals buffer until it is running again (with 7.6 even across a power failure of the terminals).

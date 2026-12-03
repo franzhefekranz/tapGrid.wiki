@@ -69,5 +69,6 @@ Additionally for server and clients:
 - [ ] Web interface only reachable via `https://`, `http://` redirects; no certificate error on the office PCs
 - [ ] Every client appears as online under **Terminals**
 - [ ] Unplug the network cable on the client, hold a card: purple “SAVED”; plug the cable back in: the entry appears in the web interface within 30 s
-- [ ] Clients: `findmnt /` shows `overlay`
+- [ ] Clients: `findmnt /` shows `overlay`, `~/tapgrid/tools/puffer_einrichten.sh status` shows `TGPUFFER eingehängt`
+- [ ] Unplug the network cable at the client, present a card, disconnect the client from power and start it again, plug the cable back in: the entry still arrives
 - [ ] Mirroring (if set up): settings show “In sync”, a new entry is visible in the external database

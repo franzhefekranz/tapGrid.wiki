@@ -8,8 +8,10 @@ All required libraries come from the Raspberry Pi OS package sources; `pip` is n
 # Server (Pi or VM)
 sudo apt install -y python3-flask python3-openpyxl python3-reportlab python3-waitress \
                     nginx chrony sqlite3 unzip
-# Server in addition, if it is a terminal itself
+# Server additionally, if it is a terminal with touch display itself
 sudo apt install -y python3-pyqt6 python3-spidev python3-gpiozero python3-smbus
+# … or with LCD 1602 (Lite, without desktop)
+sudo apt install -y python3-spidev python3-gpiozero python3-smbus
 # Client with touch display
 sudo apt install -y python3-pyqt6 python3-spidev python3-gpiozero python3-smbus chrony unzip
 # Client with LCD 1602 (Lite)

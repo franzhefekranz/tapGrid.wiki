@@ -69,5 +69,6 @@ Zusätzlich bei Server und Clients:
 - [ ] Weboberfläche nur noch per `https://` erreichbar, `http://` leitet um; kein Zertifikatsfehler auf den Büro-PCs
 - [ ] Jeder Client erscheint unter **Terminals** als online
 - [ ] Netzwerkkabel am Client ziehen, Karte vorhalten: lila „GESPEICHERT“; Kabel wieder stecken: Buchung erscheint innerhalb von 30 s in der Weboberfläche
-- [ ] Clients: `findmnt /` zeigt `overlay`
+- [ ] Clients: `findmnt /` zeigt `overlay`, `~/tapgrid/tools/puffer_einrichten.sh status` zeigt `TGPUFFER eingehängt`
+- [ ] Netzwerkkabel am Client ziehen, Karte vorhalten, Client vom Strom trennen und wieder starten, Kabel stecken: Buchung kommt trotzdem an
 - [ ] Spiegelung (falls eingerichtet): Einstellungen zeigen „Synchron“, neue Buchung ist in der externen Datenbank sichtbar

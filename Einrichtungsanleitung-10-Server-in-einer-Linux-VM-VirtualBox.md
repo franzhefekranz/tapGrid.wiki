@@ -9,4 +9,4 @@ Der Server-Teil braucht keine Pi-Hardware und läuft genauso in einer Linux-VM, 
 5. **Firewall** (falls aktiv, z. B. `ufw`): Ports 80, 443 (HTTPS) und 123/UDP (Zeit für die Terminals) freigeben.
 6. **Sicherung**: zusätzlich zu 8.1 die VM regelmäßig exportieren oder Snapshots anlegen (VirtualBox: **Maschine → Sicherungspunkt erstellen**). Die VM muss dauerhaft laufen, solange gestempelt wird; im Wirtsrechner Energiesparmodus und automatische Neustarts für Updates entsprechend einstellen.
 
-Vorteil der VM: Datensicherung und Hardware-Ausfall sind über die vorhandene IT abgedeckt. Nachteil: Fällt der Wirtsrechner aus, puffern die Terminals nur im Arbeitsspeicher.
+Vorteil der VM: Datensicherung und Hardware-Ausfall sind über die vorhandene IT abgedeckt. Nachteil: Fällt der Wirtsrechner aus, puffern die Terminals, bis er wieder läuft (mit 7.6 auch über einen Stromausfall der Terminals hinweg).

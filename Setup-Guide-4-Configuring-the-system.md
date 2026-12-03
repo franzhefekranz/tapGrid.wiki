@@ -49,7 +49,7 @@ sudo apt install -y i2c-tools
 i2cdetect -y 1          # expected: 27 (or 3f) for the LCD, 68 for the DS3231
 ```
 
-On the LCD client (Lite, without desktop), desktop autologin, screen blanking and 4.1/4.3 do not apply.
+Without a touch display (Lite: LCD client, server with LCD or without any terminal), desktop autologin, screen blanking and 4.1/4.3 do not apply; the Pi starts in text mode.
 
 ### 4.3 Rotating the screen (only if needed)
 
@@ -113,4 +113,46 @@ sudo systemctl restart chrony
 chronyc sources        # the line with ^* points to the server
 ```
 
-`chrony-client.conf` contains `tapgrid.local`; adapt it for another name or a fixed IP. Live entries are recorded by the server with its own time anyway; the client's clock only matters for entries it buffers during a network failure, and for the display.
+`chrony-client.conf` contains `tapgrid.local`; adjust it for a different name or a fixed IP. The server records live entries with its own time anyway; the client's clock only matters for entries it buffers during a network outage, and for the display. The line `rtcsync` in the file tells the system that the clock is set; this is how the terminal recognises a reliable time for the buffer (7.6).
+
+### 4.8 Server: remote desktop on demand (XFCE and xrdp)
+
+The server with Lite starts without a graphical interface; the terminal runs on a connected LCD. If you still want a desktop for administration (web interface in a browser on the Pi, files, terminal window), open it only when needed via remote desktop from a PC. The Pi itself shows nothing.
+
+*a) Install packages:* with `--no-install-recommends`, otherwise the login screen `lightdm` comes along and would open a graphical interface at startup. `xorgxrdp` is the graphics part of xrdp and must be included explicitly.
+
+```bash
+sudo apt install -y --no-install-recommends xfce4 xfce4-terminal xfce4-taskmanager \
+     thunar mousepad dbus-x11 xrdp xorgxrdp fonts-dejavu adwaita-icon-theme
+sudo apt install -y chromium                     # browser (optional)
+```
+
+*b) No desktop at startup:* the Pi stays in text mode, even if a login screen gets installed later.
+
+```bash
+sudo systemctl set-default multi-user.target
+systemctl get-default                            # must show multi-user.target
+```
+
+*c) Set up xrdp:* XFCE as the session, access to the certificate, enable the service.
+
+```bash
+echo xfce4-session > ~/.xsession                 # for every user who logs in
+sudo adduser xrdp ssl-cert
+sudo systemctl enable --now xrdp
+systemctl status xrdp                            # active (running)
+```
+
+*d) Stop the “Authentication required” prompt:* without this rule, XFCE asks for the password for a “color managed device” at every login in the remote session. Create the file `/etc/polkit-1/rules.d/45-xrdp-colord.rules` (`sudo nano …`):
+
+```javascript
+polkit.addRule(function(action, subject) {
+    if (action.id.indexOf("org.freedesktop.color-manager.") == 0 && subject.isInGroup("sudo")) {
+        return polkit.Result.YES;
+    }
+});
+```
+
+*e) Connect:* on the PC with Remote Desktop Connection (Windows: `mstsc`, Linux: Remmina, macOS: Windows App) to `tapgrid` (port 3389), session **Xorg**, user name and password of the Pi. Logging out via the XFCE menu ends the session; just closing the window leaves it running.
+
+If the window stays black after logging in or closes immediately: check `~/.xsession` and look at the messages (`cat ~/.xsession-errors`, `sudo journalctl -u xrdp-sesman`). Open port 3389 only within the company network, never to the internet.
