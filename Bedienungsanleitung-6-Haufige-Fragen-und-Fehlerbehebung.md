@@ -1,0 +1,31 @@
+## 6. Häufige Fragen und Fehlerbehebung
+
+### Terminal und Karten
+
+| Problem | Ursache | Lösung |
+| --- | --- | --- |
+| Terminal zeigt rot „Karte unbekannt“ | Karte ist niemandem zugeordnet | HR ordnet die Karte unter **Karten** zu (4.4) |
+| Terminal zeigt rot „Karte gesperrt“ | Mitarbeiter ist inaktiv | HR oder Admin setzt den Mitarbeiter wieder auf aktiv |
+| Terminal zeigt blau „Schon gebucht“ | Karte innerhalb von 60 s erneut vorgehalten | nichts tun; nach 60 s ist wieder eine Buchung möglich |
+| Karte piept nicht | Karte zu weit weg, schräg oder kein 13,56-MHz-Chip (MIFARE) | Karte flach und mittig auf das Symbol legen; Statuszeile am Terminal prüfen |
+| Statuszeile „RFID-Leser Fehler“ | Leser nicht erreichbar | IT: Verkabelung und SPI prüfen (siehe README) |
+| Terminal zeigt lila „GESPEICHERT“ | Server kurz nicht erreichbar | nichts tun, die Buchung wird nachgereicht; bei längerer Störung IT informieren |
+| Terminal meldet „Terminal am Server nicht freigegeben“ | Terminal gesperrt oder Token falsch | Admin prüft unter **Terminals** |
+
+### Zeiten und Weboberfläche
+
+| Problem | Ursache | Lösung |
+| --- | --- | --- |
+| Falsch gestempelt (Gehen statt Kommen) | Umschaltlogik nach einer vergessenen Buchung | Korrekturantrag stellen; HR korrigiert den Tag |
+| Tag zeigt ⚠ „Gehen fehlt“ | abends nicht ausgestempelt | Antrag „Buchung nachtragen“ mit Art **Gehen** |
+| Minus am Tag trotz voller Anwesenheit | Pausenabzug nach Arbeitszeitgesetz | Spalte **Abzug** prüfen; gestempelte Pausen werden angerechnet |
+| Urlaub fehlt im Saldo | Antrag noch offen | Status unter **Anträge** prüfen |
+| Menüpunkt **Erfassen** fehlt | Rolle ist nicht „Mitarbeiter mit Selbsterfassung“ | bei HR nachfragen |
+| Eigener Eintrag lässt sich nicht ändern | bereits validiert oder kein selbst erfasster Eintrag | Korrekturantrag stellen |
+| „Keine Berechtigung“ | Funktion gehört zu einer höheren Rolle | bei HR oder Administrator nachfragen |
+| „Ungültiges Formular-Token“ | Seite lag zu lange offen, Sitzung abgelaufen | Seite neu laden, ggf. neu anmelden |
+| Anmeldung gesperrt | mehrere falsche Passwörter | kurz warten; bei vergessenem Passwort HR fragen |
+| Browser meldet „Verbindung nicht privat“ | Stammzertifikat auf dem PC fehlt | IT richtet das Zertifikat ein; nicht einfach bestätigen |
+| Weboberfläche in der falschen Sprache | Browsersprache oder gespeicherte Auswahl | unten auf der Seite die Sprache wählen oder unter **Passwort** festlegen |
+
+*Die Screenshots stammen aus einer Testinstallation mit erfundenen Mitarbeitern. Die Bilder des Touch-Terminals und des LCD-Displays sind im Design des Terminal-Programms nachgestellt; auf dem echten Display können Schrift und Abstände leicht abweichen.*

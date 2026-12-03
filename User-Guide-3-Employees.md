@@ -1,0 +1,93 @@
+## 3. Employees
+
+As an employee you see three menu items at the top: **Overview**, **My times** and **Requests**. On the right are your name, your role, **Password** and **Log out**.
+
+### 3.1 Overview
+
+The start page shows at a glance where you stand.
+
+![Figure 4: Overview of an employee](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/bild04.png)
+
+| Tile | Content |
+| --- | --- |
+| Status | Present (green dot) or Absent, with the last entry |
+| Today (net) | today's working time after break deduction; “running” while you are clocked in |
+| This week | working time plus credits (leave, sick) of the current week, below it the weekly target |
+| This month | actual time of the month, target to date and the difference |
+| Flexitime balance | your time account since your start date including carry-over; red = minus hours |
+| Leave | remaining days in the year; entitlement, taken and already planned |
+
+If entries are missing in the current month, a yellow notice with a link to the requests appears.
+
+### 3.2 My times
+
+This page shows one month day by day. Use ◀ and ▶ to page through the months, or jump directly via the month field.
+
+![Figure 5: Monthly view “My times”](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/bild05.png)
+
+| Column | Meaning |
+| --- | --- |
+| Entries | ▶ = clock in (green), ■ = clock out (orange), purple = corrected by HR or added by request; hovering shows the reason |
+| Gross | time between clock in and clock out |
+| Break | clocked breaks (gaps between clock out and clock in) |
+| Deduction | break deducted automatically according to the Working Hours Act |
+| Net | gross minus deduction = working time counted |
+| Target | daily target (weekly hours ÷ working days); 0 on holidays and days off |
+| Diff. | net + credit − target; green = plus, red = minus |
+| Remark | holiday, absence (leave, sick …) and warnings such as ⚠ “Clock-out missing after 07:52” |
+
+Weekends are grey, holidays light blue, and today has a blue bar on the left. The tiles above the table summarise the month; “Balance at month end” is your time account on the last day of the month.
+
+### 3.3 Exporting times
+
+The export is located directly above the monthly table.
+
+![Figure 6: Export bar](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/bild06.png)
+
+1. Choose **From** and **To** (preset to the month shown, at most 400 days).
+2. Choose the **format**:
+   - **PDF (record)**: monthly record in landscape format with totals, balance and signature fields; for filing or signing.
+   - **Excel**: hours as decimal numbers (8.50 = 8 h 30 min), for further calculations.
+   - **CSV**: hours as h:mm, separated by commas or semicolons depending on the language; opens in Excel with special characters intact.
+3. Click **Export**; the file is downloaded.
+
+**Print** prints the page as shown, without menu and forms.
+
+### 3.4 Submitting requests
+
+On the **Requests** page you request missing entries and absences. HR decides on them; nothing is recorded until the request is approved.
+
+![Figure 7: Submitting requests and following their status](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/bild07.png)
+
+**Add an entry** (left), e.g. if you forgot to clock out:
+
+1. Enter date and time, choose the type **Clock in** or **Clock out**.
+2. Enter a reason (required), click **Submit request**.
+
+**Leave / absence** (right):
+
+1. Choose the from and to dates; weekends and public holidays are skipped automatically.
+2. Choose the type: leave, special leave, vocational school/training or flexitime (time off in lieu, deducted from the balance).
+3. Optionally add a remark, then **Submit request**.
+
+Sick notes are entered by HR. At the bottom under **My requests** you see the status (open, approved, rejected) with the person who processed it and the reply. You can delete open requests with **Withdraw**.
+
+### 3.5 Changing password and language
+
+Click **Password** at the top right, enter the current password and the new password twice (at least 8 characters), **Save**. Forgot your password: HR or the administrator sets a new initial password; you choose your own again at the next login.
+
+Below that you set your **language**. “Same as browser / system default” removes your own choice again.
+
+![Figure 8: Changing password and language](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/bild08.png)
+
+### 3.6 Recording times yourself (role “self-recording”)
+
+Employees with the role **Employee with self-recording** also have the menu item **Record time**. There they enter their times themselves, without a request, e.g. in field service, on installation jobs or when working from home. They can still clock in and out at the terminal as usual.
+
+![Figure 8a: Recording time](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/bild8a.png)
+
+- **Clock now** (today only): optionally enter a note and click **Clock in** or **Clock out**. The time is taken from the server.
+- **Add**: choose the day with ◀ ▶ or the date field, enter time, type and note, **Add**. Days in the future are blocked.
+- **Change or delete**: only possible for your own entries that have not yet been validated.
+
+All self-recorded entries count immediately in the daily and monthly totals and the balance. Until HR has checked them, they are marked with a dashed outline as **not validated**, in the export with “?” after the time or “not validated” in the notes. If HR rejects an entry, it disappears from the calculation; the reason is shown in HR's day view and in the audit log. At the bottom of the page, **All entries not yet validated** lists everything that is still open.

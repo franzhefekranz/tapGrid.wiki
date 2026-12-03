@@ -1,0 +1,116 @@
+## 4. System konfigurieren
+
+Pi einschalten. Das Display bleibt beim ersten Start eventuell schwarz, bis Abschnitt 4.1 erledigt ist; die Einrichtung geht dann per SSH (oder mit HDMI-Monitor). Zuerst das System aktualisieren:
+
+```bash
+sudo apt update && sudo apt full-upgrade -y
+```
+
+### 4.1 Display-Treiber
+
+Die Datei `/boot/firmware/config.txt` öffnen:
+
+```bash
+sudo nano /boot/firmware/config.txt
+```
+
+Am Ende unter `[all]` eintragen (die Zeile `dtoverlay=vc4-kms-v3d` steht meist schon in der Datei, dann nicht doppelt):
+
+```bash
+dtoverlay=vc4-kms-v3d
+dtoverlay=vc4-kms-dsi-7inch
+```
+
+Das ist die Angabe aus dem Waveshare-Wiki für das 4,3"-DSI-Display mit 800 × 480 ([Waveshare-Wiki 43H-800480](https://waveshare.com/wiki/43H-800480-IPS)). Am Pi 5 ist DSI1 der empfohlene Anschluss; nur wenn das Display an DSI0 hängt, lautet die zweite Zeile `dtoverlay=vc4-kms-dsi-7inch,dsi0`. Speichern (Strg+O, Enter, Strg+X) und neu starten: `sudo reboot`. Touch funktioniert danach ohne weiteren Treiber.
+
+Neuere Waveshare-Modelle mit der Bezeichnung **4.3-DSI-TOUCH-A** (480 × 800, Hochformat) brauchen einen anderen Treiber. Steht diese Bezeichnung auf deinem Display, gilt die [Anleitung für 4.3-DSI-TOUCH-A](https://docs.waveshare.com/4.3-DSI-TOUCH-A/User-Guide-Rpi) statt der beiden Zeilen oben.
+
+### 4.2 SPI, Desktop-Autologin und Bildschirmschoner
+
+```bash
+sudo raspi-config nonint do_spi 0          # SPI einschalten (für den RC522)
+sudo raspi-config nonint do_boot_behaviour B4   # Desktop mit automatischer Anmeldung
+sudo raspi-config nonint do_blanking 1     # Bildschirmabschaltung aus
+```
+
+Dasselbe geht interaktiv mit `sudo raspi-config` unter **Interface Options → SPI**, **System Options → Boot / Auto Login → Desktop Autologin** und **Display Options → Screen Blanking → No**. Ohne diese Einstellung geht das Display nach etwa zehn Minuten ohne Berührung aus, und Mitarbeiter sehen beim Stempeln nichts. Danach neu starten.
+
+Prüfen, ob SPI aktiv ist:
+
+```bash
+ls /dev/spidev0.*        # erwartet: /dev/spidev0.0  /dev/spidev0.1
+```
+
+Mit LCD 1602 oder DS3231 zusätzlich I²C einschalten und die Geräte suchen:
+
+```bash
+sudo raspi-config nonint do_i2c 0
+sudo apt install -y i2c-tools
+i2cdetect -y 1          # erwartet: 27 (oder 3f) für das LCD, 68 für die DS3231
+```
+
+Beim LCD-Client (Lite, ohne Desktop) entfallen Desktop-Autologin, Bildschirmabschaltung und 4.1/4.3.
+
+### 4.3 Bildschirm drehen (nur bei Bedarf)
+
+Steht das Bild nach dem Einbau auf dem Kopf: im Desktop **Menü → Einstellungen → Screen Configuration → Screen → DSI-1 → Orientation** wählen und **Apply**. Unter Bookworm wird der Touch dabei automatisch mitgedreht, wenn im Layout-Editor **Touchscreen** angehakt ist.
+
+### 4.4 Feste Adresse im Netzwerk
+
+Damit die Weboberfläche immer unter derselben Adresse erreichbar ist, am einfachsten im Router (z. B. FRITZ!Box: Heimnetz → Netzwerk → Gerät → „Diesem Netzwerkgerät immer die gleiche IPv4-Adresse zuweisen“) eine feste Adresse für `tapgrid` vergeben. Alternativ direkt am Pi mit NetworkManager (Adressen an das eigene Netz anpassen):
+
+```bash
+nmcli con show                         # Namen der Verbindung ermitteln, z. B. "Wired connection 1"
+sudo nmcli con mod "Wired connection 1" ipv4.method manual \
+  ipv4.addresses 192.168.178.50/24 ipv4.gateway 192.168.178.1 ipv4.dns 192.168.178.1
+sudo nmcli con up "Wired connection 1"
+```
+
+### 4.5 Uhrzeit
+
+Die Buchungen sind nur so genau wie die Uhr des Pi. Mit Netzwerk stellt der Pi die Zeit automatisch über das Internet; kontrollieren mit:
+
+```bash
+timedatectl          # erwartet: Time zone: Europe/Berlin, System clock synchronized: yes
+```
+
+Ein Raspberry Pi 4 hat keine eigene Uhr mit Batterie. Startet er ohne Internet, stimmt die Zeit nicht, und alle Buchungen bis zur Synchronisation wären falsch. Deshalb bekommt der Server die DS3231 (4.6) und gibt seine Zeit an die Terminals weiter (4.7).
+
+### 4.6 Server: DS3231 einrichten und Zeitquelle für die Terminals
+
+In `/boot/firmware/config.txt` unter `[all]` ergänzen und neu starten:
+
+```bash
+dtoverlay=i2c-rtc,ds3231
+```
+
+Danach steht bei `i2cdetect -y 1` an Adresse 68 „UU“ (vom Treiber belegt). Die Ersatzuhr von Raspberry Pi OS entfernen und die Uhr beim Start auslesen lassen:
+
+```bash
+sudo apt purge -y fake-hwclock
+sudo sed -i '/systemd/,+2 s/^/#/' /lib/udev/hwclock-set     # Block 'if [ -e /run/systemd/system ]' auskommentieren
+sudo hwclock -w        # aktuelle (per Internet gestellte) Zeit in die RTC schreiben
+sudo hwclock -r        # prüfen
+```
+
+chrony stellt die Zeit aus dem Internet, schreibt sie regelmäßig in die RTC und gibt sie an die Terminals im Netz weiter, auch wenn das Internet ausfällt:
+
+```bash
+sudo apt install -y chrony
+sudo cp ~/tapgrid/systemd/chrony-server.conf /etc/chrony/conf.d/tapgrid.conf
+sudo systemctl restart chrony
+chronyc tracking       # Leap status: Normal
+```
+
+In `chrony-server.conf` die `allow`-Zeilen auf das eigene Netz begrenzen, z. B. `allow 192.168.178.0/24`.
+
+### 4.7 Client: Uhrzeit vom Server
+
+```bash
+sudo apt install -y chrony
+sudo cp ~/tapgrid/systemd/chrony-client.conf /etc/chrony/conf.d/tapgrid.conf
+sudo systemctl restart chrony
+chronyc sources        # Zeile mit ^* zeigt auf den Server
+```
+
+In `chrony-client.conf` steht `tapgrid.local`; bei anderem Namen oder fester IP anpassen. Live-Buchungen trägt der Server ohnehin mit seiner eigenen Uhrzeit ein; die Uhr des Clients zählt nur für Buchungen, die er während eines Netzausfalls zwischenspeichert, und für die Anzeige.

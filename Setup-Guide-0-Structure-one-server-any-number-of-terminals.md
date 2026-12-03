@@ -1,0 +1,15 @@
+## 0. Structure: one server, any number of terminals
+
+A **server** holds the only database, provides the web interface via HTTPS and receives the entries of all terminals. The **client terminals** store nothing themselves: they send entries to the server via HTTPS, and their SD card is write-protected after setup. Optionally the server copies every change in real time to an external database.
+
+![Figure 0: Structure of tapGrid](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/e_aufbau.png)
+
+| Device | Hardware | Operating system | Sections |
+| --- | --- | --- | --- |
+| Server (Pi) | Raspberry Pi 4, M.2 SSD on GeeekPi adapter board, DS3231 RTC; optionally display + RC522 as its own terminal | Raspberry Pi OS (64-bit), from SSD | 1–5, 7, 8 |
+| Server (VM) | Linux VM in VirtualBox, no terminal | Debian 12 or 13 | 10 |
+| Client with touch | Raspberry Pi 4 (or 3/5), 4.3" DSI display, RC522, LEDs, buzzer | Raspberry Pi OS (64-bit) with desktop | 1–4, 5.6, 6, 7.2, 7.6 |
+| Client with LCD | Raspberry Pi Zero 2 W, 3, 4 or 5, LCD 1602 with I²C adapter, RC522, LEDs, buzzer | Raspberry Pi OS Lite (64-bit) | 1–4, 5.6, 6, 7.4, 7.6 |
+| Client with ESP32 (WiFi) | ESP32 DevKit, LCD 1602 with I²C adapter, RC522, LEDs, buzzer | Arduino firmware from `client_esp32/` | 5.5, 12 |
+
+Order: first set up the server completely (including HTTPS), then create each terminal in the web interface and set up the client.

@@ -1,0 +1,73 @@
+## 8. Betrieb
+
+### 8.1 Automatische Datensicherung
+
+Nur auf dem Server. Zusätzlich zum Backup-Knopf in der Weboberfläche (und zur Spiegelung, falls eingerichtet) sichert ein nächtlicher Auftrag die Datenbank und hält 30 Tage vor:
+
+```bash
+mkdir -p ~/tapgrid/daten/backup
+crontab -e
+```
+
+Am Ende eintragen (eine Zeile):
+
+```bash
+15 2 * * * sqlite3 /home/pi/tapgrid/daten/tapgrid.db ".backup '/home/pi/tapgrid/daten/backup/z_$(date +\%F).db'" && find /home/pi/tapgrid/daten/backup -name 'z_*.db' -mtime +30 -delete
+```
+
+Diese Sicherung liegt auf derselben Karte wie die Daten. Mindestens einmal pro Woche eine Kopie außerhalb des Pi ablegen (Backup-Knopf, NAS oder USB-Stick).
+
+### 8.2 Updates
+
+Einmal im Monat außerhalb der Arbeitszeit:
+
+```bash
+sudo apt update && sudo apt full-upgrade -y && sudo reboot
+```
+
+Neue Versionen von tapGrid: Ordner `tapgrid` mit der neuen Version überschreiben, dabei `config.ini` und den Ordner `daten` behalten, dann `sudo systemctl restart tapgrid-web` und Neustart.
+
+### 8.3 Zugriff absichern
+
+Weboberfläche und Terminals sind per HTTPS verschlüsselt (5.5), die Clients prüfen das Zertifikat des Servers gegen die eigene CA. Den Port 443 trotzdem nie im Router ins Internet freigeben; für Zugriff von außen ein VPN verwenden (z. B. FRITZ!Box-VPN oder WireGuard). Ein verlorenes oder gestohlenes Terminal unter **Terminals** sofort sperren.
+
+SSH-Zugang schützen: sicheres Passwort für `pi`, und wenn möglich Anmeldung per Schlüssel statt Passwort.
+
+### 8.4 Ins Gehäuse einbauen
+
+![Bild 3: Zuschnitt des Gehäuses (rot schneiden, blau gravieren, Logo in seinen Grautönen)](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/e_gehaeuse_zuschnitt.png)
+
+1. Displayrahmen hinter die Front leimen, sodass die sichtbare Fläche des Displays mittig im Fenster sitzt; Display einlegen.
+2. RFID-Rahmen hinter das gravierte Kartensymbol leimen, RC522 mit der Antenne nach vorne einlegen und mit Heißkleber oder Klebepad fixieren.
+3. LEDs von innen in die Löcher der Front drücken (grün links bei „OK“, rot rechts bei „FEHLER“).
+4. Seiten, Deckel und Boden einstecken; Deckel und Boden haben die Lüftungslöcher.
+5. Netzteil- und ggf. Netzwerkkabel durch den Durchlass in der Rückwand führen, Rückwand über die Langlöcher an die Abstandsbolzen schrauben und aufstecken.
+6. Zwei Schrauben im Abstand von 80 mm waagerecht in die Wand setzen (Kopf ca. 3 mm vorstehen lassen), Gehäuse mit den Schlüssellöchern einhängen und nach unten ziehen.
+
+Montagehöhe: Kartensymbol etwa 110–130 cm über dem Boden, nicht in direkter Sonne und nicht über einem Heizkörper.
+
+**LCD-Variante** (`gehaeuse_tapgrid_lcd.svg`): Das LCD-Modul von innen mit vier M3-Schrauben an die Front schrauben, sodass der schwarze Rahmen im Ausschnitt sitzt. Der Pi sitzt mit Abstandsbolzen auf der Rückwand (Langlöcher), RFID-Rahmen und LEDs wie oben.
+
+### 8.5 Abnahme-Checkliste
+
+- [ ] Pi startet nach Stromunterbrechung ohne Eingriff, Terminal erscheint im Vollbild
+- [ ] Display geht auch nach 15 Minuten ohne Berührung nicht aus
+- [ ] Uhrzeit am Terminal stimmt (`timedatectl`: synchronized yes)
+- [ ] Karte durch das Holz lesbar: grün „KOMMEN“, zweites Vorhalten nach 60 s orange „GEHEN“
+- [ ] LEDs und Summer reagieren
+- [ ] Unbekannte Karte erscheint unter **Karten** in der Weboberfläche
+- [ ] Weboberfläche von einem Büro-PC erreichbar, Anmeldung als Admin klappt
+- [ ] Firma, Bundesland, Sprache und Feiertage eingestellt, alle Mitarbeiter angelegt und Karten zugeordnet
+- [ ] Zweites Admin-Konto angelegt
+- [ ] Nächtliches Backup läuft (am Folgetag Datei in `daten/backup` prüfen), erste Kopie außerhalb des Pi abgelegt
+- [ ] Testbuchungen gelöscht bzw. Testmitarbeiter deaktiviert
+
+Zusätzlich bei Server und Clients:
+
+- [ ] Server läuft von der SSD (`findmnt /` zeigt `/dev/sda2`)
+- [ ] `sudo hwclock -r` liefert die richtige Zeit; nach Neustart ohne Netzwerkkabel stimmt die Uhr
+- [ ] Weboberfläche nur noch per `https://` erreichbar, `http://` leitet um; kein Zertifikatsfehler auf den Büro-PCs
+- [ ] Jeder Client erscheint unter **Terminals** als online
+- [ ] Netzwerkkabel am Client ziehen, Karte vorhalten: lila „GESPEICHERT“; Kabel wieder stecken: Buchung erscheint innerhalb von 30 s in der Weboberfläche
+- [ ] Clients: `findmnt /` zeigt `overlay`
+- [ ] Spiegelung (falls eingerichtet): Einstellungen zeigen „Synchron“, neue Buchung ist in der externen Datenbank sichtbar

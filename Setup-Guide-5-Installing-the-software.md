@@ -1,0 +1,148 @@
+## 5. Installing the software
+
+### 5.1 Packages
+
+All required libraries come from the Raspberry Pi OS package sources; `pip` is not needed:
+
+```bash
+# Server (Pi or VM)
+sudo apt install -y python3-flask python3-openpyxl python3-reportlab python3-waitress \
+                    nginx chrony sqlite3 unzip
+# Server in addition, if it is a terminal itself
+sudo apt install -y python3-pyqt6 python3-spidev python3-gpiozero python3-smbus
+# Client with touch display
+sudo apt install -y python3-pyqt6 python3-spidev python3-gpiozero python3-smbus chrony unzip
+# Client with LCD 1602 (Lite)
+sudo apt install -y python3-spidev python3-gpiozero python3-smbus chrony unzip
+```
+
+### 5.2 Copying the project to the Pi
+
+The project is publicly available on GitHub: [github.com/franzhefekranz/tapGrid](https://github.com/franzhefekranz/tapGrid). On the Pi (or in the VM):
+
+```bash
+sudo apt install -y git
+cd ~
+git clone https://github.com/franzhefekranz/tapGrid.git tapgrid      # results in /home/pi/tapgrid
+```
+
+Without internet on the Pi: on the PC choose **Code → Download ZIP** on GitHub, copy it to the Pi with WinSCP or a USB stick and unpack it to `/home/pi/tapgrid`. Then:
+
+```bash
+cd ~/tapgrid
+mkdir -p daten
+cp config.example.ini config.ini
+```
+
+### 5.3 Adapting config.ini
+
+```bash
+nano config.ini
+```
+
+| Section | Key | Value | Meaning |
+| --- | --- | --- | --- |
+| allgemein | datenbank | `/home/pi/tapgrid/daten/tapgrid.db` | location of the data; adapt for another username |
+| terminal | name | e.g. `Eingang` | appears on the terminal and in the entry log |
+| terminal | leser | `rc522` | `tastatur` for USB readers that type like a keyboard |
+| terminal | sperrzeit\_sekunden | `60` | do not record the same card again within this time |
+| terminal | sprache | empty | language of the terminal (`de`, `en` …); empty = default language of the server (chapter 11) |
+| web | port | `8080` | port of the web interface |
+| web | session\_minuten | `30` | automatic logout |
+| hardware | rst\_gpio, summer\_gpio, led\_gruen\_gpio, led\_rot\_gpio | `25`, `18`, `23`, `24` | only change if wired differently |
+
+Additional keys for server and clients:
+
+| Section | Key | Server | Client |
+| --- | --- | --- | --- |
+| allgemein | modus | `server` | `client` |
+| client | server\_url, token, ca\_datei | – | from the web interface (5.6) |
+| terminal | anzeige | `dsi`, if the server is a terminal | `dsi` (touch) or `lcd1602` |
+| terminal | lcd, lcd\_adresse | – | `lcd = ja` for an LCD in addition to the touch display; address from `i2cdetect` |
+| web | https | `ja` (behind nginx) | – |
+| spiegel | aktiv, typ, … | optional (5.7) | – |
+
+On the clients the `[allgemein] datenbank` key stays unused: clients have no database.
+
+### 5.4 Creating the database and the first administrator
+
+```bash
+python3 tools/init_db.py
+```
+
+The script asks for a username (default `admin`) and a password (at least 8 characters). The administrator later logs in to the web interface with this account and enters the company, federal state and employees there. Do **not** use the `--demo` switch here; it creates fictitious test data.
+
+This step only on the **server**.
+
+### 5.5 Setting up HTTPS (server)
+
+The web interface and the terminals only connect encrypted. The script creates your own certificate authority (CA) and with it a certificate for the server; nginx accepts the connections on port 443 and forwards them to the application, which now only listens locally.
+
+```bash
+cd ~/tapgrid
+sudo sh tools/zertifikat.sh tapgrid 192.168.178.50     # hostname and fixed IP of the server
+sudo cp systemd/nginx-tapgrid.conf /etc/nginx/sites-available/tapgrid
+sudo ln -sf /etc/nginx/sites-available/tapgrid /etc/nginx/sites-enabled/tapgrid
+sudo rm -f /etc/nginx/sites-enabled/default
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+The server certificate is valid for 825 days, the CA for 10 years. To renew, simply run the script again and reload nginx; clients and PCs do not need to change anything.
+
+So that browsers show no warning, import the file `/etc/tapgrid/tls/ca.crt` on every office PC as a trusted root certification authority (Windows: double-click → Install certificate → Local machine → “Trusted Root Certification Authorities”; Firefox: Settings → Certificates → Import). The file `ca.key` stays on the server and is never passed on.
+
+### 5.6 Registering a client with the server
+
+1. On the server, open **Terminals** in the web interface as administrator, enter a name (e.g. “Workshop”), **Create**.
+2. Copy the lines shown (server address and token). The token is shown only once.
+3. Enter them in `config.ini` on the client and fetch the CA from the server:
+
+```bash
+cd ~/tapgrid
+scp pi@tapgrid.local:/etc/tapgrid/tls/ca.crt ca.crt
+nano config.ini
+```
+
+```bash
+[allgemein]
+modus = client
+
+[client]
+server_url = https://tapgrid.local
+token = <token from the web interface>
+ca_datei = /home/pi/tapgrid/ca.crt
+
+[terminal]
+name = Workshop
+anzeige = lcd1602        # or dsi
+```
+
+Test the connection (expected: the response with the terminal name):
+
+```bash
+curl --cacert ca.crt -H "Authorization: Bearer <token>" https://tapgrid.local/api/v1/ping
+```
+
+### 5.7 Optional: mirroring to an external database (server)
+
+The server continues to work with its local database. The `tapgrid-spiegel` service transfers every change to an external database within about one second, for analysis or as a running backup. Changes are logged in SQLite even if the target is currently unreachable and are transferred later. Password hashes, terminal tokens and the session key are not transferred. Values changed in the external database do not flow back.
+
+Preparing PostgreSQL (on the database server):
+
+```bash
+sudo -u postgres psql -c "CREATE USER tapgrid_spiegel PASSWORD 'geheim';"
+sudo -u postgres psql -c "CREATE DATABASE tapgrid OWNER tapgrid_spiegel;"
+```
+
+For MariaDB accordingly `CREATE DATABASE tapgrid; CREATE USER 'tapgrid_spiegel'@'%' IDENTIFIED BY 'geheim'; GRANT ALL ON tapgrid.* TO 'tapgrid_spiegel'@'%';`. The service creates the tables itself.
+
+On the tapGrid server:
+
+```bash
+sudo apt install -y python3-psycopg2      # for MariaDB: python3-pymysql
+nano ~/tapgrid/config.ini           # section [spiegel]: aktiv = ja, typ, host, benutzer, passwort
+python3 -m zeit.spiegel --voll            # initial transfer, shows the number of records
+python3 -m zeit.spiegel --status
+```
+
+An SQLite file on a mounted NAS drive also works as a target (`typ = sqlite`, `datei = /mnt/nas/tapgrid_spiegel.db`). Mirroring has been tested with PostgreSQL 16 and SQLite; MariaDB is implemented but not yet tested against a real server.

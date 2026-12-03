@@ -1,0 +1,73 @@
+## 8. Operation
+
+### 8.1 Automatic backup
+
+Only on the server. In addition to the backup button in the web interface (and mirroring, if set up), a nightly job backs up the database and keeps 30 days:
+
+```bash
+mkdir -p ~/tapgrid/daten/backup
+crontab -e
+```
+
+Add at the end (one line):
+
+```bash
+15 2 * * * sqlite3 /home/pi/tapgrid/daten/tapgrid.db ".backup '/home/pi/tapgrid/daten/backup/z_$(date +\%F).db'" && find /home/pi/tapgrid/daten/backup -name 'z_*.db' -mtime +30 -delete
+```
+
+This backup is on the same drive as the data. At least once a week, keep a copy outside the Pi (backup button, NAS or USB stick).
+
+### 8.2 Updates
+
+Once a month outside working hours:
+
+```bash
+sudo apt update && sudo apt full-upgrade -y && sudo reboot
+```
+
+New versions of tapGrid: overwrite the `tapgrid` folder with the new version, keeping `config.ini` and the `daten` folder, then `sudo systemctl restart tapgrid-web` and restart.
+
+### 8.3 Securing access
+
+The web interface and terminals are encrypted via HTTPS (5.5); the clients check the server certificate against your own CA. Still, never open port 443 to the internet in the router; for access from outside use a VPN (e.g. FRITZ!Box VPN or WireGuard). Block a lost or stolen terminal immediately under **Terminals**.
+
+Protect SSH access: a secure password for `pi`, and if possible key-based login instead of a password.
+
+### 8.4 Mounting in the enclosure
+
+![Figure 3: Cutting layout of the enclosure (red = cut, blue = engrave, logo in its original grey tones)](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/e_gehaeuse_zuschnitt.png)
+
+1. Glue the display frame behind the front so that the visible area of the display sits centred in the window; insert the display.
+2. Glue the RFID frame behind the engraved card symbol, insert the RC522 with the antenna facing forward and fix it with hot glue or an adhesive pad.
+3. Press the LEDs into the holes in the front from the inside (green on the left at “OK”, red on the right at “FEHLER”).
+4. Insert sides, lid and bottom; lid and bottom have the ventilation holes.
+5. Pass the power cable and, if used, the network cable through the passage in the back panel, screw the back panel to the standoffs via the slots and fit it.
+6. Put two screws horizontally into the wall 80 mm apart (let the heads stick out about 3 mm), hang the enclosure on the keyholes and pull it down.
+
+Mounting height: card symbol about 110–130 cm above the floor, not in direct sunlight and not above a radiator.
+
+**LCD variant** (`gehaeuse_tapgrid_lcd.svg`): screw the LCD module to the front from the inside with four M3 screws so that the black frame sits in the cut-out. The Pi sits on the back panel with standoffs (slots); RFID frame and LEDs as above.
+
+### 8.5 Acceptance checklist
+
+- [ ] Pi starts without intervention after a power interruption, terminal appears in full screen
+- [ ] Display does not switch off even after 15 minutes without touch
+- [ ] Time on the terminal is correct (`timedatectl`: synchronized yes)
+- [ ] Card readable through the wood: green “CLOCK IN”, holding it again after 60 s orange “CLOCK OUT”
+- [ ] LEDs and buzzer respond
+- [ ] Unknown card appears under **Cards** in the web interface
+- [ ] Web interface reachable from an office PC, login as admin works
+- [ ] Company, federal state, language and holidays set, all employees created and cards assigned
+- [ ] Second admin account created
+- [ ] Nightly backup runs (check the file in `daten/backup` the next day), first copy stored outside the Pi
+- [ ] Test entries deleted or test employee deactivated
+
+Additionally for server and clients:
+
+- [ ] Server runs from the SSD (`findmnt /` shows `/dev/sda2`)
+- [ ] `sudo hwclock -r` returns the correct time; after a restart without network cable the clock is right
+- [ ] Web interface only reachable via `https://`, `http://` redirects; no certificate error on the office PCs
+- [ ] Every client appears as online under **Terminals**
+- [ ] Unplug the network cable on the client, hold a card: purple “SAVED”; plug the cable back in: the entry appears in the web interface within 30 s
+- [ ] Clients: `findmnt /` shows `overlay`
+- [ ] Mirroring (if set up): settings show “In sync”, a new entry is visible in the external database

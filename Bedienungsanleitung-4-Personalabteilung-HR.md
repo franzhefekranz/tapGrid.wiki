@@ -1,0 +1,109 @@
+## 4. Personalabteilung (HR)
+
+HR hat alle Funktionen der Mitarbeiter (für die eigenen Zeiten) und zusätzlich die Menüpunkte **Anwesenheit**, **Mitarbeiter**, **Anträge prüfen**, **Karten** und **Feiertage**. Administratoren kann HR nicht bearbeiten, und eigene Anträge kann HR nicht selbst genehmigen.
+
+### 4.1 Übersicht
+
+Unter den eigenen Kacheln steht der Bereich **Verwaltung** mit Zählern: wie viele Mitarbeiter gerade anwesend sind, wie viele Anträge offen sind, wie viele Einträge auf Validierung warten und wie viele unbekannte Karten am Terminal gelesen wurden. Ein Klick führt jeweils zur passenden Seite.
+
+![Bild 9: Übersicht für HR mit Verwaltungszählern](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/bild09.png)
+
+### 4.2 Anwesenheit
+
+Die Liste zeigt alle aktiven Mitarbeiter mit Status (grüner Punkt = anwesend), letzter Buchung und einer heutigen Abwesenheit. Mit **aktualisieren** laden Sie den aktuellen Stand, etwa für eine Evakuierungsliste. Ein Klick auf den Namen öffnet dessen Zeiten.
+
+![Bild 10: Anwesenheitsliste](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/bild10.png)
+
+### 4.3 Mitarbeiter verwalten
+
+**Mitarbeiter** listet alle Benutzer mit Personalnummer, Rolle, Karte, Wochensoll und aktuellem Saldo. Inaktive erscheinen grau.
+
+![Bild 11: Mitarbeiterliste](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/bild11.png)
+
+Neuen Mitarbeiter anlegen:
+
+1. **+ Neuer Mitarbeiter** klicken.
+2. Vorname, Nachname, Benutzername (Login) und ein Startpasswort (mindestens 8 Zeichen) eingeben. Der Mitarbeiter muss es bei der ersten Anmeldung ändern.
+3. Rolle wählen: HR kann **Mitarbeiter**, **Mitarbeiter mit Selbsterfassung** oder **Personalabteilung** vergeben.
+4. **Eintritt / Saldo-Start**: ab diesem Tag zählt das Soll.
+5. **Sollstunden pro Woche**, **Urlaubstage pro Jahr** und **Arbeitstage** setzen. Das Tagessoll ist Wochenstunden ÷ Arbeitstage (z. B. 20 h an Mo–Mi = 6:40 pro Tag).
+6. **Übertrag Gleitzeit**: Stunden aus einem alten System, z. B. `12,5` oder `-3`.
+7. Optional eine **Sprache** wählen (sonst gilt der Systemstandard), Karte zuordnen (Abschnitt 4.4) und **Speichern**.
+
+![Bild 12: Neuen Mitarbeiter anlegen, unten die zuletzt gelesenen unbekannten Karten](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/bild12.png)
+
+Zum Bearbeiten in der Liste auf **bearbeiten** klicken. Ein neues Passwort setzen Sie, indem Sie es eintragen; leer lassen = unverändert. Wer **aktiv** abwählt, sperrt den Zugang und die Karte, die Zeiten bleiben erhalten.
+
+### 4.4 Karten zuordnen
+
+Neue Karten werden ohne Eintippen der Nummer eingelernt:
+
+1. Die neue Karte einmal ans Terminal halten. Es zeigt rot „Karte unbekannt“ mit der UID.
+2. In der Weboberfläche **Karten** öffnen. Die Karte steht unter **Unbekannte Karten** mit Uhrzeit und Terminal.
+3. Mitarbeiter in der Auswahl wählen und **Zuordnen** klicken. Die nächste Buchung mit dieser Karte zählt sofort.
+
+![Bild 13: Unbekannte und vergebene Karten](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/bild13.png)
+
+Alternativ beim Anlegen oder Bearbeiten eines Mitarbeiters unten auf eine der zuletzt gelesenen Karten klicken; die UID wird ins Feld übernommen. **Verwerfen** entfernt versehentlich gelesene Fremdkarten aus der Liste. Verlorene Karte: beim Mitarbeiter das UID-Feld leeren und speichern, dann neue Karte zuordnen.
+
+### 4.5 Zeiten anderer Mitarbeiter ansehen
+
+In **Meine Zeiten** erscheint für HR rechts oben eine Auswahl aller Mitarbeiter. In jeder Zeile steht rechts **bearbeiten** für die Tageskorrektur. Zusätzlich gibt es den Knopf **Alle Mitarbeiter exportieren** (ein PDF mit einer Seite je Mitarbeiter, eine Excel-Datei mit einem Blatt je Mitarbeiter oder eine gemeinsame CSV) und eine Zeile zum Eintragen von Abwesenheiten.
+
+![Bild 14: Monatsansicht eines Mitarbeiters aus Sicht von HR](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/bild14.png)
+
+### 4.6 Buchungen korrigieren
+
+Über **bearbeiten** in der Monatsansicht öffnen Sie einen einzelnen Tag. Oben stehen Netto, Soll und Differenz, darunter alle Buchungen.
+
+![Bild 15: Tag bearbeiten – die ersetzte Buchung bleibt durchgestrichen sichtbar](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/bild15.png)
+
+- **Ändern**: Uhrzeit oder Art anpassen, Grund eingeben, **Ändern** klicken.
+- **Löschen**: Grund eingeben, **Löschen** klicken (z. B. bei einer Doppelbuchung).
+- **Neue Buchung**: Uhrzeit, Art und Grund eingeben, **Hinzufügen**.
+
+Der Grund ist immer Pflicht. Nichts wird überschrieben: Die ursprüngliche Buchung bleibt durchgestrichen mit „(ersetzt/gelöscht)“ stehen, die neue zeigt Quelle „korrektur“, den Grund und Ihren Namen. Jede Änderung steht außerdem im Protokoll. Mit ◀ und ▶ wechseln Sie zum Vor- oder Folgetag.
+
+### 4.7 Abwesenheiten eintragen
+
+- **Einzelner Tag**: in der Tagesansicht unten unter **Abwesenheit an diesem Tag** die Art wählen, ggf. **halber Tag** ankreuzen, **Speichern**. „– keine –“ entfernt die Abwesenheit.
+- **Zeitraum**: in der Monatsansicht des Mitarbeiters in der Zeile **Abwesenheit von / bis** Daten und Art wählen, **Eintragen**. Wochenenden, freie Tage und Feiertage werden übersprungen; die Meldung nennt die Zahl der eingetragenen Arbeitstage.
+
+| Art | Wirkung auf den Saldo |
+| --- | --- |
+| Urlaub | Tagessoll wird gutgeschrieben, zählt gegen den Urlaubsanspruch |
+| Krank | Tagessoll wird gutgeschrieben |
+| Sonderurlaub | Tagessoll wird gutgeschrieben |
+| Berufsschule / Fortbildung | Tagessoll wird gutgeschrieben |
+| Gleitzeit (Freizeitausgleich) | keine Gutschrift, der Tag geht vom Saldo ab |
+
+### 4.8 Anträge prüfen
+
+**Anträge prüfen** listet alle offenen Anträge mit Mitarbeiter, Inhalt und Begründung. Der Name führt zum betroffenen Monat, damit Sie den Antrag vorher prüfen können.
+
+![Bild 16: Offene und zuletzt bearbeitete Anträge](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/bild16.png)
+
+1. Optional eine Antwort eintragen (sieht der Mitarbeiter).
+2. **Genehmigen**: Eine Buchung wird mit Quelle „antrag“ eingetragen, ein Urlaub für alle Arbeitstage des Zeitraums.
+3. **Ablehnen**: Es wird nichts gebucht, der Mitarbeiter sieht Status und Antwort.
+
+### 4.9 Feiertage
+
+Gesetzliche Feiertage werden für das eingestellte Bundesland automatisch berechnet. Ergänzen Sie hier regionale Feiertage (z. B. Mariä Himmelfahrt in katholischen Gemeinden Bayerns), Betriebsurlaub oder halbe Tage wie Heiligabend und Silvester. An einem halben Feiertag gilt das halbe Tagessoll. Manuelle Einträge lassen sich mit **entfernen** löschen.
+
+![Bild 17: Feiertage mit manuellen Einträgen für Heiligabend und Silvester](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/bild17.png)
+
+### 4.10 Selbst erfasste Zeiten validieren
+
+Unter **Validierung** stehen alle Einträge von Mitarbeitern mit Selbsterfassung, die noch niemand geprüft hat, je Mitarbeiter und Tag in einem Kasten. Darin sehen Sie alle Buchungen des Tages (offene gestrichelt), Notizen, Netto, Soll und Differenz. Die Zahl der offenen Einträge steht auch in der Übersicht unter **Zu validieren**.
+
+![Bild 17a: Selbst erfasste Zeiten validieren](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/bild17a.png)
+
+1. Mit **Monat** bei Bedarf die Umgebung prüfen (z. B. ob ein Gehen fehlt).
+2. Häkchen bei den Einträgen setzen, die geprüft werden sollen (vorausgewählt: alle offenen des Tages).
+3. **Markierte validieren**: Die Einträge werden normal, Ihr Name und die Uhrzeit werden gespeichert.
+4. **Markierte ablehnen**: Grund eintragen (Pflicht), dann klicken. Die Einträge zählen nicht mehr, bleiben aber mit dem Grund nachvollziehbar.
+
+Vier-Augen-Prinzip: Eigene Einträge und Einträge von Administratoren validiert immer eine andere Person; im Kasten steht dann ein Hinweis statt der Knöpfe. Aus demselben Grund kann HR die eigenen Buchungen unter **bearbeiten** nicht selbst korrigieren. Das übernimmt eine Kollegin, ein Kollege oder der Administrator.
+
+Die Rolle **Mitarbeiter mit Selbsterfassung** vergeben Sie im Mitarbeiterformular unter **Rolle**.

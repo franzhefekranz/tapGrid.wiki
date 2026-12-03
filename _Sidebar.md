@@ -1,0 +1,48 @@
+### [Deutsch](Home)
+**Bedienungsanleitung**
+- [1. Überblick](Bedienungsanleitung-1-Uberblick)
+- [2. Terminal: Stempeln](Bedienungsanleitung-2-Terminal-Stempeln)
+- [3. Mitarbeiter](Bedienungsanleitung-3-Mitarbeiter)
+- [4. Personalabteilung (HR)](Bedienungsanleitung-4-Personalabteilung-HR)
+- [5. Administrator](Bedienungsanleitung-5-Administrator)
+- [6. Häufige Fragen und Fehlerbehebung](Bedienungsanleitung-6-Haufige-Fragen-und-Fehlerbehebung)
+
+**Einrichtungsanleitung**
+- [0. Aufbau: ein Server, beliebig viele Terminals](Einrichtungsanleitung-0-Aufbau-ein-Server-beliebig-viele-Terminals)
+- [1. Überblick](Einrichtungsanleitung-1-Uberblick)
+- [2. Betriebssystem installieren](Einrichtungsanleitung-2-Betriebssystem-installieren)
+- [3. Hardware anschließen](Einrichtungsanleitung-3-Hardware-anschliessen)
+- [4. System konfigurieren](Einrichtungsanleitung-4-System-konfigurieren)
+- [5. Software installieren](Einrichtungsanleitung-5-Software-installieren)
+- [6. Testen](Einrichtungsanleitung-6-Testen)
+- [7. Autostart einrichten](Einrichtungsanleitung-7-Autostart-einrichten)
+- [8. Betrieb](Einrichtungsanleitung-8-Betrieb)
+- [9. Fehlerbehebung](Einrichtungsanleitung-9-Fehlerbehebung)
+- [10. Server in einer Linux-VM (VirtualBox)](Einrichtungsanleitung-10-Server-in-einer-Linux-VM-VirtualBox)
+- [11. Sprachen](Einrichtungsanleitung-11-Sprachen)
+- [12. ESP32-Terminal (WLAN)](Einrichtungsanleitung-12-ESP32-Terminal-WLAN)
+
+### [English](Home-en)
+**User guide**
+- [1. Overview](User-Guide-1-Overview)
+- [2. Terminal: clocking in and out](User-Guide-2-Terminal-clocking-in-and-out)
+- [3. Employees](User-Guide-3-Employees)
+- [4. Human resources (HR)](User-Guide-4-Human-resources-HR)
+- [5. Administrator](User-Guide-5-Administrator)
+- [6. Frequently asked questions and troubleshooting](User-Guide-6-Frequently-asked-questions-and-troubleshooting)
+
+**Setup guide**
+- [0. Structure: one server, any number of terminals](Setup-Guide-0-Structure-one-server-any-number-of-terminals)
+- [1. Overview](Setup-Guide-1-Overview)
+- [2. Installing the operating system](Setup-Guide-2-Installing-the-operating-system)
+- [3. Connecting the hardware](Setup-Guide-3-Connecting-the-hardware)
+- [4. Configuring the system](Setup-Guide-4-Configuring-the-system)
+- [5. Installing the software](Setup-Guide-5-Installing-the-software)
+- [6. Testing](Setup-Guide-6-Testing)
+- [7. Setting up autostart](Setup-Guide-7-Setting-up-autostart)
+- [8. Operation](Setup-Guide-8-Operation)
+- [9. Troubleshooting](Setup-Guide-9-Troubleshooting)
+- [10. Server in a Linux VM (VirtualBox)](Setup-Guide-10-Server-in-a-Linux-VM-VirtualBox)
+- [11. Languages](Setup-Guide-11-Languages)
+- [12. ESP32 terminal (WiFi)](Setup-Guide-12-ESP32-terminal-WiFi)
+
