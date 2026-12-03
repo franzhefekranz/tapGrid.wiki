@@ -18,7 +18,7 @@ Erwartet: `RC522 Version: 0x92 – Karte vorhalten`. Originale Chips melden 0x91
 
 ### 6.2 Terminal
 
-Im Terminalfenster **auf dem Desktop des Pi** (nicht per SSH) starten:
+Per SSH oder an der Textkonsole starten; das Terminal erscheint bildschirmfüllend auf dem Display des Pi (ohne Desktop):
 
 ```bash
 cd ~/tapgrid

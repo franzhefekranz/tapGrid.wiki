@@ -25,15 +25,15 @@ Das ist die Angabe aus dem Waveshare-Wiki für das 4,3"-DSI-Display mit 800 × 4
 
 Neuere Waveshare-Modelle mit der Bezeichnung **4.3-DSI-TOUCH-A** (480 × 800, Hochformat) brauchen einen anderen Treiber. Steht diese Bezeichnung auf deinem Display, gilt die [Anleitung für 4.3-DSI-TOUCH-A](https://docs.waveshare.com/4.3-DSI-TOUCH-A/User-Guide-Rpi) statt der beiden Zeilen oben.
 
-### 4.2 SPI, Desktop-Autologin und Bildschirmschoner
+### 4.2 SPI und Bildschirmschoner
 
 ```bash
 sudo raspi-config nonint do_spi 0          # SPI einschalten (für den RC522)
-sudo raspi-config nonint do_boot_behaviour B4   # Desktop mit automatischer Anmeldung
+sudo raspi-config nonint do_boot_behaviour B1   # Textkonsole, keine automatische Anmeldung
 sudo raspi-config nonint do_blanking 1     # Bildschirmabschaltung aus
 ```
 
-Dasselbe geht interaktiv mit `sudo raspi-config` unter **Interface Options → SPI**, **System Options → Boot / Auto Login → Desktop Autologin** und **Display Options → Screen Blanking → No**. Ohne diese Einstellung geht das Display nach etwa zehn Minuten ohne Berührung aus, und Mitarbeiter sehen beim Stempeln nichts. Danach neu starten.
+Dasselbe geht interaktiv mit `sudo raspi-config` unter **Interface Options → SPI**, **System Options → Boot / Auto Login → Console** und **Display Options → Screen Blanking → No**. Ohne die letzte Einstellung kann das Display nach etwa zehn Minuten ohne Berührung ausgehen, und Mitarbeiter sehen beim Stempeln nichts. Danach neu starten.
 
 Prüfen, ob SPI aktiv ist:
 
@@ -49,11 +49,11 @@ sudo apt install -y i2c-tools
 i2cdetect -y 1          # erwartet: 27 (oder 3f) für das LCD, 68 für die DS3231
 ```
 
-Ohne Touch-Display (Lite: LCD-Client, Server mit LCD oder ganz ohne Terminal) entfallen Desktop-Autologin, Bildschirmabschaltung und 4.1/4.3; der Pi startet im Textmodus.
+Ohne Touch-Display (LCD-Client, Server mit LCD oder ganz ohne Terminal) entfallen Bildschirmabschaltung und 4.1/4.3.
 
 ### 4.3 Bildschirm drehen (nur bei Bedarf)
 
-Steht das Bild nach dem Einbau auf dem Kopf: im Desktop **Menü → Einstellungen → Screen Configuration → Screen → DSI-1 → Orientation** wählen und **Apply**. Unter Bookworm wird der Touch dabei automatisch mitgedreht, wenn im Layout-Editor **Touchscreen** angehakt ist.
+Steht das Bild nach dem Einbau auf dem Kopf: in `config.ini` unter `[terminal]` `drehung = 180` eintragen (auch 90 oder 270) und das Terminal neu starten (`sudo systemctl restart tapgrid-terminal`). Bild und Touch werden zusammen gedreht.
 
 ### 4.4 Feste Adresse im Netzwerk
 
@@ -117,7 +117,7 @@ In `chrony-client.conf` steht `tapgrid.local`; bei anderem Namen oder fester IP 
 
 ### 4.8 Server: Remotedesktop bei Bedarf (XFCE und xrdp)
 
-Der Server mit Lite startet ohne Oberfläche; auf einem angeschlossenen LCD läuft das Terminal. Wer trotzdem einen Desktop zum Verwalten möchte (Weboberfläche im Browser auf dem Pi, Dateien, Terminalfenster), öffnet ihn nur bei Bedarf per Remotedesktop vom PC aus. Der Pi selbst zeigt dabei nichts an.
+Der Server startet ohne Oberfläche; auf einem angeschlossenen Touch-Display oder LCD läuft das Terminal. Wer trotzdem einen Desktop zum Verwalten möchte (Weboberfläche im Browser auf dem Pi, Dateien, Terminalfenster), öffnet ihn nur bei Bedarf per Remotedesktop vom PC aus. Der Pi selbst zeigt dabei nichts an.
 
 *a) Pakete installieren:* mit `--no-install-recommends`, sonst kommt der Anmeldebildschirm `lightdm` mit, der beim Start eine Oberfläche öffnen würde. `xorgxrdp` ist der Grafikteil von xrdp und muss ausdrücklich dabei sein.
 

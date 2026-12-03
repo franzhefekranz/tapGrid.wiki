@@ -25,15 +25,15 @@ This is the setting from the Waveshare wiki for the 4.3" DSI display with 800 ×
 
 Newer Waveshare models labelled **4.3-DSI-TOUCH-A** (480 × 800, portrait) need a different driver. If your display carries this label, follow the [guide for 4.3-DSI-TOUCH-A](https://docs.waveshare.com/4.3-DSI-TOUCH-A/User-Guide-Rpi) instead of the two lines above.
 
-### 4.2 SPI, desktop autologin and screen blanking
+### 4.2 SPI and screen blanking
 
 ```bash
 sudo raspi-config nonint do_spi 0          # enable SPI (for the RC522)
-sudo raspi-config nonint do_boot_behaviour B4   # desktop with automatic login
+sudo raspi-config nonint do_boot_behaviour B1   # text console, no automatic login
 sudo raspi-config nonint do_blanking 1     # screen blanking off
 ```
 
-The same can be done interactively with `sudo raspi-config` under **Interface Options → SPI**, **System Options → Boot / Auto Login → Desktop Autologin** and **Display Options → Screen Blanking → No**. Without this setting the display switches off after about ten minutes without touch, and employees see nothing when clocking. Restart afterwards.
+The same can be done interactively with `sudo raspi-config` under **Interface Options → SPI**, **System Options → Boot / Auto Login → Console** and **Display Options → Screen Blanking → No**. Without the last setting the display may switch off after about ten minutes without touch, and employees see nothing when clocking. Then restart.
 
 Check whether SPI is active:
 
@@ -49,11 +49,11 @@ sudo apt install -y i2c-tools
 i2cdetect -y 1          # expected: 27 (or 3f) for the LCD, 68 for the DS3231
 ```
 
-Without a touch display (Lite: LCD client, server with LCD or without any terminal), desktop autologin, screen blanking and 4.1/4.3 do not apply; the Pi starts in text mode.
+Without a touch display (LCD client, server with LCD or without any terminal), screen blanking and 4.1/4.3 do not apply.
 
 ### 4.3 Rotating the screen (only if needed)
 
-If the picture is upside down after mounting: on the desktop choose **Menu → Preferences → Screen Configuration → Screen → DSI-1 → Orientation** and **Apply**. Under Bookworm the touch input is rotated as well if **Touchscreen** is ticked in the layout editor.
+If the picture is upside down after installation: enter `drehung = 180` under `[terminal]` in `config.ini` (90 or 270 also work) and restart the terminal (`sudo systemctl restart tapgrid-terminal`). Picture and touch are rotated together.
 
 ### 4.4 Fixed address in the network
 
@@ -117,7 +117,7 @@ chronyc sources        # the line with ^* points to the server
 
 ### 4.8 Server: remote desktop on demand (XFCE and xrdp)
 
-The server with Lite starts without a graphical interface; the terminal runs on a connected LCD. If you still want a desktop for administration (web interface in a browser on the Pi, files, terminal window), open it only when needed via remote desktop from a PC. The Pi itself shows nothing.
+The server starts without a graphical interface; the terminal runs on a connected touch display or LCD. If you still want a desktop for administration (web interface in a browser on the Pi, files, terminal window), open it only when needed via remote desktop from a PC. The Pi itself shows nothing.
 
 *a) Install packages:* with `--no-install-recommends`, otherwise the login screen `lightdm` comes along and would open a graphical interface at startup. `xorgxrdp` is the graphics part of xrdp and must be included explicitly.
 

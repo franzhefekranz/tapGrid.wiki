@@ -1,6 +1,6 @@
 ## 7. Setting up autostart
 
-After this step both start automatically every time the Pi is switched on: the web interface as a system service, and the terminal – with touch display after the automatic desktop login (7.2), with LCD as a service without desktop (7.4).
+After this step both start automatically every time the Pi is switched on, without a desktop: the web interface and the terminal, each as a system service (touch display 7.2, LCD 7.4).
 
 ### 7.1 Web interface as a service
 
@@ -13,55 +13,31 @@ systemctl status tapgrid-web        # expected: active (running)
 
 For a username other than `pi`, adapt `User=` and `WorkingDirectory=` in the file first. After a crash the service restarts after 3 seconds. Show error messages: `journalctl -u tapgrid-web -n 50`.
 
-### 7.2 Terminal after login
+### 7.2 Touch terminal as a service (without desktop)
 
-First create a start script that restarts the terminal after a crash:
-
-```bash
-cat > ~/tapgrid/start_terminal.sh <<'EOF'
-#!/bin/sh
-cd /home/pi/tapgrid
-sleep 5
-while true; do
-  python3 -m terminal.terminal >> daten/terminal.log 2>&1
-  sleep 3
-done
-EOF
-chmod +x ~/tapgrid/start_terminal.sh
-```
-
-Then create the autostart entry:
+Without a desktop, the terminal draws directly to the display: via the graphics driver (Qt platform `eglfs`), or without it via the frame buffer (`linuxfb`). It chooses this itself. The service takes over the first text console (tty1), so no login prompt appears on the display.
 
 ```bash
-mkdir -p ~/.config/autostart
-cat > ~/.config/autostart/tapgrid-terminal.desktop <<'EOF'
-[Desktop Entry]
-Type=Application
-Name=tapGrid Terminal
-Exec=/home/pi/tapgrid/start_terminal.sh
-EOF
-sudo reboot
+sudo cp ~/tapgrid/systemd/tapgrid-terminal.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now tapgrid-terminal
+journalctl -u tapgrid-terminal -f            # live messages, expected: “Anzeige ohne Desktop: eglfs”
 ```
 
-After the restart the terminal appears in full screen. If it does not start, the installation uses the labwc autostart. Then set it up like this (the first line takes over the desktop's default entries so that the taskbar and background are kept):
+If your user name is not `pi`, adjust `User=` and `WorkingDirectory=` in the file first. The service restarts the terminal 3 seconds after a crash.
 
-```bash
-mkdir -p ~/.config/labwc
-[ -f ~/.config/labwc/autostart ] || cp /etc/xdg/labwc/autostart ~/.config/labwc/autostart
-echo '/home/pi/tapgrid/start_terminal.sh &' >> ~/.config/labwc/autostart
-```
-
-According to the [Arch wiki on labwc](https://wiki.archlinux.org/title/Labwc), `~/.config/labwc/autostart` is the intended place for programs that should start with the desktop.
+If the display stays black or startup aborts with “Could not open display”: `sudo apt install -y libgbm1 libdrm2 libegl1` and restart; if that does not help, add the line `Environment=QT_QPA_PLATFORM=linuxfb` under `[Service]` in the service file.
 
 ### 7.3 Maintenance on the terminal
 
-Because of the restart loop, the terminal opens again 3 seconds after being closed (tap the top left 5×). For maintenance via SSH, stop it:
+Tapping the top left corner 5 times ends the terminal; the service restarts it after 3 seconds. For maintenance via SSH, stop it and start it again afterwards:
 
 ```bash
-pkill -f start_terminal.sh; pkill -f terminal.terminal
+sudo systemctl stop tapgrid-terminal          # reader, LEDs and display are free
+sudo systemctl start tapgrid-terminal
 ```
 
-After maintenance run `sudo reboot` or start the script again. The terminal's log is in `~/tapgrid/daten/terminal.log`.
+The log is in the journal: `journalctl -u tapgrid-terminal -n 100`.
 
 ### 7.4 LCD terminal (client or server): terminal as a service
 
