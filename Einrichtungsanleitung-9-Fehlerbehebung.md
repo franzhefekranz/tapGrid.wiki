@@ -26,6 +26,7 @@
 | Statuszeile „Puffer nur im RAM“ | `~/tapgrid/tools/puffer_einrichten.sh status`; `systemctl status tapgrid-puffer`; Bereich anlegen (7.6) |
 | Buchung mit „Uhrzeit des Terminals unsicher“ | Client war offline, wurde neu gestartet und hatte keine gestellte Uhr; Zeit prüfen und korrigieren |
 | LCD bleibt leer | Kontrast-Potentiometer, `i2cdetect -y 1`, `lcd_adresse` in `config.ini` |
+| `hwclock: command not found` | `sudo apt install -y util-linux-extra` |
 | `hwclock: Cannot access the Hardware Clock` | Zeile `dtoverlay=i2c-rtc,ds3231` fehlt oder I²C-Verkabelung |
 | Spiegelung rot in den Einstellungen | Zugangsdaten in `[spiegel]`, Firewall/Port der externen Datenbank, `journalctl -u tapgrid-spiegel -n 50` |
 | Browser zeigt „502 Bad Gateway“ | nginx läuft, die Anwendung nicht: `systemctl status tapgrid-web` |

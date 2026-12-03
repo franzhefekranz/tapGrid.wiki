@@ -87,6 +87,7 @@ dtoverlay=i2c-rtc,ds3231
 Danach steht bei `i2cdetect -y 1` an Adresse 68 „UU“ (vom Treiber belegt). Die Ersatzuhr von Raspberry Pi OS entfernen und die Uhr beim Start auslesen lassen:
 
 ```bash
+sudo apt install -y util-linux-extra     # enthält hwclock (fehlt in Raspberry Pi OS Lite)
 sudo apt purge -y fake-hwclock
 sudo sed -i '/systemd/,+2 s/^/#/' /lib/udev/hwclock-set     # Block 'if [ -e /run/systemd/system ]' auskommentieren
 sudo hwclock -w        # aktuelle (per Internet gestellte) Zeit in die RTC schreiben

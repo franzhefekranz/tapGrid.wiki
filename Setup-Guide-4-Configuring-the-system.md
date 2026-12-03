@@ -87,9 +87,10 @@ dtoverlay=i2c-rtc,ds3231
 Afterwards `i2cdetect -y 1` shows “UU” at address 68 (used by the driver). Remove the substitute clock of Raspberry Pi OS and let the clock be read at startup:
 
 ```bash
+sudo apt install -y util-linux-extra     # contains hwclock (missing in Raspberry Pi OS Lite)
 sudo apt purge -y fake-hwclock
 sudo sed -i '/systemd/,+2 s/^/#/' /lib/udev/hwclock-set     # comment out the block 'if [ -e /run/systemd/system ]'
-sudo hwclock -w        # write the current (internet) time to the RTC
+sudo hwclock -w        # write the current (internet-synchronised) time to the RTC
 sudo hwclock -r        # check
 ```
 
