@@ -4,6 +4,8 @@ Only wire with the power switched off. The pin numbers are the physical numbers 
 
 ![Figure 1: Circuit diagram with pin assignment (from `schaltplan/schaltplan_uebersicht.png`, as Fritzing file `tapgrid.fzz`)](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/e_schaltplan.png)
 
+The same schematic is also available as a KiCad project and PDF, see chapter 13.
+
 ### 3.1 Display
 
 1. Insert the ribbon cable into the DSI connector of the Pi: lift the latch, push the cable in as far as it goes (contacts towards the board), press the latch down. On the Pi 5 use the DSI1 connector and the supplied 22-pin cable.

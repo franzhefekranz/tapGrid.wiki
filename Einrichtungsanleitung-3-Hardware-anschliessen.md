@@ -4,6 +4,8 @@ Alles nur im ausgeschalteten Zustand verdrahten. Die Pin-Nummern sind die physis
 
 ![Bild 1: Schaltplan mit Pinbelegung (aus `schaltplan/schaltplan_uebersicht.png`, als Fritzing-Datei `tapgrid.fzz`)](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/e_schaltplan.png)
 
+Denselben Schaltplan gibt es als KiCad-Projekt und PDF, siehe Kapitel 13.
+
 ### 3.1 Display
 
 1. Flachbandkabel in den DSI-Anschluss des Pi stecken: Verriegelung hochziehen, Kabel bis zum Anschlag einschieben (Kontakte zur Platine), Verriegelung herunterdrücken. Beim Pi 5 den Anschluss DSI1 verwenden und das mitgelieferte 22-polige Kabel.

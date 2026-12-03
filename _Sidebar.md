@@ -21,6 +21,7 @@
 - [10. Server in einer Linux-VM (VirtualBox)](Einrichtungsanleitung-10-Server-in-einer-Linux-VM-VirtualBox)
 - [11. Sprachen](Einrichtungsanleitung-11-Sprachen)
 - [12. ESP32-Terminal (WLAN)](Einrichtungsanleitung-12-ESP32-Terminal-WLAN)
+- [13. Schaltpläne (KiCad)](Einrichtungsanleitung-13-Schaltplane-KiCad)
 
 ### [English](Home-en)
 **User guide**
@@ -45,4 +46,5 @@
 - [10. Server in a Linux VM (VirtualBox)](Setup-Guide-10-Server-in-a-Linux-VM-VirtualBox)
 - [11. Languages](Setup-Guide-11-Languages)
 - [12. ESP32 terminal (WiFi)](Setup-Guide-12-ESP32-terminal-WiFi)
+- [13. Schematics (KiCad)](Setup-Guide-13-Schematics-KiCad)
 

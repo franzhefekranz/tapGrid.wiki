@@ -32,6 +32,7 @@ Hold your card, done: tapGrid records clock in and clock out automatically. A Ra
 - [10. Server in a Linux VM (VirtualBox)](Setup-Guide-10-Server-in-a-Linux-VM-VirtualBox)
 - [11. Languages](Setup-Guide-11-Languages)
 - [12. ESP32 terminal (WiFi)](Setup-Guide-12-ESP32-terminal-WiFi)
+- [13. Schematics (KiCad)](Setup-Guide-13-Schematics-KiCad)
 
 [Read online](https://franzhefekranz.github.io/tapGrid/en/einrichtungsanleitung.html) · [PDF](https://franzhefekranz.github.io/tapGrid/pdf/tapGrid_Setup_Guide_en.pdf)
 
