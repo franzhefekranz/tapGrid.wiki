@@ -12,7 +12,7 @@ All devices run **Raspberry Pi OS Lite (64-bit)**, i.e. without a desktop. The t
    - **Services** tab: enable SSH (password authentication)
 4. Write, insert the card into the Pi. Do not switch on yet; connect the hardware first (section 3).
 
-A network cable is more reliable than Wi-Fi for a permanently mounted terminal. The enclosure has no cut-out for it; the cable then runs through the cable passage in the back panel like the power cable.
+A network cable is more reliable than Wi-Fi for a permanently mounted terminal. Like the power cable, it enters from below through the cable opening in the bottom panel; the cable cover has its own slot for it.
 
 Log in via SSH from the PC (after the first start):
 

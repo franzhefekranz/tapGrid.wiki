@@ -12,7 +12,7 @@ Alle Geräte laufen mit **Raspberry Pi OS Lite (64-bit)**, also ohne Desktop. Au
    - Reiter **Dienste**: SSH aktivieren (Passwort-Authentifizierung)
 4. Schreiben, Karte in den Pi stecken. Noch nicht einschalten, zuerst die Hardware anschließen (Abschnitt 3).
 
-Netzwerkkabel ist für ein fest montiertes Terminal zuverlässiger als WLAN. Im Gehäuse ist dafür kein Ausschnitt vorgesehen; das Kabel läuft dann wie das Netzteilkabel durch den Kabeldurchlass in der Rückwand.
+Netzwerkkabel ist für ein fest montiertes Terminal zuverlässiger als WLAN. Das Kabel läuft wie das Netzteilkabel von unten durch die Kabelöffnung im Boden; die Kabelblende hat dafür einen eigenen Schlitz.
 
 Anmelden per SSH vom PC (nach dem ersten Start):
 

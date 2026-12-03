@@ -48,7 +48,7 @@ The terminal then shows date, time and “Hold card here”; under **Terminals**
 
 ![Figure 5: Cutting layout of the ESP32 enclosure (110 × 135 × 38 mm)](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/e_gehaeuse_esp32.png)
 
-The front is the same as for the LCD variant. Glue the three holding strips to the inside of the back panel: centred behind the RFID area, with the open end pointing down. Use the ESP32 board as a template while gluing. The board lies between the strips with the pin headers facing forward and is secured with a drop of hot glue. The USB cable runs down through the opening in the back panel.
+The front is the same as for the LCD variant. The three holding strips are glued to the inside of the back panel: centred behind the RFID area, open end facing down. The ESP32 board serves as a template when gluing. The board lies between the strips with the pin headers facing forward and is secured with a drop of hot glue. The USB cable runs down through the cable opening in the bottom and the cable cover.
 
 ### 12.6 Troubleshooting
 

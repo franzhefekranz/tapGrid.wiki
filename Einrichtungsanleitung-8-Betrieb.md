@@ -41,8 +41,9 @@ SSH-Zugang schützen: sicheres Passwort für `pi`, und wenn möglich Anmeldung p
 2. RFID-Rahmen hinter das gravierte Kartensymbol leimen. RC522 mit der glatten Rückseite (ohne Bauteile) nach vorne an die Front legen, die Stiftleiste nach rechts zu den Funkwellen; so liegt die Antenne hinter dem Kartensymbol. Abgewinkelte Stiftleiste auf der Bauteilseite einlöten, damit keine Pins nach vorne stehen. Mit Heißkleber oder Klebepad fixieren.
 3. LEDs von innen in die Löcher der Front drücken (grün links bei „OK“, rot rechts bei „FEHLER“).
 4. Seiten, Deckel und Boden einstecken; Deckel und Boden haben die Lüftungslöcher.
-5. Netzteil- und ggf. Netzwerkkabel durch den Durchlass in der Rückwand führen, Rückwand über die Langlöcher an die Abstandsbolzen schrauben und aufstecken.
-6. Zwei Schrauben im Abstand von 80 mm waagerecht in die Wand setzen (Kopf ca. 3 mm vorstehen lassen), Gehäuse mit den Schlüssellöchern einhängen und nach unten ziehen.
+5. Netzteil- und ggf. Netzwerkkabel von unten durch die Öffnung im Boden führen (die Stecker passen durch) und anschließen. Die Kabelblende von außen darüberschieben: USB-Kabel in den schmalen, Netzwerkkabel in den breiten Schlitz. Blende mit zwei M3-Schrauben (10 mm) und Muttern innen festschrauben; danach bleibt nur Platz für die Kabel.
+6. Rückwand über die Langlöcher an die Abstandsbolzen schrauben und aufstecken.
+7. Zwei Schrauben im Abstand von 80 mm waagerecht in die Wand setzen (Kopf ca. 3 mm vorstehen lassen), Gehäuse mit den Schlüssellöchern einhängen und nach unten ziehen.
 
 Montagehöhe: Kartensymbol etwa 110–130 cm über dem Boden, nicht in direkter Sonne und nicht über einem Heizkörper.
 
@@ -57,7 +58,7 @@ Montagehöhe: Kartensymbol etwa 110–130 cm über dem Boden, nicht in direkter 
 - **Dateien:** `stl/tapgrid3d_<variante>_gehaeuse_de.stl` (englische Gravur: `_en`) und `stl/tapgrid3d_<variante>_deckel.stl`, Varianten `dsi`, `lcd` und `esp32`. Zum Anpassen die OpenSCAD-Dateien `tapgrid3d_<variante>_<sprache>.scad`.
 - **Drucken:** Gehäuse mit der Front nach unten, Deckel mit der Außenseite nach unten, beides ohne Stützen. PETG ist am besten, weil die Rastzungen darin dauerhaft federn; PLA geht auch. 0,2 mm Schichthöhe, 3 Wandlinien.
 - **Farbige Schrift:** Die Gravur ist 0,6 mm tief. Mit der Farbe der Front beginnen, nach 0,6 mm (bei 0,2 mm Schichthöhe nach der 3. Schicht) auf die Schriftfarbe wechseln und zwei Schichten später zurück.
-- **Zusammenbau:** Display bzw. LCD, RC522 und LEDs wie oben einsetzen; den RC522 im angedruckten Rahmen mit Heißkleber fixieren. Pi bzw. ESP32 sitzen auf dem Deckel. Kabel durch den Durchlass führen, Deckel aufsetzen und eindrücken, bis alle vier Nasen hörbar in den Fenstern der Seitenwände einrasten.
+- **Zusammenbau:** Display bzw. LCD, RC522 und LEDs wie oben einsetzen; den RC522 im angedruckten Rahmen mit Heißkleber fixieren. Pi bzw. ESP32 sitzen auf dem Deckel. Kabel von unten durch die Öffnung im Boden führen und die Kabelblende (`stl/tapgrid3d_kabelblende.stl`) mit zwei M3-Schrauben und Muttern festschrauben, dann den Deckel aufsetzen und eindrücken, bis alle vier Nasen hörbar in den Fenstern der Seitenwände einrasten.
 - **Öffnen:** die vier Nasen nacheinander mit einem kleinen Schraubendreher durch die Fenster nach innen drücken und den Deckel abziehen.
 - **Ändern:** nach Änderungen an `gehaeuse/gehaeuse.py` die Dateien mit `python3 gehaeuse/gehaeuse3d.py` neu erzeugen; STL und Vorschaubilder rendert der Workflow „3D-Gehäuse rendern“ nach dem Push.
 

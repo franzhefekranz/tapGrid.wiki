@@ -48,7 +48,7 @@ Das Terminal zeigt danach Datum, Uhrzeit und „Karte vorhalten“; unter **Term
 
 ![Bild 5: Zuschnitt des ESP32-Gehäuses (110 × 135 × 38 mm)](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/e_gehaeuse_esp32.png)
 
-Die Front ist dieselbe wie bei der LCD-Variante. Auf die Innenseite der Rückwand werden die drei Halteleisten geleimt: mittig hinter dem RFID-Feld, das offene Ende nach unten. Das ESP32-Board dient beim Leimen als Lehre. Das Board liegt mit den Stiftleisten nach vorne zwischen den Leisten und wird mit einem Tropfen Heißkleber gesichert. Das USB-Kabel läuft nach unten durch die Öffnung in der Rückwand.
+Die Front ist dieselbe wie bei der LCD-Variante. Auf die Innenseite der Rückwand werden die drei Halteleisten geleimt: mittig hinter dem RFID-Feld, das offene Ende nach unten. Das ESP32-Board dient beim Leimen als Lehre. Das Board liegt mit den Stiftleisten nach vorne zwischen den Leisten und wird mit einem Tropfen Heißkleber gesichert. Das USB-Kabel läuft nach unten durch die Kabelöffnung im Boden und die Kabelblende.
 
 ### 12.6 Fehlerbehebung
 
