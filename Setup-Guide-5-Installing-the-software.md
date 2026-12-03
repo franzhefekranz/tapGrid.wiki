@@ -2,21 +2,21 @@
 
 ### 5.1 Packages
 
-All required libraries come from the Raspberry Pi OS package sources; `pip` is not needed:
+All required libraries come from the Raspberry Pi OS package sources; `pip` is not needed. Raspberry Pi OS Lite lacks some tools used in this guide (git, unzip, i2cdetect, hwclock); the first line installs them.
 
 ```bash
+# All Pis with Raspberry Pi OS Lite (server and clients)
+sudo apt install -y git unzip i2c-tools util-linux-extra chrony
 # Server (Pi or VM)
-sudo apt install -y python3-flask python3-openpyxl python3-reportlab python3-waitress \
-                    nginx chrony sqlite3 unzip
-# Server additionally, if it is a terminal with touch display itself
-sudo apt install -y python3-pyqt6 python3-spidev python3-gpiozero python3-smbus
-# … or with LCD 1602 (Lite, without desktop)
-sudo apt install -y python3-spidev python3-gpiozero python3-smbus
-# Client with touch display
-sudo apt install -y python3-pyqt6 python3-spidev python3-gpiozero python3-smbus chrony unzip
-# Client with LCD 1602 (Lite)
-sudo apt install -y python3-spidev python3-gpiozero python3-smbus chrony unzip
+sudo apt install -y python3-flask python3-openpyxl python3-reportlab python3-waitress nginx sqlite3
+# Terminal with touch display (server or client): Qt draws directly to the display without a desktop
+sudo apt install -y python3-pyqt6 libgbm1 libdrm2 libegl1 \
+                    python3-spidev python3-gpiozero python3-lgpio python3-smbus
+# Terminal with LCD 1602 (server or client)
+sudo apt install -y python3-spidev python3-gpiozero python3-lgpio python3-smbus
 ```
+
+In the VM (Debian/Ubuntu) only the server line and `git unzip chrony`; the other packages are for the hardware on the Pi.
 
 ### 5.2 Copying the project to the Pi
 

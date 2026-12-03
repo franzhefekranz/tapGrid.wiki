@@ -25,7 +25,7 @@ Once a month outside working hours:
 sudo apt update && sudo apt full-upgrade -y && sudo reboot
 ```
 
-New versions of tapGrid: overwrite the `tapgrid` folder with the new version, keeping `config.ini` and the `daten` folder, then `sudo systemctl restart tapgrid-web` and restart.
+New versions of tapGrid: `cd ~/tapgrid && git pull` (`config.ini` and the `daten` folder are kept), copy changed service files to `/etc/systemd/system/` again and run `sudo systemctl daemon-reload`, then restart. Without git: overwrite the `tapgrid` folder with the new version, keeping `config.ini` and `daten`.
 
 ### 8.3 Securing access
 

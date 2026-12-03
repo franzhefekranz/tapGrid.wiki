@@ -2,21 +2,21 @@
 
 ### 5.1 Pakete
 
-Alle benötigten Bibliotheken kommen aus den Raspberry-Pi-OS-Paketquellen, `pip` ist nicht nötig:
+Alle benötigten Bibliotheken kommen aus den Raspberry-Pi-OS-Paketquellen, `pip` ist nicht nötig. Raspberry Pi OS Lite bringt einige Werkzeuge nicht mit, die diese Anleitung benutzt (git, unzip, i2cdetect, hwclock); die erste Zeile holt sie nach.
 
 ```bash
+# Alle Pis mit Raspberry Pi OS Lite (Server und Clients)
+sudo apt install -y git unzip i2c-tools util-linux-extra chrony
 # Server (Pi oder VM)
-sudo apt install -y python3-flask python3-openpyxl python3-reportlab python3-waitress \
-                    nginx chrony sqlite3 unzip
-# Server zusätzlich, wenn er selbst ein Terminal mit Touch-Display ist
-sudo apt install -y python3-pyqt6 python3-spidev python3-gpiozero python3-smbus
-# … bzw. mit LCD 1602 (Lite, ohne Desktop)
-sudo apt install -y python3-spidev python3-gpiozero python3-smbus
-# Client mit Touch-Display
-sudo apt install -y python3-pyqt6 python3-spidev python3-gpiozero python3-smbus chrony unzip
-# Client mit LCD 1602 (Lite)
-sudo apt install -y python3-spidev python3-gpiozero python3-smbus chrony unzip
+sudo apt install -y python3-flask python3-openpyxl python3-reportlab python3-waitress nginx sqlite3
+# Terminal mit Touch-Display (Server oder Client): Qt zeichnet ohne Desktop direkt aufs Display
+sudo apt install -y python3-pyqt6 libgbm1 libdrm2 libegl1 \
+                    python3-spidev python3-gpiozero python3-lgpio python3-smbus
+# Terminal mit LCD 1602 (Server oder Client)
+sudo apt install -y python3-spidev python3-gpiozero python3-lgpio python3-smbus
 ```
+
+In der VM (Debian/Ubuntu) nur die Server-Zeile und `git unzip chrony`; die anderen Pakete sind für die Hardware am Pi.
 
 ### 5.2 Projekt auf den Pi kopieren
 

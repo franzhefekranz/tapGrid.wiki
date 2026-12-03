@@ -2,6 +2,14 @@
 
 After this step both start automatically every time the Pi is switched on, without a desktop: the web interface and the terminal, each as a system service (touch display 7.2, LCD 7.4).
 
+If your user is not called `pi`: after copying the service files (in this chapter and in 7.6), switch the copies to your name. The files in the project folder stay unchanged so that `git pull` runs cleanly later.
+
+```bash
+sudo sed -i "s/^User=pi$/User=$USER/; s#/home/pi#$HOME#g; s/chown pi:pi/chown $USER:$USER/" /etc/systemd/system/tapgrid-*.service
+grep -n "User=\|/home/" /etc/systemd/system/tapgrid-*.service      # check
+sudo systemctl daemon-reload
+```
+
 ### 7.1 Web interface as a service
 
 ```bash

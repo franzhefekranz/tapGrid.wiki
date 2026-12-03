@@ -158,4 +158,6 @@ polkit.addRule(function(action, subject) {
 
 *e) Verbinden:* am PC mit der Remotedesktopverbindung (Windows: `mstsc`, Linux: Remmina, macOS: Windows App) zu `tapgrid` (Port 3389), Sitzung **Xorg**, Benutzer und Passwort des Pi. Abmelden über das XFCE-Menü beendet die Sitzung; nur das Fenster zu schließen lässt sie weiterlaufen.
 
+Die Auflösung bestimmt der PC, nicht der Pi. Windows: vor dem Verbinden **Optionen einblenden → Anzeige** und die Größe wählen, mit **Speichern unter** als `.rdp`-Datei sichern; dort lassen sich auch Werte wie `desktopwidth:i:1600`, `desktopheight:i:900` und `smart sizing:i:1` (Bild passt sich der Fenstergröße an) eintragen. Remmina: im Profil **Auflösung** bzw. in der Sitzung **Dynamische Auflösungsaktualisierung**. Eine neue Auflösung gilt erst nach Abmelden über das XFCE-Menü und neuem Verbinden. Ist die Schrift zu klein: **Einstellungen → Erscheinungsbild → Schriften → DPI** erhöhen, z. B. auf 120.
+
 Bleibt das Fenster nach der Anmeldung schwarz oder schließt sich sofort: `~/.xsession` prüfen und die Meldungen ansehen (`cat ~/.xsession-errors`, `sudo journalctl -u xrdp-sesman`). Port 3389 nur im Firmennetz freigeben, nie ins Internet.

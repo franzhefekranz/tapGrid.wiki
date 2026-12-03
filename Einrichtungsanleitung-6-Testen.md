@@ -12,7 +12,7 @@ Erwartet: `RC522 Version: 0x92 – Karte vorhalten`. Originale Chips melden 0x91
 
 | Ausgabe | Ursache |
 | --- | --- |
-| `RC522 antwortet nicht (VersionReg=0x00)` oder `0xFF` | Verdrahtung (meist MISO/MOSI vertauscht oder 3,3 V fehlt) |
+| `RC522 antwortet nicht (VersionReg=0x00)` oder `0xFF` | Terminal-Dienst vorher anhalten (`sudo systemctl stop tapgrid-terminal tapgrid-terminal-lcd`); Verdrahtung nach Beschriftung prüfen (meist MISO/MOSI vertauscht, SDA nicht an Pin 24 oder 3,3 V fehlt); Stiftleiste am RC522 verlötet? RST testweise an 3,3 V. SPI-Schleifentest: MISO (Pin 21) und MOSI (Pin 19) am Pi brücken, `python3 -c "import spidev; s = spidev.SpiDev(); s.open(0, 0); print(s.xfer2([0x12, 0x34]))"` muss `[18, 52]` zeigen – dann ist der Pi in Ordnung und das Modul vermutlich defekt |
 | `No such file or directory: /dev/spidev0.0` | SPI nicht aktiviert (4.2) oder kein Neustart |
 | Version ok, aber keine UID | Karte ist kein 13,56-MHz-Typ (z. B. 125-kHz-Karte) oder zu weit entfernt |
 

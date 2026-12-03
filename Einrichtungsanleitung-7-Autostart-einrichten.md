@@ -2,6 +2,14 @@
 
 Nach diesem Schritt startet beides nach jedem Einschalten von selbst und ohne Desktop: die Weboberfläche und das Terminal, jeweils als Systemdienst (Touch-Display 7.2, LCD 7.4).
 
+Heißt dein Benutzer nicht `pi`: Nach dem Kopieren der Dienstdateien (in diesem Kapitel und in 7.6) die Kopien auf deinen Namen umstellen. Die Dateien im Projektordner bleiben unverändert, damit `git pull` später sauber durchläuft.
+
+```bash
+sudo sed -i "s/^User=pi$/User=$USER/; s#/home/pi#$HOME#g; s/chown pi:pi/chown $USER:$USER/" /etc/systemd/system/tapgrid-*.service
+grep -n "User=\|/home/" /etc/systemd/system/tapgrid-*.service      # prüfen
+sudo systemctl daemon-reload
+```
+
 ### 7.1 Weboberfläche als Dienst
 
 ```bash
