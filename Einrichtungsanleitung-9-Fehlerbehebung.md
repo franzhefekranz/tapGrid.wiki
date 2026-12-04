@@ -8,12 +8,12 @@
 | Display zeigt Bild, Touch geht nicht | Displaymodell prüfen (4.3-DSI-TOUCH-A braucht eigenen Treiber); Neustart |
 | Display geht nach einigen Minuten aus | Bildschirmabschaltung aus (4.2), Neustart |
 | Terminal startet nicht automatisch | `systemctl status tapgrid-terminal`, `journalctl -u tapgrid-terminal -n 50`; Display schwarz: Hinweise in 7.2 |
-| „RFID-Leser Fehler“ am Terminal | `python3 -m zeit.rfid_mfrc522` ausführen (6.1); Terminal vorher stoppen (7.3), sonst ist der Leser belegt |
+| „RFID-Leser Fehler“ am Terminal | Terminal stoppen und `sudo tapgrid-lesertest` ausführen (6.1) |
 | Karte wird durch das Holz nicht gelesen | RC522 direkt an der Front-Innenseite? Metall in der Nähe? Karte flach und mittig halten |
 | Summer/LEDs ohne Funktion | Polung der LEDs, BC547-Anschlüsse; im Journal (`journalctl -u tapgrid-terminal`) nach „GPIO-Rückmeldung deaktiviert“ suchen |
 | Weboberfläche nicht erreichbar | `systemctl status tapgrid-web`, `journalctl -u tapgrid-web -n 50`; IP-Adresse mit `hostname -I` prüfen; `.local`-Namen funktionieren nicht in jedem Netz, dann die IP verwenden |
 | Uhrzeit falsch | `timedatectl`; Internetzugang; Pi 4 ohne Internet: RTC-Modul (4.5) |
-| Admin-Passwort vergessen | per SSH: `python3 -c "import sys;sys.path.insert(0,'.');from zeit import db;from werkzeug.security import generate_password_hash as h;c=db.connect();c.execute(\"update users set pw_hash=?,pw_aendern=1 where username='admin'\",(h('NeuesPasswort1'),));c.commit()"` im Ordner `~/tapgrid` |
+| Admin-Passwort vergessen | `sudo -u tapgrid tapgrid-server --passwort-zuruecksetzen admin` (zeigt ein neues Zufallspasswort) |
 
 ### Server, Clients und Netzwerk
 
@@ -23,9 +23,9 @@
 | Client: „Terminal am Server nicht freigegeben“ | Token falsch oder Terminal gesperrt (Weboberfläche → **Terminals**) |
 | Client puffert, obwohl der Server läuft | `curl`-Test aus 5.6; nginx läuft? (`systemctl status nginx`) |
 | Änderungen am Client weg nach Neustart | Overlay ist an (gewollt); zum Ändern ausschalten (7.7) |
-| Statuszeile „Puffer nur im RAM“ | `~/tapgrid/tools/puffer_einrichten.sh status`; `systemctl status tapgrid-puffer`; Bereich anlegen (7.6) |
+| Statuszeile „Puffer nur im RAM“ | `sudo tapgrid-puffer-einrichten status`; `systemctl status tapgrid-puffer`; Bereich anlegen (7.6) |
 | Buchung mit „Uhrzeit des Terminals unsicher“ | Client war offline, wurde neu gestartet und hatte keine gestellte Uhr; Zeit prüfen und korrigieren |
-| LCD bleibt leer | Kontrast-Potentiometer, `i2cdetect -y 1`, `lcd_adresse` in `config.ini` |
+| LCD bleibt leer oder zeigt alte Uhrzeit | Kontrast-Potentiometer, `i2cdetect -y 1`, `anzeige = lcd1602` und `lcd_adresse` in `/etc/tapgrid/config.ini`, `journalctl -u tapgrid-terminal-lcd` |
 | `hwclock: command not found` | `sudo apt install -y util-linux-extra` |
 | `hwclock: Cannot access the Hardware Clock` | Zeile `dtoverlay=i2c-rtc,ds3231` fehlt oder I²C-Verkabelung |
 | Spiegelung rot in den Einstellungen | Zugangsdaten in `[spiegel]`, Firewall/Port der externen Datenbank, `journalctl -u tapgrid-spiegel -n 50` |

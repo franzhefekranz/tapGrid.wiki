@@ -53,7 +53,7 @@ Without a touch display (LCD client, server with LCD or without any terminal), s
 
 ### 4.3 Rotating the screen (only if needed)
 
-If the picture is upside down after installation: enter `drehung = 180` under `[terminal]` in `config.ini` (90 or 270 also work) and restart the terminal (`sudo systemctl restart tapgrid-terminal`). Picture and touch are rotated together.
+If the picture is upside down after installation: enter `drehung = 180` (also 90 or 270) under `[terminal]` in `/etc/tapgrid/config.ini` and restart the terminal (`sudo systemctl restart tapgrid-terminal`). Picture and touch are rotated together.
 
 ### 4.4 Fixed address in the network
 
@@ -89,34 +89,35 @@ Afterwards `i2cdetect -y 1` shows “UU” at address 68 (used by the driver). R
 ```bash
 sudo apt install -y util-linux-extra     # contains hwclock (missing in Raspberry Pi OS Lite)
 sudo apt purge -y fake-hwclock
-sudo hwclock -w        # write the current (internet-synchronised) time to the RTC
+sudo hwclock -w        # write the current (internet-set) time to the RTC
 sudo hwclock -r        # check
-sudo cp ~/tapgrid/systemd/tapgrid-rtc.service /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable tapgrid-rtc      # sets the system time from the RTC at every start
 ```
 
-chrony sets the time from the internet, writes it to the RTC regularly and passes it on to the terminals in the network, even if the internet fails:
+The service `tapgrid-rtc`, which sets the system time from the RTC at every start, comes with the package `tapgrid-raspberry`; `tapgrid-rolle` switches it on (5.2).
+
+chrony sets the time from the internet, regularly writes it to the RTC and passes it on to the terminals in the network, even if the internet fails. The template comes with the package, so do this after the installation (5.1):
 
 ```bash
 sudo apt install -y chrony
-sudo cp ~/tapgrid/systemd/chrony-server.conf /etc/chrony/conf.d/tapgrid.conf
+sudo cp /usr/share/tapgrid-raspberry/chrony-server.conf /etc/chrony/conf.d/tapgrid.conf
 sudo systemctl restart chrony
 chronyc tracking       # Leap status: Normal
 ```
 
-In `chrony-server.conf` restrict the `allow` lines to your own network, e.g. `allow 192.168.178.0/24`.
+In `/etc/chrony/conf.d/tapgrid.conf` restrict the `allow` lines to your own network, e.g. `allow 192.168.178.0/24`.
 
 ### 4.7 Client: time from the server
 
+After installing the package (5.1):
+
 ```bash
 sudo apt install -y chrony
-sudo cp ~/tapgrid/systemd/chrony-client.conf /etc/chrony/conf.d/tapgrid.conf
+sudo cp /usr/share/tapgrid-raspberry/chrony-client.conf /etc/chrony/conf.d/tapgrid.conf
 sudo systemctl restart chrony
-chronyc sources        # the line with ^* points to the server
+chronyc sources        # line with ^* points to the server
 ```
 
-`chrony-client.conf` contains `tapgrid.local`; adjust it for a different name or a fixed IP. The server records live entries with its own time anyway; the client's clock only matters for entries it buffers during a network outage, and for the display. The line `rtcsync` in the file tells the system that the clock is set; this is how the terminal recognises a reliable time for the buffer (7.6).
+`/etc/chrony/conf.d/tapgrid.conf` contains `tapgrid.local`; adapt it for a different name or a fixed IP. The server records live entries with its own time anyway; the client's clock only matters for entries it buffers during a network failure, and for the display. The line `rtcsync` in the file tells the system that the clock is set; this is how the terminal recognises a reliable time for the buffer (7.6).
 
 ### 4.8 Server: remote desktop on demand (XFCE and xrdp)
 

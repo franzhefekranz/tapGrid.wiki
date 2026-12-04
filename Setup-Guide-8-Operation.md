@@ -2,20 +2,15 @@
 
 ### 8.1 Automatic backup
 
-Only on the server. In addition to the backup button in the web interface (and mirroring, if set up), a nightly job backs up the database and keeps 30 days:
+Server only. In addition to the backup button in the web interface (and to mirroring, if set up), the service `tapgrid-sicherung.timer` backs up the database every night at 02:15 to `/var/lib/tapgrid/sicherung` and keeps 30 days.
 
 ```bash
-mkdir -p ~/tapgrid/daten/backup
-crontab -e
+sudo ls -l /var/lib/tapgrid/sicherung          # existing backups
+sudo systemctl start tapgrid-sicherung         # back up now
+systemctl list-timers tapgrid-sicherung        # next run
 ```
 
-Add at the end (one line):
-
-```bash
-15 2 * * * sqlite3 /home/pi/tapgrid/daten/tapgrid.db ".backup '/home/pi/tapgrid/daten/backup/z_$(date +\%F).db'" && find /home/pi/tapgrid/daten/backup -name 'z_*.db' -mtime +30 -delete
-```
-
-This backup is on the same drive as the data. At least once a week, keep a copy outside the Pi (backup button, NAS or USB stick).
+This backup is on the same drive as the data. At least once a week store a copy outside the Pi (backup button, NAS or USB stick). Restore: `sudo systemctl stop tapgrid-web`, copy the desired file to `/var/lib/tapgrid/tapgrid.db`, `sudo chown tapgrid:tapgrid /var/lib/tapgrid/tapgrid.db`, `sudo systemctl start tapgrid-web`.
 
 ### 8.2 Updates
 
@@ -25,13 +20,13 @@ Once a month outside working hours:
 sudo apt update && sudo apt full-upgrade -y && sudo reboot
 ```
 
-New versions of tapGrid: `cd ~/tapgrid && git pull` (`config.ini` and the `daten` folder are kept), copy changed service files to `/etc/systemd/system/` again and run `sudo systemctl daemon-reload`, then restart. Without git: overwrite the `tapgrid` folder with the new version, keeping `config.ini` and `daten`.
+New versions of tapGrid: download the new packages (5.1) and install them the same way. `config.ini`, database and certificates are kept, the services restart by themselves. On clients with write protection, switch off the overlay first (7.7).
 
 ### 8.3 Securing access
 
 The web interface and terminals are encrypted via HTTPS (5.5); the clients check the server certificate against your own CA. Still, never open port 443 to the internet in the router; for access from outside use a VPN (e.g. FRITZ!Box VPN or WireGuard). Block a lost or stolen terminal immediately under **Terminals**.
 
-Protect SSH access: a secure password for `pi`, and if possible key-based login instead of a password.
+Protect SSH access: a secure password for your own user, and if possible key-based login instead of a password.
 
 ### 8.4 Mounting in the enclosure
 
@@ -73,7 +68,7 @@ Mounting height: card symbol about 110–130 cm above the floor, not in direct s
 - [ ] Web interface reachable from an office PC, login as admin works
 - [ ] Company, federal state, language and holidays set, all employees created and cards assigned
 - [ ] Second admin account created
-- [ ] Nightly backup runs (check the file in `daten/backup` the next day), first copy stored outside the Pi
+- [ ] Nightly backup runs (check the file in `/var/lib/tapgrid/sicherung` the next day), first copy stored outside the Pi
 - [ ] Test entries deleted or test employee deactivated
 
 Additionally for server and clients:
@@ -83,6 +78,6 @@ Additionally for server and clients:
 - [ ] Web interface only reachable via `https://`, `http://` redirects; no certificate error on the office PCs
 - [ ] Every client appears as online under **Terminals**
 - [ ] Unplug the network cable on the client, hold a card: purple “SAVED”; plug the cable back in: the entry appears in the web interface within 30 s
-- [ ] Clients: `findmnt /` shows `overlay`, `~/tapgrid/tools/puffer_einrichten.sh status` shows `TGPUFFER eingehängt`
+- [ ] Clients: `findmnt /` shows `overlay`, `sudo tapgrid-puffer-einrichten status` shows `TGPUFFER eingehängt`
 - [ ] Unplug the network cable at the client, present a card, disconnect the client from power and start it again, plug the cable back in: the entry still arrives
 - [ ] Mirroring (if set up): settings show “In sync”, a new entry is visible in the external database

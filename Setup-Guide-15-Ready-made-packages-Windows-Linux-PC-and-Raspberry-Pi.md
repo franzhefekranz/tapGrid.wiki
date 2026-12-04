@@ -1,6 +1,6 @@
 ## 15. Ready-made packages: Windows, Linux PC and Raspberry Pi
 
-Instead of doing chapters 5 and 7 by hand, there are ready-made packages. They are attached to every version under **Releases** in the GitHub project (`https://github.com/franzhefekranz/tapGrid/releases`):
+All packages are attached to every version under **Releases** in the GitHub project (`https://github.com/franzhefekranz/tapGrid/releases`):
 
 | File | for | contains |
 | --- | --- | --- |
@@ -13,51 +13,22 @@ On first start, all packages create the administrator **admin** with a **random 
 
 ### 15.1 Raspberry Pi with the deb package
 
-Beforehand as usual: install Raspberry Pi OS (Trixie or Bookworm) (chapter 2), connect the hardware (chapter 3), set up SPI/I²C, display, fixed address and time (chapter 4). Then download and install both packages:
+Installation, roles, configuration and services on the Raspberry Pi: chapters 5 to 8. In addition here:
+
+**Remove:** `sudo apt remove tapgrid-raspberry tapgrid`; the time data in `/var/lib/tapgrid` is kept even with `purge`.
+
+**Switching from an installation from source** (folder `~/tapgrid`, 5.8): install the packages (5.1), then remove the old service files – they take precedence over those from the package –, take over the database and set the role:
 
 ```bash
-cd ~ && V=1.0.0
-wget https://github.com/franzhefekranz/tapGrid/releases/download/v$V/tapgrid_${V}_all.deb \
-     https://github.com/franzhefekranz/tapGrid/releases/download/v$V/tapgrid-raspberry_${V}_all.deb
-sudo apt install ./tapgrid_${V}_all.deb ./tapgrid-raspberry_${V}_all.deb
-```
-
-`apt` fetches all required packages (Flask, nginx, PyQt6, spidev …) by itself – including those missing in Raspberry Pi OS Lite. Afterwards the server is already running: the output shows the address and the first password. What else the Pi should do is set with `tapgrid-rolle`:
-
-| Command | Role |
-| --- | --- |
-| `sudo tapgrid-rolle server` | server only (default after installation) |
-| `sudo tapgrid-rolle server-touch` | server and touch terminal on the same Pi |
-| `sudo tapgrid-rolle server-lcd` | server and LCD 1602 terminal |
-| `sudo tapgrid-rolle client-touch` | touch terminal only, books on the server |
-| `sudo tapgrid-rolle client-lcd` | LCD terminal only, books on the server |
-| `tapgrid-rolle` | shows mode and enabled services |
-
-For the client roles, then enter `server_url` and `token` under `[client]` in `/etc/tapgrid/config.ini` (create the terminal in the web interface, 5.6) and copy the server's root certificate to `/etc/tapgrid/ca.crt` (`scp pi@<server>:/etc/tapgrid/ca.crt /tmp/ && sudo cp /tmp/ca.crt /etc/tapgrid/`). Offline buffer and write protection as in 7.6 and 7.7; in the package the script is called `sudo tapgrid-puffer-einrichten`.
-
-**Where is what?**
-
-| What | Location |
-| --- | --- |
-| Program | `/usr/lib/tapgrid` (do not change, replaced on updates) |
-| Configuration | `/etc/tapgrid/config.ini` |
-| Database, first password | `/var/lib/tapgrid/` (backup: `tapgrid.db`, see 8.1) |
-| Certificates | `/etc/tapgrid/tls/`, root certificate also at `/etc/tapgrid/ca.crt` and `http://<server>/ca.crt` |
-| Services | `tapgrid-web`, `tapgrid-spiegel`, `tapgrid-terminal`, `tapgrid-terminal-lcd`, `tapgrid-puffer`, `tapgrid-rtc` (user `tapgrid`) |
-| Commands | `tapgrid-rolle`, `tapgrid-terminal`, `tapgrid-server`, `tapgrid-zertifikat`, `tapgrid-puffer-einrichten` |
-
-**Update:** download the new packages and install them again with `sudo apt install ./tapgrid_…deb ./tapgrid-raspberry_…deb`; the services restart by themselves. **Remove:** `sudo apt remove tapgrid-raspberry tapgrid`; the time data in `/var/lib/tapgrid` is kept even with `purge`.
-
-**Switching from an installation according to chapter 5:** switch off the old services (`sudo systemctl disable --now tapgrid-web tapgrid-terminal tapgrid-terminal-lcd tapgrid-spiegel`, delete the unit files from `/etc/systemd/system`), install the packages, then take over the old database:
-
-```bash
+for f in /etc/systemd/system/tapgrid*.service; do sudo systemctl disable --now "$(basename "$f")"; done
+sudo rm -v /etc/systemd/system/tapgrid*.service && sudo systemctl daemon-reload
 sudo systemctl stop tapgrid-web
 sudo cp ~/tapgrid/daten/tapgrid.db /var/lib/tapgrid/tapgrid.db
 sudo chown tapgrid:tapgrid /var/lib/tapgrid/tapgrid.db
-sudo systemctl start tapgrid-web
+sudo tapgrid-rolle server-lcd               # or the role of the Pi (5.2)
 ```
 
-The old certificates in `/etc/tapgrid/tls` remain valid; clients and phones do not need to install anything again. Transfer entries from the old `config.ini` (e.g. `[spiegel]`, `[hardware]`) to `/etc/tapgrid/config.ini`.
+Transfer your own entries from `~/tapgrid/config.ini` (e.g. `[hardware]`, `[terminal]`, `[spiegel]`) to `/etc/tapgrid/config.ini`. Remove an old `crontab` entry for the backup (`crontab -e`); the package backs up by itself (8.1). The certificates in `/etc/tapgrid/tls` remain valid; clients and phones do not need to install anything again. Once everything works, first rename the old folder (`mv ~/tapgrid ~/tapgrid_alt`) and delete it after a few days.
 
 ### 15.2 Linux PC (Debian, Ubuntu, Mint)
 

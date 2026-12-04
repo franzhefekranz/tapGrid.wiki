@@ -26,7 +26,7 @@ Karte vorhalten, fertig: tapGrid bucht automatisch Kommen und Gehen. Ein Raspber
 - [4. System konfigurieren](Einrichtungsanleitung-4-System-konfigurieren)
 - [5. Software installieren](Einrichtungsanleitung-5-Software-installieren)
 - [6. Testen](Einrichtungsanleitung-6-Testen)
-- [7. Autostart einrichten](Einrichtungsanleitung-7-Autostart-einrichten)
+- [7. Dienste und Autostart](Einrichtungsanleitung-7-Dienste-und-Autostart)
 - [8. Betrieb](Einrichtungsanleitung-8-Betrieb)
 - [9. Fehlerbehebung](Einrichtungsanleitung-9-Fehlerbehebung)
 - [10. PC als Server oder Terminal (Windows und Linux)](Einrichtungsanleitung-10-PC-als-Server-oder-Terminal-Windows-und-Linux)

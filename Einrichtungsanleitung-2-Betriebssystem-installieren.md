@@ -14,10 +14,10 @@ Alle Geräte laufen mit **Raspberry Pi OS Lite (64-bit)**, also ohne Desktop. Au
 
 Netzwerkkabel ist für ein fest montiertes Terminal zuverlässiger als WLAN. Das Kabel läuft wie das Netzteilkabel von unten durch die Kabelöffnung im Boden; die Kabelblende hat dafür einen eigenen Schlitz.
 
-Anmelden per SSH vom PC (nach dem ersten Start):
+Anmelden per SSH vom PC (nach dem ersten Start; Benutzername wie im Raspberry Pi Imager vergeben):
 
 ```bash
-ssh pi@tapgrid.local
+ssh <benutzer>@tapgrid.local
 ```
 
 ### 2.1 Server: System auf der SSD

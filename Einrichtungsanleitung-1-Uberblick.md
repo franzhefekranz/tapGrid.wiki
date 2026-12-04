@@ -1,6 +1,6 @@
 ## 1. Überblick
 
-Die Einrichtung dauert etwa 1–2 Stunden und läuft in dieser Reihenfolge: SD-Karte (oder SSD) beschreiben → Hardware verdrahten → System konfigurieren → Software installieren → testen → Autostart einrichten → ins Gehäuse einbauen. Alle Befehle werden auf dem Pi ausgeführt, entweder direkt im Terminalfenster oder per SSH von einem PC.
+Die Einrichtung dauert etwa 1–2 Stunden und läuft in dieser Reihenfolge: SD-Karte (oder SSD) beschreiben → Hardware verdrahten → System konfigurieren → tapGrid-Pakete installieren und Rolle festlegen → testen → ins Gehäuse einbauen. Alle Befehle werden auf dem Pi ausgeführt, entweder direkt im Terminalfenster oder per SSH von einem PC.
 
 | Teil | für | Hinweis |
 | --- | --- | --- |
@@ -18,6 +18,6 @@ Die Einrichtung dauert etwa 1–2 Stunden und läuft in dieser Reihenfolge: SD-K
 | M2,5-Abstandsbolzen und Schrauben | alle | Pi am Display bzw. an der Rückwand |
 | Gehäuse (Lasercut, 2 mm Sperrholz) | Terminals | Touch-Variante oder LCD-Variante aus `gehaeuse/` |
 
-Benötigt wird außerdem ein PC mit SD-Kartenleser bzw. USB-Anschluss für die SSD und Internetzugang am Pi (das Projekt kommt von GitHub).
+Benötigt wird außerdem ein PC mit SD-Kartenleser bzw. USB-Anschluss für die SSD und Internetzugang am Pi (die Pakete kommen von GitHub).
 
-**Schneller mit fertigen Paketen:** Statt die Software wie in Kapitel 5 von Hand zu installieren, gibt es deb-Pakete für den Raspberry Pi und Linux-PCs sowie einen Windows-Installer (Kapitel 15). Hardware (Kapitel 3) und Systemeinstellungen (Kapitel 4) bleiben gleich.
+**Software:** tapGrid wird als deb-Paket installiert (Kapitel 5); dabei ist egal, wie der eigene Benutzer auf dem Pi heißt. Für Windows- und Linux-PCs gibt es ebenfalls Pakete (Kapitel 10 und 15).

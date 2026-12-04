@@ -16,15 +16,9 @@ Employees in the field, in the home office or on assembly jobs (abroad too) cloc
 ### 14.2 Preparing the server
 
 1. **Switch on:** web interface → **Settings** → **Allow mobile clocking with phones**. Adjust the two review limits if needed (default: 30 days, 14 hours).
-2. **Update nginx** (only for installations before December 2026): the new `systemd/nginx-tapgrid.conf` serves the root certificate at `http://<server>/ca.crt` so it can get onto the phone.
+2. **Root certificate reachable:** `http://<server>/ca.crt` must load the file in the browser. With the package this is set up. With an installation from source before December 2026, run `git pull` once and copy `systemd/nginx-tapgrid.conf` to `/etc/nginx/sites-available/tapgrid` again (5.8).
 
-```bash
-cd ~/tapgrid && git pull
-sudo cp systemd/nginx-tapgrid.conf /etc/nginx/sites-available/tapgrid
-sudo nginx -t && sudo systemctl reload nginx && sudo systemctl restart tapgrid-web
-```
-
-3. **Choose the address:** phones do not resolve `.local` names reliably. Use the fixed IP, e.g. `https://192.168.178.50/mobil/`. It must be in the certificate (5.5, second parameter). **Always use the same address** – storage and key belong to the address; with a different address the phone is not paired.
+3. **Choose the address:** phones do not resolve `.local` names reliably. Use the fixed IP, e.g. `https://192.168.178.50/mobil/`. It must be in the certificate (5.5). **Always use the same address** – storage and key belong to the address; with a different address the phone is not paired.
 4. **Wi-Fi:** on the company Wi-Fi the phone must be able to reach the server. A guest Wi-Fi with client isolation does not work.
 
 ### 14.3 Installing the root certificate on the phone

@@ -1,6 +1,6 @@
 ## 1. Overview
 
-Setup takes about 1–2 hours in this order: write the SD card (or SSD) → wire the hardware → configure the system → install the software → test → set up autostart → mount in the enclosure. All commands are run on the Pi, either directly in a terminal window or via SSH from a PC.
+Setup takes about 1–2 hours in this order: write the SD card (or SSD) → wire the hardware → configure the system → install the tapGrid packages and set the role → test → build into the enclosure. All commands are run on the Pi, either directly in a terminal window or via SSH from a PC.
 
 | Part | for | Note |
 | --- | --- | --- |
@@ -18,6 +18,6 @@ Setup takes about 1–2 hours in this order: write the SD card (or SSD) → wire
 | M2.5 standoffs and screws | all | Pi on the display or on the back panel |
 | Enclosure (laser cut, 2 mm plywood) | terminals | touch or LCD variant from `gehaeuse/` |
 
-You also need a PC with an SD card reader or a USB port for the SSD, and internet access on the Pi (the project comes from GitHub).
+You also need a PC with an SD card reader or USB port for the SSD, and internet access on the Pi (the packages come from GitHub).
 
-**Faster with ready-made packages:** instead of installing the software by hand as in chapter 5, there are deb packages for the Raspberry Pi and Linux PCs and a Windows installer (chapter 15). Hardware (chapter 3) and system settings (chapter 4) stay the same.
+**Software:** tapGrid is installed as a deb package (chapter 5); it does not matter what your own user on the Pi is called. There are packages for Windows and Linux PCs as well (chapters 10 and 15).

@@ -16,15 +16,9 @@ Mitarbeiter im Außendienst, im Homeoffice oder auf Montage (auch im Ausland) st
 ### 14.2 Server vorbereiten
 
 1. **Einschalten:** Weboberfläche → **Einstellungen** → **Mobil stempeln mit dem Handy erlauben**. Bei Bedarf die beiden Prüfgrenzen anpassen (Standard: 30 Tage, 14 Stunden).
-2. **nginx aktualisieren** (nur bei Installationen vor Dezember 2026): Die neue `systemd/nginx-tapgrid.conf` liefert das Stammzertifikat unter `http://<Server>/ca.crt` aus, damit es aufs Handy kommt.
+2. **Stammzertifikat erreichbar:** `http://<Server>/ca.crt` muss im Browser die Datei laden. Mit dem Paket ist das eingerichtet. Bei einer Installation aus dem Quellcode vor Dezember 2026 einmal `git pull` und `systemd/nginx-tapgrid.conf` erneut nach `/etc/nginx/sites-available/tapgrid` kopieren (5.8).
 
-```bash
-cd ~/tapgrid && git pull
-sudo cp systemd/nginx-tapgrid.conf /etc/nginx/sites-available/tapgrid
-sudo nginx -t && sudo systemctl reload nginx && sudo systemctl restart tapgrid-web
-```
-
-3. **Adresse festlegen:** Handys lösen `.local`-Namen nicht zuverlässig auf. Die feste IP verwenden, z. B. `https://192.168.178.50/mobil/`. Sie muss im Zertifikat stehen (5.5, zweiter Parameter). **Immer dieselbe Adresse benutzen** – Speicher und Schlüssel gehören zur Adresse; mit einer anderen Adresse ist das Handy nicht gekoppelt.
+3. **Adresse festlegen:** Handys lösen `.local`-Namen nicht zuverlässig auf. Die feste IP verwenden, z. B. `https://192.168.178.50/mobil/`. Sie muss im Zertifikat stehen (5.5). **Immer dieselbe Adresse benutzen** – Speicher und Schlüssel gehören zur Adresse; mit einer anderen Adresse ist das Handy nicht gekoppelt.
 4. **WLAN:** Das Handy muss im Firmen-WLAN den Server erreichen. Ein Gäste-WLAN mit Client-Isolation funktioniert nicht.
 
 ### 14.3 Stammzertifikat auf dem Handy installieren

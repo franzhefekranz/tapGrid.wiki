@@ -26,7 +26,7 @@ Hold your card, done: tapGrid records clock in and clock out automatically. A Ra
 - [4. Configuring the system](Setup-Guide-4-Configuring-the-system)
 - [5. Installing the software](Setup-Guide-5-Installing-the-software)
 - [6. Testing](Setup-Guide-6-Testing)
-- [7. Setting up autostart](Setup-Guide-7-Setting-up-autostart)
+- [7. Services and autostart](Setup-Guide-7-Services-and-autostart)
 - [8. Operation](Setup-Guide-8-Operation)
 - [9. Troubleshooting](Setup-Guide-9-Troubleshooting)
 - [10. PC as server or terminal (Windows and Linux)](Setup-Guide-10-PC-as-server-or-terminal-Windows-and-Linux)

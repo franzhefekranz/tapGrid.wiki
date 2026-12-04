@@ -14,10 +14,10 @@ All devices run **Raspberry Pi OS Lite (64-bit)**, i.e. without a desktop. The t
 
 A network cable is more reliable than Wi-Fi for a permanently mounted terminal. Like the power cable, it enters from below through the cable opening in the bottom panel; the cable cover has its own slot for it.
 
-Log in via SSH from the PC (after the first start):
+Log in via SSH from the PC (after the first boot; user name as set in Raspberry Pi Imager):
 
 ```bash
-ssh pi@tapgrid.local
+ssh <user>@tapgrid.local
 ```
 
 ### 2.1 Server: system on the SSD

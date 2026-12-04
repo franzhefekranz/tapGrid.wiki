@@ -2,20 +2,15 @@
 
 ### 8.1 Automatische Datensicherung
 
-Nur auf dem Server. Zusätzlich zum Backup-Knopf in der Weboberfläche (und zur Spiegelung, falls eingerichtet) sichert ein nächtlicher Auftrag die Datenbank und hält 30 Tage vor:
+Nur auf dem Server. Zusätzlich zum Backup-Knopf in der Weboberfläche (und zur Spiegelung, falls eingerichtet) sichert der Dienst `tapgrid-sicherung.timer` die Datenbank jede Nacht um 02:15 nach `/var/lib/tapgrid/sicherung` und hebt 30 Tage auf.
 
 ```bash
-mkdir -p ~/tapgrid/daten/backup
-crontab -e
+sudo ls -l /var/lib/tapgrid/sicherung          # vorhandene Sicherungen
+sudo systemctl start tapgrid-sicherung         # sofort sichern
+systemctl list-timers tapgrid-sicherung        # nächster Termin
 ```
 
-Am Ende eintragen (eine Zeile):
-
-```bash
-15 2 * * * sqlite3 /home/pi/tapgrid/daten/tapgrid.db ".backup '/home/pi/tapgrid/daten/backup/z_$(date +\%F).db'" && find /home/pi/tapgrid/daten/backup -name 'z_*.db' -mtime +30 -delete
-```
-
-Diese Sicherung liegt auf derselben Karte wie die Daten. Mindestens einmal pro Woche eine Kopie außerhalb des Pi ablegen (Backup-Knopf, NAS oder USB-Stick).
+Diese Sicherung liegt auf demselben Datenträger wie die Daten. Mindestens einmal pro Woche eine Kopie außerhalb des Pi ablegen (Backup-Knopf, NAS oder USB-Stick). Zurückspielen: `sudo systemctl stop tapgrid-web`, die gewünschte Datei als `/var/lib/tapgrid/tapgrid.db` kopieren, `sudo chown tapgrid:tapgrid /var/lib/tapgrid/tapgrid.db`, `sudo systemctl start tapgrid-web`.
 
 ### 8.2 Updates
 
@@ -25,13 +20,13 @@ Einmal im Monat außerhalb der Arbeitszeit:
 sudo apt update && sudo apt full-upgrade -y && sudo reboot
 ```
 
-Neue Versionen von tapGrid: `cd ~/tapgrid && git pull` (`config.ini` und der Ordner `daten` bleiben dabei erhalten), bei geänderten Dienstdateien diese erneut nach `/etc/systemd/system/` kopieren und `sudo systemctl daemon-reload`, dann Neustart. Ohne git: Ordner `tapgrid` mit der neuen Version überschreiben und dabei `config.ini` und `daten` behalten.
+Neue Versionen von tapGrid: die neuen Pakete herunterladen (5.1) und genauso installieren. `config.ini`, Datenbank und Zertifikate bleiben erhalten, die Dienste starten selbst neu. Auf Clients mit Schreibschutz vorher das Overlay ausschalten (7.7).
 
 ### 8.3 Zugriff absichern
 
 Weboberfläche und Terminals sind per HTTPS verschlüsselt (5.5), die Clients prüfen das Zertifikat des Servers gegen die eigene CA. Den Port 443 trotzdem nie im Router ins Internet freigeben; für Zugriff von außen ein VPN verwenden (z. B. FRITZ!Box-VPN oder WireGuard). Ein verlorenes oder gestohlenes Terminal unter **Terminals** sofort sperren.
 
-SSH-Zugang schützen: sicheres Passwort für `pi`, und wenn möglich Anmeldung per Schlüssel statt Passwort.
+SSH-Zugang schützen: sicheres Passwort für den eigenen Benutzer, und wenn möglich Anmeldung per Schlüssel statt Passwort.
 
 ### 8.4 Ins Gehäuse einbauen
 
@@ -73,7 +68,7 @@ Montagehöhe: Kartensymbol etwa 110–130 cm über dem Boden, nicht in direkter 
 - [ ] Weboberfläche von einem Büro-PC erreichbar, Anmeldung als Admin klappt
 - [ ] Firma, Bundesland, Sprache und Feiertage eingestellt, alle Mitarbeiter angelegt und Karten zugeordnet
 - [ ] Zweites Admin-Konto angelegt
-- [ ] Nächtliches Backup läuft (am Folgetag Datei in `daten/backup` prüfen), erste Kopie außerhalb des Pi abgelegt
+- [ ] Nächtliches Backup läuft (am Folgetag Datei in `/var/lib/tapgrid/sicherung` prüfen), erste Kopie außerhalb des Pi abgelegt
 - [ ] Testbuchungen gelöscht bzw. Testmitarbeiter deaktiviert
 
 Zusätzlich bei Server und Clients:
@@ -83,6 +78,6 @@ Zusätzlich bei Server und Clients:
 - [ ] Weboberfläche nur noch per `https://` erreichbar, `http://` leitet um; kein Zertifikatsfehler auf den Büro-PCs
 - [ ] Jeder Client erscheint unter **Terminals** als online
 - [ ] Netzwerkkabel am Client ziehen, Karte vorhalten: lila „GESPEICHERT“; Kabel wieder stecken: Buchung erscheint innerhalb von 30 s in der Weboberfläche
-- [ ] Clients: `findmnt /` zeigt `overlay`, `~/tapgrid/tools/puffer_einrichten.sh status` zeigt `TGPUFFER eingehängt`
+- [ ] Clients: `findmnt /` zeigt `overlay`, `sudo tapgrid-puffer-einrichten status` zeigt `TGPUFFER eingehängt`
 - [ ] Netzwerkkabel am Client ziehen, Karte vorhalten, Client vom Strom trennen und wieder starten, Kabel stecken: Buchung kommt trotzdem an
 - [ ] Spiegelung (falls eingerichtet): Einstellungen zeigen „Synchron“, neue Buchung ist in der externen Datenbank sichtbar
