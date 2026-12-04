@@ -7,20 +7,20 @@ All required libraries come from the Raspberry Pi OS package sources; `pip` is n
 ```bash
 # All Pis with Raspberry Pi OS Lite (server and clients)
 sudo apt install -y git unzip i2c-tools util-linux-extra chrony
-# Server (Pi or VM)
+# Server (Pi or Linux PC)
 sudo apt install -y python3-flask python3-openpyxl python3-reportlab python3-waitress nginx sqlite3
-# Terminal with touch display (server or client): Qt draws directly to the display without a desktop
+# Terminal with touch display (server or client): Qt draws directly on the display without a desktop
 sudo apt install -y python3-pyqt6 libgbm1 libdrm2 libegl1 \
                     python3-spidev python3-gpiozero python3-lgpio python3-smbus
 # Terminal with LCD 1602 (server or client)
 sudo apt install -y python3-spidev python3-gpiozero python3-lgpio python3-smbus
 ```
 
-In the VM (Debian/Ubuntu) only the server line and `git unzip chrony`; the other packages are for the hardware on the Pi.
+On a Linux PC as server only the server line and `git unzip chrony`; the other packages are for the hardware on the Pi. It is easier there with the deb package (10.3).
 
 ### 5.2 Copying the project to the Pi
 
-The project is publicly available on GitHub: [github.com/franzhefekranz/tapGrid](https://github.com/franzhefekranz/tapGrid). On the Pi (or in the VM):
+The project is public on GitHub: [github.com/franzhefekranz/tapGrid](https://github.com/franzhefekranz/tapGrid). On the Pi (or the Linux PC):
 
 ```bash
 sudo apt install -y git

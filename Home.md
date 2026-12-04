@@ -29,7 +29,7 @@ Karte vorhalten, fertig: tapGrid bucht automatisch Kommen und Gehen. Ein Raspber
 - [7. Autostart einrichten](Einrichtungsanleitung-7-Autostart-einrichten)
 - [8. Betrieb](Einrichtungsanleitung-8-Betrieb)
 - [9. Fehlerbehebung](Einrichtungsanleitung-9-Fehlerbehebung)
-- [10. Server in einer Linux-VM (VirtualBox)](Einrichtungsanleitung-10-Server-in-einer-Linux-VM-VirtualBox)
+- [10. PC als Server oder Terminal (Windows und Linux)](Einrichtungsanleitung-10-PC-als-Server-oder-Terminal-Windows-und-Linux)
 - [11. Sprachen](Einrichtungsanleitung-11-Sprachen)
 - [12. ESP32-Terminal (WLAN)](Einrichtungsanleitung-12-ESP32-Terminal-WLAN)
 - [13. Schaltpläne (KiCad)](Einrichtungsanleitung-13-Schaltplane-KiCad)

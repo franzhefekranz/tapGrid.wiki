@@ -29,7 +29,7 @@ Hold your card, done: tapGrid records clock in and clock out automatically. A Ra
 - [7. Setting up autostart](Setup-Guide-7-Setting-up-autostart)
 - [8. Operation](Setup-Guide-8-Operation)
 - [9. Troubleshooting](Setup-Guide-9-Troubleshooting)
-- [10. Server in a Linux VM (VirtualBox)](Setup-Guide-10-Server-in-a-Linux-VM-VirtualBox)
+- [10. PC as server or terminal (Windows and Linux)](Setup-Guide-10-PC-as-server-or-terminal-Windows-and-Linux)
 - [11. Languages](Setup-Guide-11-Languages)
 - [12. ESP32 terminal (WiFi)](Setup-Guide-12-ESP32-terminal-WiFi)
 - [13. Schematics (KiCad)](Setup-Guide-13-Schematics-KiCad)
