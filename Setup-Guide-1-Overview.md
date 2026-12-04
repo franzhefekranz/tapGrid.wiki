@@ -19,3 +19,5 @@ Setup takes about 1–2 hours in this order: write the SD card (or SSD) → wire
 | Enclosure (laser cut, 2 mm plywood) | terminals | touch or LCD variant from `gehaeuse/` |
 
 You also need a PC with an SD card reader or a USB port for the SSD, and internet access on the Pi (the project comes from GitHub).
+
+**Faster with ready-made packages:** instead of installing the software by hand as in chapter 5, there are deb packages for the Raspberry Pi and Linux PCs and a Windows installer (chapter 15). Hardware (chapter 3) and system settings (chapter 4) stay the same.

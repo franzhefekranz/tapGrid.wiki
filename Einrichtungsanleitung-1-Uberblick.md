@@ -19,3 +19,5 @@ Die Einrichtung dauert etwa 1–2 Stunden und läuft in dieser Reihenfolge: SD-K
 | Gehäuse (Lasercut, 2 mm Sperrholz) | Terminals | Touch-Variante oder LCD-Variante aus `gehaeuse/` |
 
 Benötigt wird außerdem ein PC mit SD-Kartenleser bzw. USB-Anschluss für die SSD und Internetzugang am Pi (das Projekt kommt von GitHub).
+
+**Schneller mit fertigen Paketen:** Statt die Software wie in Kapitel 5 von Hand zu installieren, gibt es deb-Pakete für den Raspberry Pi und Linux-PCs sowie einen Windows-Installer (Kapitel 15). Hardware (Kapitel 3) und Systemeinstellungen (Kapitel 4) bleiben gleich.

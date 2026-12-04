@@ -23,6 +23,7 @@
 - [12. ESP32-Terminal (WLAN)](Einrichtungsanleitung-12-ESP32-Terminal-WLAN)
 - [13. Schaltpläne (KiCad)](Einrichtungsanleitung-13-Schaltplane-KiCad)
 - [14. Mobil stempeln mit dem Handy](Einrichtungsanleitung-14-Mobil-stempeln-mit-dem-Handy)
+- [15. Fertige Pakete: Windows, Linux-PC und Raspberry Pi](Einrichtungsanleitung-15-Fertige-Pakete-Windows-Linux-PC-und-Raspberry-Pi)
 
 ### [English](Home-en)
 **User guide**
@@ -49,4 +50,5 @@
 - [12. ESP32 terminal (WiFi)](Setup-Guide-12-ESP32-terminal-WiFi)
 - [13. Schematics (KiCad)](Setup-Guide-13-Schematics-KiCad)
 - [14. Mobile clocking with phones](Setup-Guide-14-Mobile-clocking-with-phones)
+- [15. Ready-made packages: Windows, Linux PC and Raspberry Pi](Setup-Guide-15-Ready-made-packages-Windows-Linux-PC-and-Raspberry-Pi)
 

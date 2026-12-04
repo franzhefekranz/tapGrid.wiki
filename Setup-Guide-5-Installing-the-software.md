@@ -46,7 +46,8 @@ nano config.ini
 | --- | --- | --- | --- |
 | allgemein | datenbank | `/home/pi/tapgrid/daten/tapgrid.db` | location of the data; adapt for another username |
 | terminal | name | e.g. `Eingang` | appears on the terminal and in the entry log |
-| terminal | leser | `rc522` | `tastatur` for USB readers that type like a keyboard |
+| terminal | leser | `rc522` | `tastatur` or `pcsc` for USB readers on a PC (15.5) |
+| terminal | uid\_format | `auto` | notation of the card number for USB readers (15.5) |
 | terminal | sperrzeit\_sekunden | `60` | do not record the same card again within this time |
 | terminal | sprache | empty | language of the terminal (`de`, `en` …); empty = default language of the server (chapter 11) |
 | web | port | `8080` | port of the web interface |
