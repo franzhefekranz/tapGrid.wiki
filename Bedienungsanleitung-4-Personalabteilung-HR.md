@@ -1,6 +1,6 @@
 ## 4. Personalabteilung (HR)
 
-HR hat alle Funktionen der Mitarbeiter (für die eigenen Zeiten) und zusätzlich die Menüpunkte **Anwesenheit**, **Mitarbeiter**, **Anträge prüfen**, **Karten** und **Feiertage**. Administratoren kann HR nicht bearbeiten, und eigene Anträge kann HR nicht selbst genehmigen.
+HR hat alle Funktionen der Mitarbeiter (für die eigenen Zeiten) und zusätzlich die Menüpunkte **Anwesenheit**, **Mitarbeiter**, **Anträge prüfen**, **Validierung**, **Mobil stempeln**, **Karten** und **Feiertage**. Administratoren kann HR nicht bearbeiten, und eigene Anträge kann HR nicht selbst genehmigen.
 
 ### 4.1 Übersicht
 
@@ -107,3 +107,26 @@ Unter **Validierung** stehen alle Einträge von Mitarbeitern mit Selbsterfassung
 Vier-Augen-Prinzip: Eigene Einträge und Einträge von Administratoren validiert immer eine andere Person; im Kasten steht dann ein Hinweis statt der Knöpfe. Aus demselben Grund kann HR die eigenen Buchungen unter **bearbeiten** nicht selbst korrigieren. Das übernimmt eine Kollegin, ein Kollege oder der Administrator.
 
 Die Rolle **Mitarbeiter mit Selbsterfassung** vergeben Sie im Mitarbeiterformular unter **Rolle**.
+
+### 4.11 Mobil stempeln: Handys koppeln und Stichprobe
+
+Unter **Mobil stempeln** (nur sichtbar, wenn der Administrator es in den Einstellungen eingeschaltet hat) verwalten Sie die Handys der Mitarbeiter, die unterwegs stempeln.
+
+![Bild 17b: Mobil stempeln – Kopplungscode, gekoppelte Handys und Stichprobe](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/bild17b.png)
+
+**Handy koppeln:**
+
+1. Unten Mitarbeiter wählen, eine Bezeichnung für das Handy eingeben (z. B. „Galaxy S24“) und **Kopplungscode erzeugen** klicken.
+2. Der grüne Kasten zeigt den Code und die Adresse. Beides dem Mitarbeiter geben. Der Code gilt 24 Stunden und nur einmal; ein Mitarbeiter kann mehrere Handys haben.
+3. Der Mitarbeiter koppelt im Firmen-WLAN (3.7). In der Liste steht dann **gekoppelt** mit Datum statt **wartet auf Kopplung**.
+
+**Sperren:** Ein verlorenes, verkauftes oder ausgetauschtes Handy sofort **sperren**. Es kann dann nichts mehr übertragen, auch keine noch gespeicherten Buchungen. **Freigeben** hebt das auf (z. B. Handy wiedergefunden). Für ein neues Handy einen neuen Code erzeugen.
+
+**Wie der Server prüft:** Jede Buchung ist auf dem Handy signiert und mit der vorigen verkettet. Beim Übertragen prüft der Server Signatur, Lückenlosigkeit, ob die Handyuhr verstellt wurde, ob die Zeit vor der letzten Übertragung oder in der Zukunft liegt oder zu alt ist, ob Kommen und Gehen sich abwechseln und ob ein Arbeitsblock ungewöhnlich lang ist (Grenzen in den Einstellungen, 5.3).
+
+- **Unauffällige Buchungen** zählen sofort und stehen hier unter **Mobile Buchungen – Stichprobe** mit dem Status **neu**.
+- **Auffällige Buchungen** zählen ebenfalls, stehen aber zusätzlich als **nicht validiert** unter **Validierung** (4.10). Der Grund steht in der Notiz, z. B. „mobil gebucht: Uhr des Handys wurde verstellt“. Mit der Maus über **zur Prüfung** sehen Sie ihn auch hier.
+
+**Stichprobe:** Die Liste zeigt je Buchung **Ortszeit** mit Ort und UTC-Abstand (z. B. „Shanghai (UTC+8)“) und daneben die **Zeit am Firmensitz**. Ein Klick auf den Namen öffnet den Tag zum Korrigieren. Geprüfte Buchungen anhaken und **Markierte als angesehen** klicken; mit **alle anzeigen** sehen Sie auch die bereits angesehenen. Wie viele Sie ansehen, legt Ihr Betrieb fest – z. B. jede Woche ein paar Tage je Mitarbeiter, dazu alle Tage mit Auffälligkeiten.
+
+**Zeitzonen:** Arbeitstag und Uhrzeit richten sich nach der Ortszeit am Einsatzort; Dauer, Pausen und Saldo werden in UTC gerechnet und stimmen daher auch über Zeitzonenwechsel hinweg. In der Tagesansicht (4.6) steht bei mobilen Buchungen der Ort dabei, im Export (CSV, Excel, PDF) unter Hinweise bzw. Bemerkung „Ortszeit Shanghai (UTC+8)“.

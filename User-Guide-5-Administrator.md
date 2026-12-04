@@ -26,6 +26,9 @@ In the employee list, administrators see **deactivate** behind every active empl
 | Greeting on the terminal | text in the blue hint of the idle screen; leave empty and every terminal shows “Please hold your card here” in its language |
 | “Clock in” without “clock out” counts as forgotten after … hours | default 16; increase accordingly for night shifts longer than 16 h |
 | Deduct statutory breaks automatically | on: deduction according to § 4 ArbZG; off: only clocked breaks count |
+| Allow mobile clocking with phones | enables the menu item **Mobile clocking** and the phone page `/mobil/` (4.11); off: phones can neither pair nor transfer |
+| Mobile entries older than … days go to review | default 30; older entries are accepted but marked as not validated |
+| Work blocks longer than … hours go to review | default 14; longer blocks between clock-in and clock-out go to review |
 
 The terminals pick up company name, greeting and language within a minute. A single terminal can have its own language (entry `sprache` in its `config.ini`, see the setup guide). The setup guide describes in the chapter “Languages” how further languages are added.
 

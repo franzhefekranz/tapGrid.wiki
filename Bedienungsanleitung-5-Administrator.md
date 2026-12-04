@@ -26,6 +26,9 @@ In der Mitarbeiterliste steht für Administratoren hinter jedem aktiven Mitarbei
 | Begrüßung am Terminal | Text im blauen Hinweis des Ruhebildschirms; leer lassen, dann zeigt jedes Terminal „Bitte Karte vorhalten“ in seiner Sprache |
 | „Kommen“ ohne „Gehen“ gilt nach … Stunden als vergessen | Standard 16; bei Nachtschichten länger als 16 h entsprechend erhöhen |
 | Gesetzliche Pausen automatisch abziehen | an: Abzug nach § 4 ArbZG; aus: es zählen nur gestempelte Pausen |
+| Mobil stempeln mit dem Handy erlauben | schaltet Menüpunkt **Mobil stempeln** und die Handy-Seite `/mobil/` frei (4.11); aus: Handys können weder koppeln noch übertragen |
+| Mobile Buchungen älter als … Tage zur Prüfung | Standard 30; ältere Buchungen werden übernommen, aber als nicht validiert markiert |
+| Arbeitsblöcke länger als … Stunden zur Prüfung | Standard 14; längere Blöcke zwischen Kommen und Gehen gehen zur Prüfung |
 
 Firmenname, Begrüßung und Sprache übernehmen die Terminals spätestens nach einer Minute. Ein einzelnes Terminal kann eine eigene Sprache haben (Eintrag `sprache` in seiner `config.ini`, siehe Einrichtungsanleitung). Wie weitere Sprachen hinzukommen, beschreibt die Einrichtungsanleitung im Kapitel „Sprachen“.
 

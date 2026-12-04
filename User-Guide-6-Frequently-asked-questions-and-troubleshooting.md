@@ -25,6 +25,11 @@
 | “You are not allowed to open this page” | function belongs to a higher role | ask HR or the administrator |
 | “Invalid form token” | page was open too long, session expired | reload the page, log in again if necessary |
 | Login blocked | several wrong passwords | wait briefly; ask HR if you forgot your password |
+| Phone: “needs a secure connection” | company certificate missing on the phone, or the page was opened with `http://` | IT installs the certificate; open the address with `https://` |
+| Phone: “No company Wi-Fi – entries stay stored” | not on the company Wi-Fi, or server off | open the app on the company Wi-Fi; the entries are not lost |
+| Phone: “This phone is blocked” / “no longer paired” | HR blocked the phone or removed the pairing | contact HR; add open entries via a request |
+| Phone: “Pairing code invalid or expired” | typo, older than 24 h or already used | get a new code from HR |
+| Mobile entry shows as “not validated” | the server detected something conspicuous (reason in the note) | HR checks under **Validation** |
 | Browser reports “Your connection is not private” | root certificate missing on the PC | IT installs the certificate; do not simply confirm |
 | Web interface in the wrong language | browser language or saved choice | choose the language at the bottom of the page or set it under **Password** |
 

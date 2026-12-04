@@ -91,3 +91,38 @@ Employees with the role **Employee with self-recording** also have the menu item
 - **Change or delete**: only possible for your own entries that have not yet been validated.
 
 All self-recorded entries count immediately in the daily and monthly totals and the balance. Until HR has checked them, they are marked with a dashed outline as **not validated**, in the export with “?” after the time or “not validated” in the notes. If HR rejects an entry, it disappears from the calculation; the reason is shown in HR's day view and in the audit log. At the bottom of the page, **All entries not yet validated** lists everything that is still open.
+
+### 3.7 Clocking with your phone (field work, home office, assembly)
+
+If HR has set it up for you, you can clock in and out with your phone while away. The phone needs **no internet** for this: every entry is stored on the phone and transferred as soon as it is back on the **company Wi-Fi**. There is no connection to the server from outside.
+
+**Set up once (on the company Wi-Fi):**
+
+1. IT installs the company certificate on the phone (see setup guide, chapter 14). Without the certificate the page reports that it “needs a secure connection”.
+2. HR gives you a **pairing code** (8 characters, valid for 24 hours) and the address, e.g. `https://192.168.178.50/mobil/`.
+3. Open the address – Android: in **Chrome**, iPhone: in **Safari** – enter the code and tap **Pair**. “Paired for …” with your name appears at the top.
+4. Add the page to the home screen (Chrome: ⋮ → **Add to Home screen**; Safari: Share □↑ → **Add to Home Screen**). It then opens like an app, even without a network.
+
+<img src="https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/bild22.png" alt="Figure 8b: Pairing the phone" width="40%">
+
+<img src="https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/bild23.png" alt="Figure 8c: Clocked and transferred" width="30%">
+
+**Clocking:** open the app and tap **Clock in** or **Clock out**. “Next entry” shows what comes next. There are three ways:
+
+- **Button** in the app, as above.
+- **NFC tag (Android):** tap **Read NFC tag**, then hold the tag (e.g. your company card) to the phone. Clock-in and clock-out alternate.
+- **Tag that opens the app (Android and iPhone):** **Write tag** (Android) writes an NFC sticker so that tapping it opens the app and records an entry right away. On the iPhone, IT sets up a shortcut for this (chapter 14).
+
+Every entry is stored with the **local time**. On an assembly job in Shanghai, the time sheet therefore shows 07:30 local time, not 00:30 German time; the duration is still calculated correctly, even if you change time zones while travelling. In **My times** such entries are marked with 🌐.
+
+**Without a network:** the entry appears under **not yet transferred**. Back on the company Wi-Fi, open the app once (or tap **Transfer now**); the number then goes back to 0 and **today** and **Balance** are up to date. While the app is open, it tries by itself every minute.
+
+<img src="https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/bild24.png" alt="Figure 8d: Recorded without a network – the entry waits on the phone" width="30%">
+
+**Please note:**
+
+- **Do not clear the page's browser data** and do not uninstall the app while anything is “not yet transferred” – otherwise those entries are lost and must be added via a request.
+- **Do not set the phone's clock manually.** Keep automatic time and time zone switched on; the server detects changed clocks, and the entries then go to HR for review.
+- **iPhone:** open the app at least once a week, or use it from the home screen, otherwise Safari may delete its data.
+- **Phone lost or replaced:** tell HR right away. HR blocks the old phone and gives you a new pairing code. Entries that were still on the old phone have to be added via a request.
+- Times recorded on mobile count immediately. HR spot-checks them; anything conspicuous (e.g. a changed clock) is listed as **not validated** for review.

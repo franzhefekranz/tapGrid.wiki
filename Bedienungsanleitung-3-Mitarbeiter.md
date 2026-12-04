@@ -91,3 +91,38 @@ Mitarbeiter mit der Rolle **Mitarbeiter mit Selbsterfassung** haben zusätzlich 
 - **Ändern oder löschen**: geht nur bei eigenen Einträgen, die noch nicht validiert sind.
 
 Alle selbst erfassten Einträge zählen sofort in Tages-, Monatssumme und Saldo. Bis die Personalabteilung sie geprüft hat, sind sie gestrichelt als **nicht validiert** markiert, im Export mit „?“ hinter der Uhrzeit bzw. „nicht validiert“ in den Hinweisen. Lehnt HR einen Eintrag ab, verschwindet er aus der Berechnung; der Grund steht in der Tagesansicht der Personalabteilung und im Protokoll. Unten auf der Seite listet **Alle noch nicht validierten Einträge** alles auf, was noch offen ist.
+
+### 3.7 Mit dem Handy stempeln (Außendienst, Homeoffice, Montage)
+
+Wenn die Personalabteilung es für Sie eingerichtet hat, stempeln Sie unterwegs mit dem Handy. Das Handy braucht dafür **kein Internet**: Jede Buchung wird auf dem Handy gespeichert und übertragen, sobald es wieder im **Firmen-WLAN** ist. Von außen besteht keine Verbindung zum Server.
+
+**Einmal einrichten (im Firmen-WLAN):**
+
+1. Die IT installiert das Firmenzertifikat auf dem Handy (siehe Einrichtungsanleitung, Kapitel 14). Ohne Zertifikat meldet die Seite „braucht eine sichere Verbindung“.
+2. Von der Personalabteilung bekommen Sie einen **Kopplungscode** (8 Zeichen, 24 Stunden gültig) und die Adresse, z. B. `https://192.168.178.50/mobil/`.
+3. Die Adresse öffnen – Android: in **Chrome**, iPhone: in **Safari** – den Code eingeben und **Koppeln** tippen. Oben erscheint „Gekoppelt für …“ mit Ihrem Namen.
+4. Die Seite zum Startbildschirm hinzufügen (Chrome: ⋮ → **Zum Startbildschirm hinzufügen**; Safari: Teilen □↑ → **Zum Home-Bildschirm**). Dann öffnet sie sich wie eine App, auch ohne Netz.
+
+<img src="https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/bild22.png" alt="Bild 8b: Handy koppeln" width="40%">
+
+<img src="https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/bild23.png" alt="Bild 8c: Gestempelt und übertragen" width="30%">
+
+**Stempeln:** App öffnen und **Kommen** bzw. **Gehen** tippen. „Nächste Buchung“ zeigt, was als Nächstes dran ist. Es gibt drei Wege:
+
+- **Knopf** in der App, wie oben.
+- **NFC-Tag (Android):** **NFC-Tag lesen** tippen, dann den Tag (z. B. Ihre Firmenkarte) ans Handy halten. Kommen und Gehen wechseln sich ab.
+- **Tag, der die App öffnet (Android und iPhone):** Mit **Tag beschreiben** (Android) wird ein NFC-Aufkleber so beschrieben, dass Antippen die App öffnet und sofort bucht. Auf dem iPhone richtet die IT dafür einen Kurzbefehl ein (Kapitel 14).
+
+Jede Buchung wird mit der **Ortszeit** gespeichert. Auf einer Montage in Shanghai steht im Zeitnachweis also 07:30 Ortszeit, nicht 00:30 deutscher Zeit; die Dauer wird trotzdem richtig berechnet, auch wenn Sie unterwegs die Zeitzone wechseln. In **Meine Zeiten** sind solche Buchungen mit 🌐 markiert.
+
+**Ohne Netz:** Die Buchung erscheint unter **noch nicht übertragen**. Zurück im Firmen-WLAN die App einmal öffnen (oder **Jetzt übertragen** tippen); danach steht die Zahl wieder auf 0 und **heute** und **Saldo** sind aktuell. Während die App offen ist, versucht sie es jede Minute selbst.
+
+<img src="https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/bild24.png" alt="Bild 8d: Gebucht ohne Netz – die Buchung wartet auf dem Handy" width="30%">
+
+**Bitte beachten:**
+
+- **Browserdaten der Seite nicht löschen** und die App nicht deinstallieren, solange noch etwas „nicht übertragen“ ist – sonst sind diese Buchungen verloren und müssen per Antrag nachgetragen werden.
+- **Uhrzeit des Handys nicht von Hand verstellen.** Automatische Uhrzeit und Zeitzone eingeschaltet lassen; der Server erkennt verstellte Uhren, und die Buchungen gehen dann zur Prüfung an HR.
+- **iPhone:** die App mindestens einmal pro Woche öffnen bzw. vom Home-Bildschirm aus benutzen, sonst darf Safari ihre Daten löschen.
+- **Handy verloren oder neu:** sofort HR Bescheid geben. HR sperrt das alte Handy und gibt Ihnen einen neuen Kopplungscode. Buchungen, die noch auf dem alten Handy lagen, tragen Sie per Antrag nach.
+- Mobil gebuchte Zeiten zählen sofort. Die Personalabteilung sieht sie sich stichprobenartig an; Auffälliges (z. B. verstellte Uhr) steht als **nicht validiert** zur Prüfung.

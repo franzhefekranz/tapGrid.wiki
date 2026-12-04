@@ -25,6 +25,11 @@
 | „Keine Berechtigung“ | Funktion gehört zu einer höheren Rolle | bei HR oder Administrator nachfragen |
 | „Ungültiges Formular-Token“ | Seite lag zu lange offen, Sitzung abgelaufen | Seite neu laden, ggf. neu anmelden |
 | Anmeldung gesperrt | mehrere falsche Passwörter | kurz warten; bei vergessenem Passwort HR fragen |
+| Handy: „braucht eine sichere Verbindung“ | Firmenzertifikat fehlt auf dem Handy oder die Seite wurde mit `http://` geöffnet | IT installiert das Zertifikat; Adresse mit `https://` öffnen |
+| Handy: „Kein Firmen-WLAN – Buchungen bleiben gespeichert“ | nicht im Firmen-WLAN oder Server aus | im Firmen-WLAN die App öffnen; die Buchungen gehen nicht verloren |
+| Handy: „Dieses Handy ist gesperrt“ / „nicht mehr gekoppelt“ | HR hat das Handy gesperrt oder die Kopplung gelöscht | bei HR melden; offene Buchungen per Antrag nachtragen |
+| Handy: „Kopplungscode ungültig oder abgelaufen“ | Tippfehler, älter als 24 h oder schon benutzt | neuen Code bei HR holen |
+| Mobile Buchung steht als „nicht validiert“ | Server hat etwas Auffälliges erkannt (Grund in der Notiz) | HR prüft unter **Validierung** |
 | Browser meldet „Verbindung nicht privat“ | Stammzertifikat auf dem PC fehlt | IT richtet das Zertifikat ein; nicht einfach bestätigen |
 | Weboberfläche in der falschen Sprache | Browsersprache oder gespeicherte Auswahl | unten auf der Seite die Sprache wählen oder unter **Passwort** festlegen |
 

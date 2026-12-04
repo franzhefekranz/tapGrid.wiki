@@ -1,6 +1,6 @@
 ## 4. Human resources (HR)
 
-HR has all the functions of employees (for their own times) plus the menu items **Attendance**, **Employees**, **Review requests**, **Cards** and **Holidays**. HR cannot edit administrators and cannot approve its own requests.
+HR has all functions of employees (for their own times) plus the menu items **Attendance**, **Employees**, **Review requests**, **Validation**, **Mobile clocking**, **Cards** and **Holidays**. HR cannot edit administrators and cannot approve its own requests.
 
 ### 4.1 Overview
 
@@ -107,3 +107,26 @@ Statutory public holidays are calculated automatically for the selected federal 
 Four-eyes principle: your own entries and entries of administrators are always validated by another person; the box then shows a note instead of the buttons. For the same reason HR cannot correct its own entries under **edit**. A colleague or the administrator does that.
 
 You assign the role **Employee with self-recording** in the employee form under **Role**.
+
+### 4.11 Mobile clocking: pairing phones and spot checks
+
+Under **Mobile clocking** (only visible if the administrator has switched it on in the settings) you manage the phones of employees who clock in while away.
+
+![Figure 17b: Mobile clocking – pairing code, paired phones and spot check](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/bild17b.png)
+
+**Pair a phone:**
+
+1. At the bottom, choose the employee, enter a name for the phone (e.g. “Galaxy S24”) and click **Create pairing code**.
+2. The green box shows the code and the address. Give both to the employee. The code is valid for 24 hours and can be used once; an employee can have several phones.
+3. The employee pairs on the company Wi-Fi (3.7). The list then shows **paired** with a date instead of **waiting for pairing**.
+
+**Block:** **block** a lost, sold or replaced phone right away. It can then no longer transfer anything, not even entries still stored on it. **Unblock** reverses this (e.g. phone found again). Create a new code for a new phone.
+
+**How the server checks:** every entry is signed on the phone and chained to the previous one. On transfer, the server checks the signature, that nothing is missing, whether the phone clock was changed, whether the time is before the last transfer, in the future or too old, whether clock-ins and clock-outs alternate and whether a work block is unusually long (limits in the settings, 5.3).
+
+- **Inconspicuous entries** count immediately and are listed here under **Mobile entries – spot check** with the status **new**.
+- **Conspicuous entries** count as well, but are also listed as **not validated** under **Validation** (4.10). The reason is in the note, e.g. “recorded on mobile: phone clock was changed”. Hover over **for review** to see it here too.
+
+**Spot check:** for each entry the list shows the **local time** with place and UTC offset (e.g. “Shanghai (UTC+8)”) and next to it the **time at head office**. Clicking the name opens the day for corrections. Tick the entries you checked and click **Mark selected as reviewed**; **show all** also shows those already reviewed. How many you look at is up to your company – e.g. a few days per employee each week, plus all days with anything conspicuous.
+
+**Time zones:** the work day and time follow the local time at the place of work; duration, breaks and balance are calculated in UTC and are therefore correct across time zone changes. In the day view (4.6), mobile entries show the place, and in the export (CSV, Excel, PDF) the notes or remarks column shows “local time Shanghai (UTC+8)”.

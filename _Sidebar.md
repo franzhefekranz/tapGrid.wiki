@@ -22,6 +22,7 @@
 - [11. Sprachen](Einrichtungsanleitung-11-Sprachen)
 - [12. ESP32-Terminal (WLAN)](Einrichtungsanleitung-12-ESP32-Terminal-WLAN)
 - [13. Schaltpläne (KiCad)](Einrichtungsanleitung-13-Schaltplane-KiCad)
+- [14. Mobil stempeln mit dem Handy](Einrichtungsanleitung-14-Mobil-stempeln-mit-dem-Handy)
 
 ### [English](Home-en)
 **User guide**
@@ -47,4 +48,5 @@
 - [11. Languages](Setup-Guide-11-Languages)
 - [12. ESP32 terminal (WiFi)](Setup-Guide-12-ESP32-terminal-WiFi)
 - [13. Schematics (KiCad)](Setup-Guide-13-Schematics-KiCad)
+- [14. Mobile clocking with phones](Setup-Guide-14-Mobile-clocking-with-phones)
 

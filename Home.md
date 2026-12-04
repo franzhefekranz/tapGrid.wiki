@@ -33,6 +33,7 @@ Karte vorhalten, fertig: tapGrid bucht automatisch Kommen und Gehen. Ein Raspber
 - [11. Sprachen](Einrichtungsanleitung-11-Sprachen)
 - [12. ESP32-Terminal (WLAN)](Einrichtungsanleitung-12-ESP32-Terminal-WLAN)
 - [13. Schaltpläne (KiCad)](Einrichtungsanleitung-13-Schaltplane-KiCad)
+- [14. Mobil stempeln mit dem Handy](Einrichtungsanleitung-14-Mobil-stempeln-mit-dem-Handy)
 
 [Online lesen](https://franzhefekranz.github.io/tapGrid/de/einrichtungsanleitung.html) · [PDF](https://franzhefekranz.github.io/tapGrid/pdf/tapGrid_Einrichtungsanleitung_de.pdf)
 
