@@ -63,6 +63,13 @@ sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.ta
 6. **Backup:** every night to `/var/lib/tapgrid/sicherung` (timer `tapgrid-sicherung.timer`), immediately with `sudo systemctl start tapgrid-sicherung`. Include the folder in the company backup.
 7. **Clocking on the server PC itself:** `sudo tapgrid-rolle pc-terminal`, then create a terminal in the web interface under **Terminals** and enter its token in `/etc/tapgrid/config.ini` under `[client]`. Add your own user to the group `tapgrid` (`sudo adduser $USER tapgrid`, log in again) and start **tapGrid Terminal** from the start menu. On Linux the terminal on the server books via HTTPS like a client, because only the service may write the database.
 
+**Single-user notebook (variant D, 0.6):** A notebook is not a permanent server; therefore the following differences apply:
+
+- Windows: additionally tick the task **Single user for the self-employed** in the installer. Linux: after installation `sudo tapgrid-server --einrichten --einzelplatz`. Both switch on single-user mode, mobile clocking, orders and field assignment days; later also under **Settings → Single user** (user manual 5.3).
+- A fixed IP address is not needed; time server, terminals and disabling sleep are dropped (skip steps 1, 4–6 or 1, 3–5; the firewall for 443/tcp stays open).
+- If the network changes (office Wi-Fi, phone hotspot), the server adds the new IP address to the certificate within 30 seconds, on Linux via a NetworkManager hook. The current addresses are shown under **Mobile clocking**. On a hotspot the notebook is a guest in the phone's network; the phone reaches it under the address shown there (usually `192.168.43.x` or `172.20.10.x`). If the app does not find it by itself, enter it once in the app (user manual 3.7).
+- Without a shared network: export a file from the phone app and import it on the notebook (user manual 4.11).
+
 ### 10.4 Windows PC as terminal
 
 1. On the **server**, in the web interface **Terminals** → name (e.g. “Reception”) → **Create**; note the server address and token (5.6).

@@ -30,6 +30,7 @@ In the employee list, administrators see **deactivate** behind every active empl
 | Employees may mark their own days as installation jobs | on (default): everyone marks their own days (3.8); off: HR only |
 | Assign hours to orders | enables the menu item **Orders** (4.12) and hour distribution on the day page (3.8) |
 | Allow mobile clocking with phones | enables the menu item **Mobile clocking** and the phone page `/mobil/` (4.11); off: phones can neither pair nor transfer |
+| Single user | for the self-employed with a single user (setup guide 0.6): hides requests, attendance, cards and terminals and allows validating your own bookings. Leave it off in companies – the four-eyes principle applies there |
 | Mobile entries older than … days go to review | default 30; older entries are accepted but marked as not validated |
 | Work blocks longer than … hours go to review | default 14; longer blocks between clock-in and clock-out go to review |
 

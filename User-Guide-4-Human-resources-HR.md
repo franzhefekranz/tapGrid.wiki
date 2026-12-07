@@ -122,6 +122,10 @@ Under **Mobile clocking** (only visible if the administrator has switched it on 
 2. The green box shows the code and the address. Give both to the employee. The code is valid for 24 hours and can be used once; an employee can have several phones.
 3. The employee pairs on the company Wi-Fi (3.7). The list then shows **paired** with a date instead of **waiting for pairing**.
 
+**Import file from phone:** If a phone has no connection to the server, the employee brings the file from the app (3.7), e.g. by mail. Choose the file and click **Import**. The server checks the signature of the phone and of every booking exactly as with a Wi-Fi transfer; the message states how many bookings were newly taken over. Bookings already transferred are skipped, a modified file is rejected. Every import is recorded in the log.
+
+**Server addresses:** Below are all addresses under which phones reach the server. If the server changes network (notebook on a phone hotspot), the new address is added automatically and the certificate is renewed within 30 seconds.
+
 **Block:** **block** a lost, sold or replaced phone right away. It can then no longer transfer anything, not even entries still stored on it. **Unblock** reverses this (e.g. phone found again). Create a new code for a new phone.
 
 **How the server checks:** every entry is signed on the phone and chained to the previous one. On transfer, the server checks the signature, that nothing is missing, whether the phone clock was changed, whether the time is before the last transfer, in the future or too old, whether clock-ins and clock-outs alternate and whether a work block is unusually long (limits in the settings, 5.3).
@@ -153,6 +157,8 @@ The menu item **Orders** appears as soon as the administrator has switched on �
 Without a recognisable header the order is number, description, customer. New numbers are created, existing ones updated; nothing is deleted. The message after the import states how many orders are new, changed or unchanged and which rows had no number. You can repeat the import as often as you like, e.g. every week with the current export from your ERP.
 
 **Close:** remove finished orders from the employees' selection list with **Close**. Hours already assigned are kept; **Reopen** reverses this.
+
+**Orders clocked on the phone:** If an employee chooses an order when clocking in (3.7), the block until clock-out appears automatically as a **⏱ clocked** row on the day page and in the report. If the booking is corrected or rejected, tapGrid recalculates the row. If the order number is unknown on the server (e.g. deleted in the meantime), the booking is taken over without an order and carries a note.
 
 **Distributing hours of other employees:** in an employee's monthly view (4.5) click **Day** – the same page as in 3.8, here also for marking an installation job if employees may not do so themselves.
 

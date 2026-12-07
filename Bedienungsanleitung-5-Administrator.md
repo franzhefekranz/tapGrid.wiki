@@ -30,6 +30,7 @@ In der Mitarbeiterliste steht für Administratoren hinter jedem aktiven Mitarbei
 | Mitarbeiter dürfen eigene Tage als Montageeinsatz markieren | an (Standard): jeder markiert seine Tage selbst (3.8); aus: nur HR |
 | Stunden Aufträgen zuordnen | schaltet den Menüpunkt **Aufträge** (4.12) und die Stundenverteilung auf der Tagesseite (3.8) frei |
 | Mobil stempeln mit dem Handy erlauben | schaltet Menüpunkt **Mobil stempeln** und die Handy-Seite `/mobil/` frei (4.11); aus: Handys können weder koppeln noch übertragen |
+| Einzelplatz | für Selbstständige mit einem einzigen Benutzer (Einrichtungsanleitung 0.6): blendet Anträge, Anwesenheit, Karten und Terminals aus und erlaubt, eigene Buchungen selbst zu validieren. In Firmen ausgeschaltet lassen – dort gilt das Vier-Augen-Prinzip |
 | Mobile Buchungen älter als … Tage zur Prüfung | Standard 30; ältere Buchungen werden übernommen, aber als nicht validiert markiert |
 | Arbeitsblöcke länger als … Stunden zur Prüfung | Standard 14; längere Blöcke zwischen Kommen und Gehen gehen zur Prüfung |
 

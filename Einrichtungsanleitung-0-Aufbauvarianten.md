@@ -2,7 +2,7 @@
 
 tapGrid besteht immer aus genau einem **Server** und beliebig vielen Stellen, an denen gestempelt wird. Der Server hält die einzige Datenbank, stellt die Weboberfläche per HTTPS bereit und nimmt alle Buchungen an. Gestempelt wird an **Terminals** (Raspberry Pi, ESP32 oder PC mit RFID-Leser) oder mit dem **Handy**. Terminals speichern selbst nichts: Sie buchen per HTTPS beim Server und puffern nur, solange er nicht erreichbar ist. Optional überträgt der Server jede Änderung in Echtzeit in eine externe Datenbank (5.7).
 
-Welche Geräte man kauft und welche Kapitel man durcharbeitet, hängt davon ab, wo der Server laufen soll und wie gestempelt wird. Die drei Grundvarianten:
+Welche Geräte man kauft und welche Kapitel man durcharbeitet, hängt davon ab, wo der Server laufen soll und wie gestempelt wird. Die drei Grundvarianten für Firmen und eine Einzelplatz-Variante für Selbstständige (0.6):
 
 ![Bild 0: Aufbauvarianten A, B und C](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/e_varianten.png)
 
@@ -66,7 +66,30 @@ Für Teams ohne festen Eingang – Außendienst, Montage, Homeoffice – reicht 
 
 In jeder Variante können einzelne Mitarbeiter zusätzlich oder ausschließlich mit dem Handy stempeln, z. B. Monteure neben den Kollegen am Terminal in der Halle. Am Server ist dafür nur ein Schalter nötig; die Einrichtung je Handy dauert wenige Minuten (Kapitel 14). Unauffällige Handy-Buchungen gelten sofort und stehen bei HR zur Stichprobe, auffällige landen unter **Validierung**.
 
-### 0.5 Geräte im Überblick
+### 0.5 Mehrmals am Tag stempeln und Aufträge zuordnen
+
+In allen Varianten darf man beliebig oft am Tag kommen und gehen. Wer mit dem Handy stempelt, kann beim Kommen einen Auftrag aus der Liste wählen (Bedienungsanleitung 3.7); der Block bis zum nächsten Gehen wird diesem Auftrag automatisch gutgeschrieben. Die Auswahl ist freiwillig: Ohne Auftrag gestempelte Zeit wird später in der Weboberfläche zugeordnet (Bedienungsanleitung 3.8, 4.12).
+
+### 0.6 Variante D: Einzelplatz für Selbstständige – Handy und eigenes Notebook
+
+Für einen selbstständigen Monteur oder Servicetechniker, der seine Zeit für die eigene Abrechnung erfasst: Gestempelt wird mit dem Handy beim Kunden, je Auftrag ein Block. Server ist das eigene Windows- oder Linux-Notebook; einen Firmenserver, Terminals oder Karten gibt es nicht. Die Buchungen gelangen auf zwei Wegen aufs Notebook:
+
+- **Per WLAN, automatisch:** Sind Handy und Notebook im selben Netz (Büro-WLAN oder Handy-Hotspot), überträgt die Handy-App bei jedem Öffnen. Wechselt die IP-Adresse des Notebooks, versucht die App alle bekannten Adressen; das Zertifikat des Notebooks erneuert sich dabei selbst.
+- **Als Datei:** Ohne gemeinsames Netz exportiert die App eine signierte Datei, die man per Mail, Messenger, USB-Kabel oder Cloud aufs Notebook bringt und dort unter **Mobil stempeln → Datei vom Handy importieren** importiert. Doppelt eingelesene Buchungen werden erkannt.
+
+Im **Einzelplatzmodus** entfallen Anträge, Kartenverwaltung, Terminals und das Vier-Augen-Prinzip bei der Validierung: Der einzige Benutzer ist Administrator und Mitarbeiter zugleich. Mobil stempeln, Aufträge und Montagetage (ohne automatischen Pausenabzug) sind eingeschaltet.
+
+**Benötigt:** Notebook mit Windows 10/11 oder Debian/Ubuntu/Mint, ein Android- oder iPhone-Handy mit aktuellem Browser.
+
+**Weg durch die Anleitung:**
+
+1. Windows: Installer mit den Aufgaben „Server“ und „Einzelplatz“ (10.2). Linux: deb-Paket installieren und `sudo tapgrid-server --einrichten --einzelplatz` (10.3).
+2. Ersten Benutzer anlegen, Firmenname eintragen, sich selbst als Mitarbeiter anlegen (Bedienungsanleitung 5).
+3. Aufträge anlegen oder als CSV importieren (Bedienungsanleitung 4.12).
+4. Handy im gemeinsamen WLAN koppeln (14.3, Bedienungsanleitung 3.7). Für den Hotspot-Betrieb die Notebook-Adresse in der App eintragen, falls sie nicht automatisch gefunden wird.
+5. Unterwegs stempeln; abends übertragen (WLAN oder Datei) und die Auftragsauswertung als CSV oder Excel für die Rechnung exportieren.
+
+### 0.7 Geräte im Überblick
 
 ![Bild 0a: Aufbau im Detail](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/e_aufbau.png)
 

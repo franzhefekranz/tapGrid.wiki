@@ -122,6 +122,10 @@ Unter **Mobil stempeln** (nur sichtbar, wenn der Administrator es in den Einstel
 2. Der grüne Kasten zeigt den Code und die Adresse. Beides dem Mitarbeiter geben. Der Code gilt 24 Stunden und nur einmal; ein Mitarbeiter kann mehrere Handys haben.
 3. Der Mitarbeiter koppelt im Firmen-WLAN (3.7). In der Liste steht dann **gekoppelt** mit Datum statt **wartet auf Kopplung**.
 
+**Datei vom Handy importieren:** Hat ein Handy keine Verbindung zum Server, bringt der Mitarbeiter die Datei aus der App (3.7) z. B. per Mail mit. Datei wählen und **Importieren**. Der Server prüft die Signatur des Handys und jeder Buchung genauso wie bei der WLAN-Übertragung; die Meldung nennt, wie viele Buchungen neu übernommen wurden. Bereits übertragene Buchungen werden übersprungen, eine veränderte Datei wird abgewiesen. Jedes Einlesen steht im Protokoll.
+
+**Adressen des Servers:** Darunter stehen alle Adressen, unter denen Handys den Server erreichen. Wechselt der Server das Netz (Notebook im Handy-Hotspot), kommt die neue Adresse automatisch dazu, und das Zertifikat wird binnen 30 Sekunden erneuert.
+
 **Sperren:** Ein verlorenes, verkauftes oder ausgetauschtes Handy sofort **sperren**. Es kann dann nichts mehr übertragen, auch keine noch gespeicherten Buchungen. **Freigeben** hebt das auf (z. B. Handy wiedergefunden). Für ein neues Handy einen neuen Code erzeugen.
 
 **Wie der Server prüft:** Jede Buchung ist auf dem Handy signiert und mit der vorigen verkettet. Beim Übertragen prüft der Server Signatur, Lückenlosigkeit, ob die Handyuhr verstellt wurde, ob die Zeit vor der letzten Übertragung oder in der Zukunft liegt oder zu alt ist, ob Kommen und Gehen sich abwechseln und ob ein Arbeitsblock ungewöhnlich lang ist (Grenzen in den Einstellungen, 5.3).
@@ -153,6 +157,8 @@ Der Menüpunkt **Aufträge** erscheint, sobald der Administrator „Stunden Auft
 Ohne erkennbare Kopfzeile gilt die Reihenfolge Nummer, Bezeichnung, Kunde. Neue Nummern werden angelegt, vorhandene aktualisiert; gelöscht wird nichts. Die Meldung nach dem Import nennt, wie viele Aufträge neu, geändert oder unverändert sind, und welche Zeilen keine Nummer hatten. Den Import können Sie beliebig oft wiederholen, z. B. jede Woche mit dem aktuellen Export aus der Warenwirtschaft.
 
 **Abschließen:** Fertige Aufträge mit **Abschließen** aus der Auswahlliste der Mitarbeiter nehmen. Die bereits zugeordneten Stunden bleiben erhalten; **Wieder öffnen** macht das rückgängig.
+
+**Mit dem Handy gestempelte Aufträge:** Wählt ein Mitarbeiter beim Kommen einen Auftrag (3.7), erscheint der Block bis zum Gehen automatisch als Zeile **⏱ gestempelt** auf der Tagesseite und in der Auswertung. Wird die Buchung korrigiert oder abgelehnt, rechnet tapGrid die Zeile neu. Ist die Auftragsnummer am Server unbekannt (z. B. inzwischen gelöscht), wird die Buchung ohne Auftrag übernommen und trägt einen Hinweis.
 
 **Stunden anderer Mitarbeiter verteilen:** In der Monatsansicht eines Mitarbeiters (4.5) auf **Tag** klicken – dieselbe Seite wie in 3.8, hier auch zum Markieren eines Montageeinsatzes, wenn Mitarbeiter das nicht selbst dürfen.
 

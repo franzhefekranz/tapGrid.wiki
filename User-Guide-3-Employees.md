@@ -114,9 +114,13 @@ If HR has set it up for you, you can clock in and out with your phone while away
 - **NFC tag (Android):** tap **Read NFC tag**, then hold the tag (e.g. your company card) to the phone. Clock-in and clock-out alternate.
 - **Tag that opens the app (Android and iPhone):** **Write tag** (Android) writes an NFC sticker so that tapping it opens the app and records an entry right away. On the iPhone, IT sets up a shortcut for this (chapter 14).
 
+**Choose an order** (if your company has orders switched on): Before **Clock in**, pick an order from the list. The time until the next **Clock out** is credited to this order; below the button you see which order is running. If you move to another order at the same customer, choose the new order and tap **Switch order** – this books clock-out and immediately clock-in again. You can clock in and out as often as you like per day. The choice is optional: time without an order is assigned later on the day page (3.8). The list is refreshed from the server with every transfer and is therefore also available offline.
+
 Every entry is stored with the **local time**. On an assembly job in Shanghai, the time sheet therefore shows 07:30 local time, not 00:30 German time; the duration is still calculated correctly, even if you change time zones while travelling. In **My times** such entries are marked with 🌐.
 
-**Without a network:** the entry appears under **not yet transferred**. Back on the company Wi-Fi, open the app once (or tap **Transfer now**); the number then goes back to 0 and **today** and **Balance** are up to date. While the app is open, it tries by itself every minute.
+**Without network:** The booking appears under **not yet transferred**. Back on the company Wi-Fi, open the app once (or tap **Transfer now**); afterwards the number is back at 0 and **today** and **balance** are up to date. While the app is open it retries every minute by itself. If the usual address does not answer, the app tries all addresses the server last reported plus those entered by hand (**Another server address**, e.g. the IP address of a notebook on the phone hotspot – it is shown in tapGrid under **Mobile clocking**).
+
+**Transfer as file:** If there is no shared network with the server, tap **Transfer as file**. The app creates a signed file with all bookings not yet transferred and offers it for sharing (mail, messenger, cloud) or saves it as a download. HR or you yourself import it under **Mobile clocking → Import file from phone** (4.11). The bookings stay on the phone until they are confirmed via Wi-Fi or you tap **Delete exported** after the import; the server recognises bookings imported twice or additionally transferred via Wi-Fi and takes them over only once.
 
 <img src="https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/bild24.png" alt="Figure 8d: Recorded without a network – the entry waits on the phone" width="30%">
 
@@ -141,4 +145,5 @@ In the monthly view (3.2) the **Day** link at the end of each row leads to the d
 - The assignment changes neither your bookings nor your balance; it only shows what the time was used for.
 - Hours can be entered for today and past days, not in advance.
 - Only open orders appear in the list. If an order is missing, contact HR.
+- Rows marked **⏱ clocked** come from blocks you clocked on the phone with an order (3.7). They are calculated from the bookings and change with them; to change one, correct the booking, not the row.
 - If you assign more than you worked, you see a red notice; it is saved anyway so nothing is lost. Please check whether a booking is missing.

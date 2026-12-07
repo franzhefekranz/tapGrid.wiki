@@ -114,9 +114,13 @@ Wenn die Personalabteilung es für Sie eingerichtet hat, stempeln Sie unterwegs 
 - **NFC-Tag (Android):** **NFC-Tag lesen** tippen, dann den Tag (z. B. Ihre Firmenkarte) ans Handy halten. Kommen und Gehen wechseln sich ab.
 - **Tag, der die App öffnet (Android und iPhone):** Mit **Tag beschreiben** (Android) wird ein NFC-Aufkleber so beschrieben, dass Antippen die App öffnet und sofort bucht. Auf dem iPhone richtet die IT dafür einen Kurzbefehl ein (Kapitel 14).
 
+**Auftrag wählen** (wenn Ihr Betrieb Aufträge eingeschaltet hat): Vor **Kommen** einen Auftrag aus der Liste wählen. Die Zeit bis zum nächsten **Gehen** wird diesem Auftrag gutgeschrieben; unter dem Knopf steht, welcher Auftrag gerade läuft. Wechseln Sie beim selben Kunden zu einem anderen Auftrag, neuen Auftrag wählen und **Auftrag wechseln** tippen – das bucht Gehen und sofort wieder Kommen. Sie können beliebig oft am Tag kommen und gehen. Die Auswahl ist freiwillig: Zeit ohne Auftrag verteilen Sie später auf der Tagesseite (3.8). Die Liste kommt bei jeder Übertragung neu vom Server und steht daher auch ohne Netz bereit.
+
 Jede Buchung wird mit der **Ortszeit** gespeichert. Auf einer Montage in Shanghai steht im Zeitnachweis also 07:30 Ortszeit, nicht 00:30 deutscher Zeit; die Dauer wird trotzdem richtig berechnet, auch wenn Sie unterwegs die Zeitzone wechseln. In **Meine Zeiten** sind solche Buchungen mit 🌐 markiert.
 
-**Ohne Netz:** Die Buchung erscheint unter **noch nicht übertragen**. Zurück im Firmen-WLAN die App einmal öffnen (oder **Jetzt übertragen** tippen); danach steht die Zahl wieder auf 0 und **heute** und **Saldo** sind aktuell. Während die App offen ist, versucht sie es jede Minute selbst.
+**Ohne Netz:** Die Buchung erscheint unter **noch nicht übertragen**. Zurück im Firmen-WLAN die App einmal öffnen (oder **Jetzt übertragen** tippen); danach steht die Zahl wieder auf 0 und **heute** und **Saldo** sind aktuell. Während die App offen ist, versucht sie es jede Minute selbst. Antwortet die gewohnte Adresse nicht, probiert die App alle Adressen, die der Server zuletzt genannt hat, und die von Hand eingetragenen (**Weitere Adresse des Servers**, z. B. die IP-Adresse eines Notebooks im Handy-Hotspot – sie steht in tapGrid unter **Mobil stempeln**).
+
+**Als Datei übertragen:** Gibt es kein gemeinsames Netz mit dem Server, tippen Sie **Als Datei übertragen**. Die App erzeugt eine signierte Datei mit allen noch nicht übertragenen Buchungen und bietet sie zum Teilen an (Mail, Messenger, Cloud) oder speichert sie als Download. HR oder Sie selbst lesen sie unter **Mobil stempeln → Datei vom Handy importieren** ein (4.11). Die Buchungen bleiben auf dem Handy, bis sie per WLAN bestätigt sind oder Sie nach dem Einlesen **Exportierte löschen** tippen; doppelt eingelesene oder zusätzlich per WLAN übertragene Buchungen erkennt der Server und übernimmt sie nur einmal.
 
 <img src="https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/bild24.png" alt="Bild 8d: Gebucht ohne Netz – die Buchung wartet auf dem Handy" width="30%">
 
@@ -141,4 +145,5 @@ In der Monatsansicht (3.2) führt der Link **Tag** am Ende jeder Zeile zur Tages
 - Die Zuordnung ändert weder Ihre Buchungen noch Ihren Saldo; sie zeigt nur, wofür die Zeit verwendet wurde.
 - Stunden lassen sich für heute und vergangene Tage eintragen, nicht im Voraus.
 - In der Liste stehen nur offene Aufträge. Fehlt ein Auftrag, wenden Sie sich an die Personalabteilung.
+- Zeilen mit **⏱ gestempelt** stammen aus Blöcken, die Sie mit dem Handy bei einem Auftrag gestempelt haben (3.7). Sie werden aus den Buchungen berechnet und ändern sich mit ihnen; zum Ändern korrigieren Sie die Buchung, nicht die Zeile.
 - Wer mehr verteilt, als er gearbeitet hat, sieht einen roten Hinweis; gespeichert wird trotzdem, damit nichts verloren geht. Bitte prüfen, ob eine Buchung fehlt.

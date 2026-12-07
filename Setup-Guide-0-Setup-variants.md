@@ -2,7 +2,7 @@
 
 tapGrid always consists of exactly one **server** and any number of places where people clock in. The server holds the only database, provides the web interface via HTTPS and accepts all bookings. Clocking happens at **terminals** (Raspberry Pi, ESP32 or PC with RFID reader) or with a **phone**. Terminals store nothing themselves: they book at the server via HTTPS and only buffer while it is unreachable. Optionally the server transfers every change in real time to an external database (5.7).
 
-Which devices to buy and which chapters to work through depends on where the server should run and how people clock in. The three basic variants:
+Which devices to buy and which chapters to work through depends on where the server is to run and how clocking is done. The three basic variants for companies and a single-user variant for the self-employed (0.6):
 
 ![Figure 0: Setup variants A, B and C](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/e_varianten.png)
 
@@ -66,7 +66,30 @@ For teams without a fixed entrance – field service, installation, home office 
 
 In every variant, individual employees can clock with their phone in addition or exclusively, e.g. installers alongside their colleagues at the workshop terminal. The server only needs one switch for this; setting up each phone takes a few minutes (chapter 14). Unremarkable phone bookings apply immediately and are available to HR for spot checks; conspicuous ones end up under **Validation**.
 
-### 0.5 Devices at a glance
+### 0.5 Clocking several times a day and assigning orders
+
+In all variants you may clock in and out as often as you like per day. Anyone clocking with the phone can choose an order from the list when clocking in (user manual 3.7); the block until the next clock-out is credited to this order automatically. The choice is optional: time clocked without an order is assigned later in the web interface (user manual 3.8, 4.12).
+
+### 0.6 Variant D: single user for the self-employed – phone and own notebook
+
+For a self-employed fitter or service technician recording time for their own invoicing: clocking is done on the phone at the customer's site, one block per order. The server is the own Windows or Linux notebook; there is no company server, no terminals and no cards. The bookings reach the notebook in two ways:
+
+- **Via Wi-Fi, automatically:** If phone and notebook are on the same network (office Wi-Fi or phone hotspot), the phone app transfers every time it is opened. If the notebook's IP address changes, the app tries all known addresses; the notebook's certificate renews itself.
+- **As a file:** Without a shared network the app exports a signed file, which you bring to the notebook by mail, messenger, USB cable or cloud and import there under **Mobile clocking → Import file from phone**. Bookings imported twice are recognised.
+
+In **single-user mode** requests, card management, terminals and the four-eyes principle for validation are dropped: the only user is administrator and employee at the same time. Mobile clocking, orders and field assignment days (no automatic break deduction) are switched on.
+
+**Required:** Notebook with Windows 10/11 or Debian/Ubuntu/Mint, an Android phone or iPhone with a current browser.
+
+**Path through this guide:**
+
+1. Windows: installer with the tasks “Server” and “Single user” (10.2). Linux: install the deb package and run `sudo tapgrid-server --einrichten --einzelplatz` (10.3).
+2. Create the first user, enter the company name, create yourself as an employee (user manual 5).
+3. Create orders or import them as CSV (user manual 4.12).
+4. Pair the phone on the shared Wi-Fi (14.3, user manual 3.7). For hotspot operation, enter the notebook address in the app if it is not found automatically.
+5. Clock on the road; in the evening transfer (Wi-Fi or file) and export the order report as CSV or Excel for the invoice.
+
+### 0.7 Devices at a glance
 
 ![Figure 0a: Setup in detail](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/e_aufbau.png)
 

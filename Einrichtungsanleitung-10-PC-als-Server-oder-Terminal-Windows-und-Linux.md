@@ -63,6 +63,13 @@ sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.ta
 6. **Datensicherung:** jede Nacht nach `/var/lib/tapgrid/sicherung` (Timer `tapgrid-sicherung.timer`), sofort mit `sudo systemctl start tapgrid-sicherung`. Den Ordner in die Firmensicherung aufnehmen.
 7. **Am Server-PC selbst stempeln:** `sudo tapgrid-rolle pc-terminal`, dann in der Weboberfläche unter **Terminals** ein Terminal anlegen und dessen Token in `/etc/tapgrid/config.ini` unter `[client]` eintragen. Den eigenen Benutzer in die Gruppe `tapgrid` aufnehmen (`sudo adduser $USER tapgrid`, neu anmelden) und **tapGrid Terminal** aus dem Startmenü starten. Unter Linux bucht das Terminal am Server über HTTPS wie ein Client, weil nur der Dienst die Datenbank beschreiben darf.
 
+**Einzelplatz-Notebook (Variante D, 0.6):** Ein Notebook ist kein Dauer-Server; deshalb gelten hier Abweichungen:
+
+- Windows: im Installer zusätzlich die Aufgabe **Einzelplatz für Selbstständige** anhaken. Linux: nach der Installation `sudo tapgrid-server --einrichten --einzelplatz`. Beides schaltet Einzelplatzmodus, Mobil stempeln, Aufträge und Montagetage ein; nachträglich auch unter **Einstellungen → Einzelplatz** (Bedienungsanleitung 5.3).
+- Eine feste IP-Adresse ist nicht nötig, Zeitserver, Terminals und das Abschalten des Ruhezustands entfallen (Schritte 1, 4–6 bzw. 1, 3–5 überspringen; die Firewall für 443/tcp bleibt offen).
+- Wechselt das Netz (Büro-WLAN, Handy-Hotspot), nimmt der Server die neue IP-Adresse binnen 30 Sekunden ins Zertifikat auf, unter Linux über einen NetworkManager-Hook. Die aktuellen Adressen stehen unter **Mobil stempeln**. Im Hotspot ist das Notebook ein Gast im Netz des Handys; das Handy erreicht es unter der dort angezeigten Adresse (meist `192.168.43.x` oder `172.20.10.x`). Findet die App sie nicht von selbst, trägt man sie einmal in der App ein (Bedienungsanleitung 3.7).
+- Ohne gemeinsames Netz: Datei aus der Handy-App exportieren und am Notebook einlesen (Bedienungsanleitung 4.11).
+
 ### 10.4 Windows-PC als Terminal
 
 1. Auf dem **Server** in der Weboberfläche **Terminals** → Name (z. B. „Büro Empfang“) → **Anlegen**; Serveradresse und Token notieren (5.6).
