@@ -6,10 +6,10 @@
 | --- | --- | --- |
 | Terminal zeigt rot „Karte unbekannt“ | Karte ist niemandem zugeordnet | HR ordnet die Karte unter **Karten** zu (4.4) |
 | Terminal zeigt rot „Karte gesperrt“ | Mitarbeiter ist inaktiv | HR oder Admin setzt den Mitarbeiter wieder auf aktiv |
-| Terminal zeigt blau „Schon gebucht“ | Karte innerhalb von 60 s erneut vorgehalten | nichts tun; nach 60 s ist wieder eine Buchung möglich |
+| Terminal zeigt gelb „Schon gebucht“ | Karte innerhalb von 60 s erneut vorgehalten | nichts tun; nach 60 s ist wieder eine Buchung möglich |
 | Karte piept nicht | Karte zu weit weg, schräg oder kein 13,56-MHz-Chip (MIFARE) | Karte flach und mittig auf das Symbol legen; Statuszeile am Terminal prüfen |
 | Statuszeile „RFID-Leser Fehler“ | Leser nicht erreichbar | IT: Verkabelung und SPI prüfen (siehe README) |
-| Terminal zeigt lila „GESPEICHERT“ | Server kurz nicht erreichbar | nichts tun, die Buchung wird nachgereicht; bei längerer Störung IT informieren |
+| Terminal zeigt orange „GESPEICHERT“ | Server kurz nicht erreichbar | nichts tun, die Buchung wird nachgereicht; bei längerer Störung IT informieren |
 | Terminal meldet „Terminal am Server nicht freigegeben“ | Terminal gesperrt oder Token falsch | Admin prüft unter **Terminals** |
 
 ### Zeiten und Weboberfläche

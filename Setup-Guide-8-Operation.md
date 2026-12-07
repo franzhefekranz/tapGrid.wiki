@@ -75,7 +75,7 @@ The board (60 × 39.5 mm) sits horizontally and centred, with the pin header on 
 - [ ] Pi starts without intervention after a power interruption, terminal appears in full screen
 - [ ] Display does not switch off even after 15 minutes without touch
 - [ ] Time on the terminal is correct (`timedatectl`: synchronized yes)
-- [ ] Card readable through the wood: green “CLOCK IN”, holding it again after 60 s orange “CLOCK OUT”
+- [ ] Card readable through the wood: green “CLOCK IN”, presenting it again after 60 s blue “CLOCK OUT”
 - [ ] LEDs and buzzer respond
 - [ ] Unknown card appears under **Cards** in the web interface
 - [ ] Web interface reachable from an office PC, login as admin works
@@ -90,7 +90,7 @@ Additionally for server and clients:
 - [ ] `sudo hwclock -r` returns the correct time; after a restart without network cable the clock is right
 - [ ] Web interface only reachable via `https://`, `http://` redirects; no certificate error on the office PCs
 - [ ] Every client appears as online under **Terminals**
-- [ ] Unplug the network cable on the client, hold a card: purple “SAVED”; plug the cable back in: the entry appears in the web interface within 30 s
+- [ ] Unplug the network cable at the client, present a card: orange “SAVED”; plug the cable back in: the booking appears in the web interface within 30 s
 - [ ] Clients: `findmnt /` shows `overlay`, `sudo tapgrid-puffer-einrichten status` shows `TGPUFFER eingehängt`
 - [ ] Unplug the network cable at the client, present a card, disconnect the client from power and start it again, plug the cable back in: the entry still arrives
 - [ ] Mirroring (if set up): settings show “In sync”, a new entry is visible in the external database

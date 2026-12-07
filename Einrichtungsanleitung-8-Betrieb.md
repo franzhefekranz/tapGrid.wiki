@@ -75,7 +75,7 @@ Die Platine (60 × 39,5 mm) sitzt waagerecht und mittig, die Stiftleiste rechts 
 - [ ] Pi startet nach Stromunterbrechung ohne Eingriff, Terminal erscheint im Vollbild
 - [ ] Display geht auch nach 15 Minuten ohne Berührung nicht aus
 - [ ] Uhrzeit am Terminal stimmt (`timedatectl`: synchronized yes)
-- [ ] Karte durch das Holz lesbar: grün „KOMMEN“, zweites Vorhalten nach 60 s orange „GEHEN“
+- [ ] Karte durch das Holz lesbar: grün „KOMMEN“, zweites Vorhalten nach 60 s blau „GEHEN“
 - [ ] LEDs und Summer reagieren
 - [ ] Unbekannte Karte erscheint unter **Karten** in der Weboberfläche
 - [ ] Weboberfläche von einem Büro-PC erreichbar, Anmeldung als Admin klappt
@@ -90,7 +90,7 @@ Zusätzlich bei Server und Clients:
 - [ ] `sudo hwclock -r` liefert die richtige Zeit; nach Neustart ohne Netzwerkkabel stimmt die Uhr
 - [ ] Weboberfläche nur noch per `https://` erreichbar, `http://` leitet um; kein Zertifikatsfehler auf den Büro-PCs
 - [ ] Jeder Client erscheint unter **Terminals** als online
-- [ ] Netzwerkkabel am Client ziehen, Karte vorhalten: lila „GESPEICHERT“; Kabel wieder stecken: Buchung erscheint innerhalb von 30 s in der Weboberfläche
+- [ ] Netzwerkkabel am Client ziehen, Karte vorhalten: orange „GESPEICHERT“; Kabel wieder stecken: Buchung erscheint innerhalb von 30 s in der Weboberfläche
 - [ ] Clients: `findmnt /` zeigt `overlay`, `sudo tapgrid-puffer-einrichten status` zeigt `TGPUFFER eingehängt`
 - [ ] Netzwerkkabel am Client ziehen, Karte vorhalten, Client vom Strom trennen und wieder starten, Kabel stecken: Buchung kommt trotzdem an
 - [ ] Spiegelung (falls eingerichtet): Einstellungen zeigen „Synchron“, neue Buchung ist in der externen Datenbank sichtbar

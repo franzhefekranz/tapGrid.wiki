@@ -6,10 +6,10 @@
 | --- | --- | --- |
 | Terminal shows red “Unknown card” | card is not assigned to anyone | HR assigns the card under **Cards** (4.4) |
 | Terminal shows red “Card blocked” | employee is inactive | HR or admin sets the employee to active again |
-| Terminal shows blue “Already recorded” | card held again within 60 s | do nothing; another entry is possible after 60 s |
+| Terminal shows yellow “Already booked” | Card presented again within 60 s | do nothing; a booking is possible again after 60 s |
 | Card does not beep | card too far away, at an angle, or not a 13.56 MHz chip (MIFARE) | place the card flat and centred on the symbol; check the status line on the terminal |
 | Status line “RFID reader error” | reader not reachable | IT: check wiring and SPI (see README) |
-| Terminal shows purple “SAVED” | server briefly unreachable | do nothing, the entry is submitted later; inform IT if the problem lasts |
+| Terminal shows orange “SAVED” | Server briefly unreachable | do nothing, the booking will be submitted later; inform IT if the fault persists |
 | Terminal reports “Terminal not authorised on the server” | terminal blocked or wrong token | admin checks under **Terminals** |
 
 ### Times and web interface
