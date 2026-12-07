@@ -12,3 +12,9 @@ All circuits are also available as a KiCad project (KiCad 8 or 9) in the folder 
 ![Figure 6: ESP32 terminal with level shifter and LCD 1602](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/e_kicad_esp32.png)
 
 ![Figure 7: terminal with ESP32-C3 Super Mini](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/e_kicad_esp32c3.png)
+
+![Figure 7a: Raspberry Pi with ST7789 colour display (display on SPI0 CE1, RC522 on CE0)](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/e_kicad_pi_st7789.png)
+
+![Figure 7b: ESP32 terminal with ST7789 colour display, no level shifter](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/e_kicad_esp32_st7789.png)
+
+![Figure 7c: ESP32-C3 Super Mini with ST7789 colour display](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/e_kicad_esp32c3_st7789.png)

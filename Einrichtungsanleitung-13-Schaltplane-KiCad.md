@@ -12,3 +12,9 @@ Alle Schaltungen gibt es zusätzlich als KiCad-Projekt (KiCad 8 oder 9) im Ordne
 ![Bild 6: ESP32-Terminal mit Pegelwandler und LCD 1602](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/e_kicad_esp32.png)
 
 ![Bild 7: Terminal mit ESP32-C3 Super Mini](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/e_kicad_esp32c3.png)
+
+![Bild 7a: Raspberry Pi mit Farbdisplay ST7789 (Display an SPI0 CE1, RC522 an CE0)](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/e_kicad_pi_st7789.png)
+
+![Bild 7b: ESP32-Terminal mit Farbdisplay ST7789, ohne Pegelwandler](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/e_kicad_esp32_st7789.png)
+
+![Bild 7c: ESP32-C3 Super Mini mit Farbdisplay ST7789](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/e_kicad_esp32c3_st7789.png)
