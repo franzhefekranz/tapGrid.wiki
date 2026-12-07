@@ -24,6 +24,7 @@ In the employee list, administrators see **deactivate** behind every active empl
 | Federal state | determines the automatically calculated public holidays |
 | Default language | language of the terminals, the exports and the web interface for users without a choice of their own |
 | Greeting on the terminal | text in the blue hint of the idle screen; leave empty and every terminal shows “Please hold your card here” in its language |
+| Show hours as | decimal number (default, 7.75 h = 7 hours 45 minutes) or hours:minutes (7:45 h); applies to web interface, exports, terminals and phones. Clock times are always shown as 07:42 |
 | “Clock in” without “clock out” counts as forgotten after … hours | default 16; increase accordingly for night shifts longer than 16 h |
 | Deduct statutory breaks automatically | on: deduction according to § 4 ArbZG; off: only clocked breaks count |
 | Employees may mark their own days as installation jobs | on (default): everyone marks their own days (3.8); off: HR only |

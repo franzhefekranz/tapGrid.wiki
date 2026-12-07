@@ -24,6 +24,7 @@ In der Mitarbeiterliste steht für Administratoren hinter jedem aktiven Mitarbei
 | Bundesland | bestimmt die automatisch berechneten Feiertage |
 | Standardsprache | Sprache der Terminals, der Exporte und der Weboberfläche für Benutzer ohne eigene Wahl |
 | Begrüßung am Terminal | Text im blauen Hinweis des Ruhebildschirms; leer lassen, dann zeigt jedes Terminal „Bitte Karte vorhalten“ in seiner Sprache |
+| Stunden anzeigen als | Dezimalzahl (Standard, 7,75 h = 7 Stunden 45 Minuten) oder Stunden:Minuten (7:45 h); gilt für Weboberfläche, Exporte, Terminals und Handys. Uhrzeiten werden immer als 07:42 angezeigt |
 | „Kommen“ ohne „Gehen“ gilt nach … Stunden als vergessen | Standard 16; bei Nachtschichten länger als 16 h entsprechend erhöhen |
 | Gesetzliche Pausen automatisch abziehen | an: Abzug nach § 4 ArbZG; aus: es zählen nur gestempelte Pausen |
 | Mitarbeiter dürfen eigene Tage als Montageeinsatz markieren | an (Standard): jeder markiert seine Tage selbst (3.8); aus: nur HR |
