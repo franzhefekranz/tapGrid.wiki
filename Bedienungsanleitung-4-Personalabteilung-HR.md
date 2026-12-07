@@ -132,3 +132,30 @@ Unter **Mobil stempeln** (nur sichtbar, wenn der Administrator es in den Einstel
 **Stichprobe:** Die Liste zeigt je Buchung **Ortszeit** mit Ort und UTC-Abstand (z. B. „Shanghai (UTC+8)“) und daneben die **Zeit am Firmensitz**. Ein Klick auf den Namen öffnet den Tag zum Korrigieren. Geprüfte Buchungen anhaken und **Markierte als angesehen** klicken; mit **alle anzeigen** sehen Sie auch die bereits angesehenen. Wie viele Sie ansehen, legt Ihr Betrieb fest – z. B. jede Woche ein paar Tage je Mitarbeiter, dazu alle Tage mit Auffälligkeiten.
 
 **Zeitzonen:** Arbeitstag und Uhrzeit richten sich nach der Ortszeit am Einsatzort; Dauer, Pausen und Saldo werden in UTC gerechnet und stimmen daher auch über Zeitzonenwechsel hinweg. In der Tagesansicht (4.6) steht bei mobilen Buchungen der Ort dabei, im Export (CSV, Excel, PDF) unter Hinweise bzw. Bemerkung „Ortszeit Shanghai (UTC+8)“.
+
+### 4.12 Aufträge verwalten und auswerten
+
+Der Menüpunkt **Aufträge** erscheint, sobald der Administrator „Stunden Aufträgen zuordnen“ eingeschaltet hat (5.3).
+
+![Bild 26: Aufträge anlegen, importieren und abschließen](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/bild26.png)
+
+**Anlegen:** Auftragsnummer, Bezeichnung und Kunde eintragen und **Hinzufügen**. Die Nummer muss eindeutig sein; Bezeichnung und Kunde können Sie in der Liste jederzeit ändern und mit **Speichern** übernehmen.
+
+**Import aus dem ERP oder einer Tabelle:** Eine CSV-Datei wählen und **Importieren**. tapGrid erkennt Semikolon, Komma oder Tab, Umlaute in UTF-8 oder Windows-Kodierung (Excel „CSV (Trennzeichen-getrennt)“) und übliche Spaltennamen in der Kopfzeile:
+
+| Feld | erkannte Spaltennamen (Beispiele) |
+| --- | --- |
+| Auftragsnummer (Pflicht) | Auftragsnummer, Auftragsnr, Nummer, Projekt, Order, Number |
+| Bezeichnung | Bezeichnung, Beschreibung, Titel, Name, Description |
+| Kunde | Kunde, Kundenname, Customer |
+| Status | Status, Aktiv, Offen – „abgeschlossen“, „erledigt“, „closed“ oder „0“ schließt den Auftrag |
+
+Ohne erkennbare Kopfzeile gilt die Reihenfolge Nummer, Bezeichnung, Kunde. Neue Nummern werden angelegt, vorhandene aktualisiert; gelöscht wird nichts. Die Meldung nach dem Import nennt, wie viele Aufträge neu, geändert oder unverändert sind, und welche Zeilen keine Nummer hatten. Den Import können Sie beliebig oft wiederholen, z. B. jede Woche mit dem aktuellen Export aus der Warenwirtschaft.
+
+**Abschließen:** Fertige Aufträge mit **Abschließen** aus der Auswahlliste der Mitarbeiter nehmen. Die bereits zugeordneten Stunden bleiben erhalten; **Wieder öffnen** macht das rückgängig.
+
+**Stunden anderer Mitarbeiter verteilen:** In der Monatsansicht eines Mitarbeiters (4.5) auf **Tag** klicken – dieselbe Seite wie in 3.8, hier auch zum Markieren eines Montageeinsatzes, wenn Mitarbeiter das nicht selbst dürfen.
+
+![Bild 27: Auswertung je Auftrag und Mitarbeiter](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/bild27.png)
+
+**Auswertung:** **Auswertung** oben rechts oder ein Klick auf eine Auftragsnummer. Zeitraum, Auftrag und Mitarbeiter wählen, dann **Anzeigen**. Links stehen die Stunden je Auftrag mit der Zahl der beteiligten Personen, rechts je Mitarbeiter, darunter jede einzelne Zuordnung mit Notiz; ein Klick auf das Datum öffnet den Tag. **Excel** liefert ein Blatt mit allen Zuordnungen (Stunden dezimal, zum Weiterrechnen) und ein Blatt mit den Summen je Auftrag, **CSV** dieselben Zeilen für die Nachkalkulation oder Rechnungsstellung im ERP.

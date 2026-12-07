@@ -132,3 +132,30 @@ Under **Mobile clocking** (only visible if the administrator has switched it on 
 **Spot check:** for each entry the list shows the **local time** with place and UTC offset (e.g. “Shanghai (UTC+8)”) and next to it the **time at head office**. Clicking the name opens the day for corrections. Tick the entries you checked and click **Mark selected as reviewed**; **show all** also shows those already reviewed. How many you look at is up to your company – e.g. a few days per employee each week, plus all days with anything conspicuous.
 
 **Time zones:** the work day and time follow the local time at the place of work; duration, breaks and balance are calculated in UTC and are therefore correct across time zone changes. In the day view (4.6), mobile entries show the place, and in the export (CSV, Excel, PDF) the notes or remarks column shows “local time Shanghai (UTC+8)”.
+
+### 4.12 Managing and reporting orders
+
+The menu item **Orders** appears as soon as the administrator has switched on “Assign hours to orders” (5.3).
+
+![Figure 26: Creating, importing and closing orders](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/bild26.png)
+
+**Create:** enter order number, description and customer and click **Add**. The number must be unique; you can change description and customer in the list at any time and apply them with **Save**.
+
+**Import from the ERP or a spreadsheet:** choose a CSV file and click **Import**. tapGrid recognises semicolon, comma or tab, umlauts in UTF-8 or Windows encoding (Excel “CSV (comma delimited)”) and common column names in the header row:
+
+| Field | recognised column names (examples) |
+| --- | --- |
+| Order number (required) | Auftragsnummer, Auftragsnr, Nummer, Projekt, Order, Number |
+| Description | Bezeichnung, Beschreibung, Titel, Name, Description |
+| Customer | Kunde, Kundenname, Customer |
+| Status | Status, Aktiv, Offen, Active, Open – “closed”, “done”, “abgeschlossen”, “erledigt” or “0” closes the order |
+
+Without a recognisable header the order is number, description, customer. New numbers are created, existing ones updated; nothing is deleted. The message after the import states how many orders are new, changed or unchanged and which rows had no number. You can repeat the import as often as you like, e.g. every week with the current export from your ERP.
+
+**Close:** remove finished orders from the employees' selection list with **Close**. Hours already assigned are kept; **Reopen** reverses this.
+
+**Distributing hours of other employees:** in an employee's monthly view (4.5) click **Day** – the same page as in 3.8, here also for marking an installation job if employees may not do so themselves.
+
+![Figure 27: Report per order and employee](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/bild27.png)
+
+**Report:** **Order report** at the top right or a click on an order number. Choose period, order and employee, then **Show**. On the left are the hours per order with the number of people involved, on the right per employee, below every single assignment with its note; a click on the date opens the day. **Excel** provides one sheet with all assignments (hours as decimals for further calculation) and one sheet with the totals per order, **CSV** the same rows for post-calculation or invoicing in the ERP.

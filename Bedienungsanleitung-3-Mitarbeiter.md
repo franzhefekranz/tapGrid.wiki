@@ -34,7 +34,8 @@ Diese Seite zeigt einen Monat Tag für Tag. Mit ◀ und ▶ blättern Sie, über
 | Netto | Brutto minus Abzug = angerechnete Arbeitszeit |
 | Soll | Tagessoll (Wochenstunden ÷ Arbeitstage); 0 an Feiertagen und freien Tagen |
 | Diff. | Netto + Gutschrift − Soll; grün = Plus, rot = Minus |
-| Bemerkung | Feiertag, Abwesenheit (Urlaub, Krank …) und Warnungen wie ⚠ „Gehen fehlt nach 07:52“ |
+| Bemerkung | Feiertag, Abwesenheit (Urlaub, Krank …), 🔧 Montage, Warnungen wie ⚠ „Gehen fehlt nach 07:52“ und – wenn Aufträge eingeschaltet sind – „Aufträge 8:00 von 8:30“ (rot, solange noch Zeit unverteilt ist) |
+| Tag | öffnet die Tagesseite: Montageeinsatz markieren und Stunden auf Aufträge verteilen (3.8) |
 
 Wochenenden sind grau, Feiertage hellblau, der heutige Tag hat links einen blauen Strich. Die Kacheln über der Tabelle fassen den Monat zusammen; „Saldo zum Monatsende“ ist Ihr Stundenkonto am letzten Tag des Monats.
 
@@ -126,3 +127,18 @@ Jede Buchung wird mit der **Ortszeit** gespeichert. Auf einer Montage in Shangha
 - **iPhone:** die App mindestens einmal pro Woche öffnen bzw. vom Home-Bildschirm aus benutzen, sonst darf Safari ihre Daten löschen.
 - **Handy verloren oder neu:** sofort HR Bescheid geben. HR sperrt das alte Handy und gibt Ihnen einen neuen Kopplungscode. Buchungen, die noch auf dem alten Handy lagen, tragen Sie per Antrag nach.
 - Mobil gebuchte Zeiten zählen sofort. Die Personalabteilung sieht sie sich stichprobenartig an; Auffälliges (z. B. verstellte Uhr) steht als **nicht validiert** zur Prüfung.
+
+### 3.8 Montageeinsatz und Stunden auf Aufträge verteilen
+
+In der Monatsansicht (3.2) führt der Link **Tag** am Ende jeder Zeile zur Tagesseite. Dort tragen Sie zwei Dinge nach, die das Terminal nicht wissen kann:
+
+![Bild 25: Tagesseite mit Montageeinsatz und Stunden je Auftrag](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/bild25.png)
+
+**Montageeinsatz:** Haken setzen und **Speichern**, wenn Sie an diesem Tag auf Montage oder im Außendienst waren. Dann wird keine Pause automatisch abgezogen; es zählt die Zeit zwischen Kommen und Gehen abzüglich der gestempelten Pausen. Die Pausenpflicht nach dem Arbeitszeitgesetz gilt auch auf Montage – machen Sie Ihre Pausen und stempeln Sie sie, oder halten Sie sich an die Absprache mit Ihrem Betrieb. Ob Sie den Haken selbst setzen dürfen, legt der Administrator fest (5.3); sonst markiert HR den Tag. Jede Änderung steht im Protokoll, HR kann die Markierung jederzeit zurücknehmen.
+
+**Stunden je Auftrag** (nur wenn Ihr Betrieb das eingeschaltet hat): Auftrag aus der Liste wählen, Dauer eintragen und **Hinzufügen**. Die Dauer geht als `2:30` oder `2,5` (Stunden). Einen Tag können Sie auf beliebig viele Aufträge verteilen; die Kachel oben zeigt, wie viel noch offen ist. Ist noch nichts verteilt, steht die ganze Nettozeit schon im Feld. Eine falsche Zeile löschen Sie mit **Löschen** und tragen sie neu ein.
+
+- Die Zuordnung ändert weder Ihre Buchungen noch Ihren Saldo; sie zeigt nur, wofür die Zeit verwendet wurde.
+- Stunden lassen sich für heute und vergangene Tage eintragen, nicht im Voraus.
+- In der Liste stehen nur offene Aufträge. Fehlt ein Auftrag, wenden Sie sich an die Personalabteilung.
+- Wer mehr verteilt, als er gearbeitet hat, sieht einen roten Hinweis; gespeichert wird trotzdem, damit nichts verloren geht. Bitte prüfen, ob eine Buchung fehlt.

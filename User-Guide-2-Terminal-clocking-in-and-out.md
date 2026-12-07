@@ -19,7 +19,7 @@ After holding the card, a coloured message appears for about 5 seconds with your
 
 ### Breaks
 
-For a break, clock **out** and then **in** again. Clocked breaks are counted. If you do not clock, the statutory break is deducted automatically: 30 minutes for more than 6 hours, 45 minutes for more than 9 hours (§ 4 of the German Working Hours Act). Breaks already clocked count towards this.
+For a break, clock **Clock out** and then **Clock in** again. Clocked breaks are counted. If you do not clock, the statutory break is deducted automatically: 30 minutes over 6 hours, 45 minutes over 9 hours (§ 4 German Working Hours Act). Breaks you have already clocked count towards this. On days marked as an **installation job**, no break is deducted automatically (3.8).
 
 ### Forgot to clock
 

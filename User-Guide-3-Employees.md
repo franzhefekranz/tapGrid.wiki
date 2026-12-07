@@ -34,7 +34,8 @@ This page shows one month day by day. Use ◀ and ▶ to page through the months
 | Net | gross minus deduction = working time counted |
 | Target | daily target (weekly hours ÷ working days); 0 on holidays and days off |
 | Diff. | net + credit − target; green = plus, red = minus |
-| Remark | holiday, absence (leave, sick …) and warnings such as ⚠ “Clock-out missing after 07:52” |
+| Remark | Holiday, absence (vacation, sick …), 🔧 installation, warnings such as ⚠ “Clock-out missing after 07:52” and – if orders are switched on – “Orders 8:00 of 8:30” (red as long as time is still unassigned) |
+| Day | opens the day page: mark an installation job and distribute hours to orders (3.8) |
 
 Weekends are grey, holidays light blue, and today has a blue bar on the left. The tiles above the table summarise the month; “Balance at month end” is your time account on the last day of the month.
 
@@ -126,3 +127,18 @@ Every entry is stored with the **local time**. On an assembly job in Shanghai, t
 - **iPhone:** open the app at least once a week, or use it from the home screen, otherwise Safari may delete its data.
 - **Phone lost or replaced:** tell HR right away. HR blocks the old phone and gives you a new pairing code. Entries that were still on the old phone have to be added via a request.
 - Times recorded on mobile count immediately. HR spot-checks them; anything conspicuous (e.g. a changed clock) is listed as **not validated** for review.
+
+### 3.8 Installation jobs and distributing hours to orders
+
+In the monthly view (3.2) the **Day** link at the end of each row leads to the day page. There you add two things the terminal cannot know:
+
+![Figure 25: Day page with installation job and hours per order](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/bild25.png)
+
+**Installation job:** tick the box and click **Save** if you were on an installation job or in the field that day. Then no break is deducted automatically; the time between clock-in and clock-out minus clocked breaks counts. The break requirement of the Working Hours Act also applies on installation jobs – take your breaks and clock them, or follow your company's arrangement. Whether you may tick the box yourself is set by the administrator (5.3); otherwise HR marks the day. Every change is logged, and HR can remove the marking at any time.
+
+**Hours per order** (only if your company has switched it on): choose the order from the list, enter the duration and click **Add**. The duration can be entered as `2:30` or `2.5` (hours). You can split a day across any number of orders; the tile at the top shows how much is still open. If nothing is assigned yet, the full net time is already in the field. Delete a wrong row with **Delete** and enter it again.
+
+- The assignment changes neither your bookings nor your balance; it only shows what the time was used for.
+- Hours can be entered for today and past days, not in advance.
+- Only open orders appear in the list. If an order is missing, contact HR.
+- If you assign more than you worked, you see a red notice; it is saved anyway so nothing is lost. Please check whether a booking is missing.

@@ -19,7 +19,7 @@ Nach dem Vorhalten erscheint für etwa 5 Sekunden eine farbige Meldung mit Ihrem
 
 ### Pausen
 
-Für eine Pause stempeln Sie **Gehen** und danach wieder **Kommen**. Gestempelte Pausen werden angerechnet. Wer nicht stempelt, bekommt die gesetzliche Pause automatisch abgezogen: über 6 Stunden 30 Minuten, über 9 Stunden 45 Minuten (§ 4 Arbeitszeitgesetz). Bereits gestempelte Pausen zählen dabei mit.
+Für eine Pause stempeln Sie **Gehen** und danach wieder **Kommen**. Gestempelte Pausen werden angerechnet. Wer nicht stempelt, bekommt die gesetzliche Pause automatisch abgezogen: über 6 Stunden 30 Minuten, über 9 Stunden 45 Minuten (§ 4 Arbeitszeitgesetz). Bereits gestempelte Pausen zählen dabei mit. An Tagen, die als **Montageeinsatz** markiert sind, wird keine Pause automatisch abgezogen (3.8).
 
 ### Stempeln vergessen
 
