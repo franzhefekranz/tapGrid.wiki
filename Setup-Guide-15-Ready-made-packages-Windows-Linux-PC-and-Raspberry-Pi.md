@@ -33,7 +33,7 @@ Transfer your own entries from `~/tapgrid/config.ini` (e.g. `[hardware]`, `[term
 ### 15.2 Linux PC (Debian, Ubuntu, Mint)
 
 ```bash
-sudo apt install ./tapgrid_1.0.0_all.deb
+sudo apt install ./tapgrid_1.1.0_all.deb
 ```
 
 The PC is then a server with the web interface at `https://<PC>/`. The terminal program starts from the start menu (**tapGrid Terminal**) or with `tapgrid-terminal`; it works with USB readers (15.5). If the PC should only be a terminal booking on the server: in `/etc/tapgrid/config.ini` enter `modus = client`, `server_url`, `token`, copy the root certificate to `/etc/tapgrid/ca.crt` and run `sudo systemctl disable --now tapgrid-web nginx`.
