@@ -19,7 +19,7 @@ Hold your card, done: tapGrid records clock in and clock out automatically. A Ra
 
 ## tapGrid – Setting up server and terminals
 
-- [0. Structure: one server, any number of terminals](Setup-Guide-0-Structure-one-server-any-number-of-terminals)
+- [0. Setup variants](Setup-Guide-0-Setup-variants)
 - [1. Overview](Setup-Guide-1-Overview)
 - [2. Installing the operating system](Setup-Guide-2-Installing-the-operating-system)
 - [3. Connecting the hardware](Setup-Guide-3-Connecting-the-hardware)

@@ -19,7 +19,7 @@ Karte vorhalten, fertig: tapGrid bucht automatisch Kommen und Gehen. Ein Raspber
 
 ## tapGrid – Einrichtung Server und Terminals
 
-- [0. Aufbau: ein Server, beliebig viele Terminals](Einrichtungsanleitung-0-Aufbau-ein-Server-beliebig-viele-Terminals)
+- [0. Aufbauvarianten](Einrichtungsanleitung-0-Aufbauvarianten)
 - [1. Überblick](Einrichtungsanleitung-1-Uberblick)
 - [2. Betriebssystem installieren](Einrichtungsanleitung-2-Betriebssystem-installieren)
 - [3. Hardware anschließen](Einrichtungsanleitung-3-Hardware-anschliessen)

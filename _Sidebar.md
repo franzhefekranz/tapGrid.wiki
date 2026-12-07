@@ -8,7 +8,7 @@
 - [6. Häufige Fragen und Fehlerbehebung](Bedienungsanleitung-6-Haufige-Fragen-und-Fehlerbehebung)
 
 **Einrichtungsanleitung**
-- [0. Aufbau: ein Server, beliebig viele Terminals](Einrichtungsanleitung-0-Aufbau-ein-Server-beliebig-viele-Terminals)
+- [0. Aufbauvarianten](Einrichtungsanleitung-0-Aufbauvarianten)
 - [1. Überblick](Einrichtungsanleitung-1-Uberblick)
 - [2. Betriebssystem installieren](Einrichtungsanleitung-2-Betriebssystem-installieren)
 - [3. Hardware anschließen](Einrichtungsanleitung-3-Hardware-anschliessen)
@@ -35,7 +35,7 @@
 - [6. Frequently asked questions and troubleshooting](User-Guide-6-Frequently-asked-questions-and-troubleshooting)
 
 **Setup guide**
-- [0. Structure: one server, any number of terminals](Setup-Guide-0-Structure-one-server-any-number-of-terminals)
+- [0. Setup variants](Setup-Guide-0-Setup-variants)
 - [1. Overview](Setup-Guide-1-Overview)
 - [2. Installing the operating system](Setup-Guide-2-Installing-the-operating-system)
 - [3. Connecting the hardware](Setup-Guide-3-Connecting-the-hardware)
