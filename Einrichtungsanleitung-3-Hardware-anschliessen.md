@@ -67,7 +67,7 @@ Der Adapter zieht SDA und SCL mit Widerständen auf 5 V; die Pins des Pi vertrag
 | RES | 15 | GPIO22 |
 | BLK | 33 | GPIO13 (Hintergrundlicht; oder fest an 3,3 V) |
 
-In der `config.ini` `anzeige = st7789` setzen, am einfachsten mit `sudo tapgrid-rolle server-tft` bzw. `client-tft` (5.2). Andere Pins, Größe oder Lage des Panels stehen unter `[hardware]` (`tft_dc_gpio`, `tft_rst_gpio`, `tft_bl_gpio`, `tft_breite`, `tft_hoehe`, `tft_x_versatz`, `tft_y_versatz`); `drehung = 90` legt das Display quer. Ist das Bild um einige Pixel verschoben oder am Rand verrauscht, stimmt der Versatz nicht: 1,69" mit 240 × 280 braucht `tft_y_versatz = 20`, 1,3"/1,54" mit 240 × 240 meist `0`. Ein Gehäuse mit passendem Ausschnitt folgt.
+In der `config.ini` `anzeige = st7789` setzen, am einfachsten mit `sudo tapgrid-rolle server-tft` bzw. `client-tft` (5.2). Andere Pins, Größe oder Lage des Panels stehen unter `[hardware]` (`tft_dc_gpio`, `tft_rst_gpio`, `tft_bl_gpio`, `tft_breite`, `tft_hoehe`, `tft_x_versatz`, `tft_y_versatz`); `drehung = 90` legt das Display quer. Ist das Bild um einige Pixel verschoben oder am Rand verrauscht, stimmt der Versatz nicht: 1,69" mit 240 × 280 braucht `tft_y_versatz = 20`, 1,3"/1,54" mit 240 × 240 meist `0`. Passende Gehäuse (Pi, ESP32, ESP32-C3) beschreibt 8.4.
 
 ### 3.5 Server: Echtzeituhr DS3231
 

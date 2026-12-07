@@ -67,7 +67,7 @@ The adapter pulls SDA and SCL up to 5 V with resistors; the Pi's pins are actual
 | RES | 15 | GPIO22 |
 | BLK | 33 | GPIO13 (backlight; or tied to 3.3 V) |
 
-Set `anzeige = st7789` in `config.ini`, most easily with `sudo tapgrid-rolle server-tft` or `client-tft` (5.2). Other pins, panel size or position are under `[hardware]` (`tft_dc_gpio`, `tft_rst_gpio`, `tft_bl_gpio`, `tft_breite`, `tft_hoehe`, `tft_x_versatz`, `tft_y_versatz`); `drehung = 90` turns the display to landscape. If the picture is shifted by a few pixels or noisy at the edge, the offset is wrong: 1.69" with 240 × 280 needs `tft_y_versatz = 20`, 1.3"/1.54" with 240 × 240 usually `0`. An enclosure with a matching cutout will follow.
+Set `anzeige = st7789` in `config.ini`, most easily with `sudo tapgrid-rolle server-tft` or `client-tft` (5.2). Other pins, panel size or position are under `[hardware]` (`tft_dc_gpio`, `tft_rst_gpio`, `tft_bl_gpio`, `tft_breite`, `tft_hoehe`, `tft_x_versatz`, `tft_y_versatz`); `drehung = 90` turns the display to landscape. If the picture is shifted by a few pixels or noisy at the edge, the offset is wrong: 1.69" with 240 × 280 needs `tft_y_versatz = 20`, 1.3"/1.54" with 240 × 240 usually `0`. Matching enclosures (Pi, ESP32, ESP32-C3) are described in 8.4.
 
 ### 3.5 Server: real-time clock DS3231
 
