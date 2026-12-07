@@ -52,6 +52,23 @@ Das zweizeilige Display hängt über den I²C-Adapter an vier Leitungen. Es erse
 
 Der Adapter zieht SDA und SCL mit Widerständen auf 5 V; die Pins des Pi vertragen eigentlich nur 3,3 V. In der Praxis funktioniert das meist; wer sicher gehen will, entfernt die beiden Pull-up-Widerstände auf dem Adapter oder setzt einen Pegelwandler dazwischen. Den Kontrast stellt das blaue Potentiometer auf dem Adapter ein: ohne Einstellung zeigt das Display oft nur leere oder volle Kästchen.
 
+**Farbdisplay ST7789 statt LCD 1602:** Kleine Farbdisplays mit Controller ST7789 und SPI-Anschluss (z. B. 1,69", 240 × 280 Pixel, ohne Touch) zeigen statt zweier Textzeilen eine große Uhr und bei jeder Buchung einen farbigen Bildschirm: grün Kommen, blau Gehen, gelb Hinweis, orange „gespeichert“ (Server nicht erreichbar), rot Fehler. Das Display teilt sich den SPI-Bus mit dem RC522 und nimmt die zweite Chip-Select-Leitung.
+
+![Bild 1d: Farbdisplay ST7789 – Ruhe, Kommen, Gehen, Karte unbekannt, offline gespeichert](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/de/e_st7789.png)
+
+| Display | Pi-Pin | Funktion |
+| --- | --- | --- |
+| VCC | 1 | 3,3 V (nicht 5 V) |
+| GND | 6 | Masse |
+| SCL | 23 | GPIO11 (SPI SCLK, gemeinsam mit RC522) |
+| SDA | 19 | GPIO10 (SPI MOSI, gemeinsam mit RC522) |
+| CS | 26 | GPIO7 (SPI CE1; der RC522 hängt an CE0) |
+| DC | 13 | GPIO27 |
+| RES | 15 | GPIO22 |
+| BLK | 33 | GPIO13 (Hintergrundlicht; oder fest an 3,3 V) |
+
+In der `config.ini` `anzeige = st7789` setzen, am einfachsten mit `sudo tapgrid-rolle server-tft` bzw. `client-tft` (5.2). Andere Pins, Größe oder Lage des Panels stehen unter `[hardware]` (`tft_dc_gpio`, `tft_rst_gpio`, `tft_bl_gpio`, `tft_breite`, `tft_hoehe`, `tft_x_versatz`, `tft_y_versatz`); `drehung = 90` legt das Display quer. Ist das Bild um einige Pixel verschoben oder am Rand verrauscht, stimmt der Versatz nicht: 1,69" mit 240 × 280 braucht `tft_y_versatz = 20`, 1,3"/1,54" mit 240 × 240 meist `0`. Ein Gehäuse mit passendem Ausschnitt folgt.
+
 ### 3.5 Server: Echtzeituhr DS3231
 
 | DS3231 | Pi-Pin | Funktion |

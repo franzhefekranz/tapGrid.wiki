@@ -18,6 +18,19 @@ Instead of a Raspberry Pi, an ESP32 can also serve as a client terminal. Like th
 
 The ESP32 works with 3.3 V, so the RC522 is connected to 3V3. The LCD needs 5 V (pin VIN or 5V, supplied by the USB port), but the resistors on its adapter pull the I²C lines up to 5 V. Put a level shifter in between, or remove the two pull-up resistors on the adapter; the internal pull-ups of the ESP32 are sufficient for the short cable. The GPIO numbers are printed on the board; the position of the pins differs between 30-pin and 38-pin boards.
 
+**ST7789 colour display instead of LCD 1602:** In `config.h` enable the line `#define ANZEIGE_ST7789` and additionally install the libraries “Adafruit ST7735 and ST7789 Library” and “Adafruit GFX Library” in the Arduino IDE. The display sits on the RC522's SPI bus with its own CS and needs neither a level shifter nor I²C. It shows the same screens as on the Pi (Figure 1d); umlauts are transliterated (ä → ae) because the library fonts only know ASCII.
+
+| Display | ESP32 DevKit | ESP32-C3 Super Mini |
+| --- | --- | --- |
+| VCC, GND | 3V3, GND | 3V3, GND |
+| SCL, SDA | GPIO18, 23 (as RC522 SCK, MOSI) | GPIO4, 6 (as RC522 SCK, MOSI) |
+| CS | GPIO13 | GPIO9 (instead of LCD SCL) |
+| DC | GPIO4 | GPIO8 (instead of LCD SDA) |
+| RES | GPIO16 | to 3V3 |
+| BLK | GPIO17 | to 3V3 |
+
+Size and orientation are set by `TFT_BREITE`, `TFT_HOEHE` and `TFT_DREHUNG` in `config.h`.
+
 ### 12.2 Preparing the server
 
 1. The server certificate must contain the IP address of the server (section 5.5, second parameter of `zertifikat.sh`). The ESP32 cannot resolve `.local` names; it connects via the fixed IP address.

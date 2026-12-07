@@ -52,6 +52,23 @@ The two-line display is connected through the I²C adapter with four wires. On L
 
 The adapter pulls SDA and SCL up to 5 V with resistors; the Pi's pins are actually only rated for 3.3 V. In practice this usually works; to be safe, remove the two pull-up resistors on the adapter or use a level shifter. The blue potentiometer on the adapter sets the contrast: without adjustment the display often shows only empty or filled boxes.
 
+**ST7789 colour display instead of LCD 1602:** Small colour displays with an ST7789 controller and SPI interface (e.g. 1.69", 240 × 280 pixels, no touch) show a large clock instead of two text lines, and a coloured screen for every booking: green clock-in, blue clock-out, yellow notice, orange “saved” (server unreachable), red error. The display shares the SPI bus with the RC522 and uses the second chip-select line.
+
+![Figure 1d: ST7789 colour display – idle, clock-in, clock-out, unknown card, saved offline](https://raw.githubusercontent.com/franzhefekranz/tapGrid/main/docs/anleitung/bilder/en/e_st7789.png)
+
+| Display | Pi pin | Function |
+| --- | --- | --- |
+| VCC | 1 | 3.3 V (not 5 V) |
+| GND | 6 | Ground |
+| SCL | 23 | GPIO11 (SPI SCLK, shared with RC522) |
+| SDA | 19 | GPIO10 (SPI MOSI, shared with RC522) |
+| CS | 26 | GPIO7 (SPI CE1; the RC522 uses CE0) |
+| DC | 13 | GPIO27 |
+| RES | 15 | GPIO22 |
+| BLK | 33 | GPIO13 (backlight; or tied to 3.3 V) |
+
+Set `anzeige = st7789` in `config.ini`, most easily with `sudo tapgrid-rolle server-tft` or `client-tft` (5.2). Other pins, panel size or position are under `[hardware]` (`tft_dc_gpio`, `tft_rst_gpio`, `tft_bl_gpio`, `tft_breite`, `tft_hoehe`, `tft_x_versatz`, `tft_y_versatz`); `drehung = 90` turns the display to landscape. If the picture is shifted by a few pixels or noisy at the edge, the offset is wrong: 1.69" with 240 × 280 needs `tft_y_versatz = 20`, 1.3"/1.54" with 240 × 240 usually `0`. An enclosure with a matching cutout will follow.
+
 ### 3.5 Server: real-time clock DS3231
 
 | DS3231 | Pi pin | Function |

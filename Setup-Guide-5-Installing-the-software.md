@@ -35,8 +35,10 @@ One command determines what the Pi does. It switches on the matching services an
 | `sudo tapgrid-rolle server` | server only (default after installation) |
 | `sudo tapgrid-rolle server-touch` | server and touch terminal on the same Pi |
 | `sudo tapgrid-rolle server-lcd` | server and LCD 1602 terminal on the same Pi |
+| `sudo tapgrid-rolle server-tft` | Server and colour display terminal (ST7789) on the same Pi |
 | `sudo tapgrid-rolle client-touch` | touch terminal only, books on the server |
 | `sudo tapgrid-rolle client-lcd` | LCD terminal only, books on the server |
+| `sudo tapgrid-rolle client-tft` | Colour display terminal (ST7789) only, books at the server |
 | `tapgrid-rolle` | shows mode and enabled services |
 
 With the server roles, web interface, nginx, the nightly backup and the real-time clock are switched on; with the client roles, terminal, offline buffer and real-time clock. Clients still need to be registered with the server (5.6).
@@ -50,7 +52,7 @@ sudo nano /etc/tapgrid/config.ini       # save: Ctrl+O, Enter; exit: Ctrl+X
 | Section | Key | Value | Meaning |
 | --- | --- | --- | --- |
 | terminal | name | e.g. `Eingang` | appears on the terminal and in the entry log |
-| terminal | anzeige | `dsi` or `lcd1602` | touch display or LCD 1602; set by `tapgrid-rolle` |
+| terminal | anzeige | `dsi`, `lcd1602` or `st7789` | Touch display, LCD 1602 or colour display (3.4); set by `tapgrid-rolle` |
 | terminal | lcd\_adresse | `0x27` | address of the LCD from `i2cdetect -y 1` (often `0x27` or `0x3f`) |
 | terminal | lcd | `nein` | `ja` for an LCD in addition to the touch display |
 | terminal | leser | `rc522` | `tastatur` or `pcsc` for USB readers on a PC (15.5) |
