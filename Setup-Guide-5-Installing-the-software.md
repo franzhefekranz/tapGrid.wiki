@@ -7,7 +7,7 @@ tapGrid is installed as a deb package, on the server just like on the clients. `
 On every Pi, server and clients, download and install the two packages of the current version (version number under **Releases** on GitHub):
 
 ```bash
-cd ~ && V=1.1.0
+cd ~ && V=1.1.1
 wget https://github.com/franzhefekranz/tapGrid/releases/download/v$V/tapgrid_${V}_all.deb \
      https://github.com/franzhefekranz/tapGrid/releases/download/v$V/tapgrid-raspberry_${V}_all.deb
 sudo apt install ./tapgrid_${V}_all.deb ./tapgrid-raspberry_${V}_all.deb

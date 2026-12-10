@@ -16,7 +16,7 @@ Setup takes about 1–2 hours in this order: write the SD card (or SSD) → wire
 | Active buzzer 5 V, BC547, 1 kΩ | every terminal |  |
 | Dupont cables female–female | all | about 15 per terminal |
 | M2.5 standoffs and screws | all | Pi on the display or on the back panel |
-| 4 screws M2 × 8 mm with nuts | ST7789 colour display | display board on the front |
+| Hot glue | ST7789 colour display | display board on the inside of the front |
 | Enclosure (laser cut, 2 mm plywood) | terminals | touch or LCD variant from `gehaeuse/` |
 
 You also need a PC with an SD card reader or USB port for the SSD, and internet access on the Pi (the packages come from GitHub).

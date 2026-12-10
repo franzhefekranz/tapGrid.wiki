@@ -16,7 +16,7 @@ Die Einrichtung dauert etwa 1–2 Stunden und läuft in dieser Reihenfolge: SD-K
 | Aktiver Summer 5 V, BC547, 1 kΩ | jedes Terminal |  |
 | Dupont-Kabel Buchse–Buchse | alle | ca. 15 je Terminal |
 | M2,5-Abstandsbolzen und Schrauben | alle | Pi am Display bzw. an der Rückwand |
-| 4 Schrauben M2 × 8 mm mit Muttern | Farbdisplay ST7789 | Displayplatine an der Front |
+| Heißkleber | Farbdisplay ST7789 | Displayplatine an der Front-Innenseite |
 | Gehäuse (Lasercut, 2 mm Sperrholz) | Terminals | Touch-Variante oder LCD-Variante aus `gehaeuse/` |
 
 Benötigt wird außerdem ein PC mit SD-Kartenleser bzw. USB-Anschluss für die SSD und Internetzugang am Pi (die Pakete kommen von GitHub).
